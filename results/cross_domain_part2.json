@@ -1,0 +1,1318 @@
+{
+  "config": {
+    "window_size": 100,
+    "eval_stride": 1,
+    "rank_ratio": 0.25,
+    "d_model": 64,
+    "batch_size": 128,
+    "epochs": 25,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "seed": 42
+  },
+  "seeds": [
+    42,
+    1024,
+    2025
+  ],
+  "target_families": [
+    "OPPORTUNITY",
+    "PSM",
+    "SVDB",
+    "TAO"
+  ],
+  "device": "cuda",
+  "datasets": {
+    "OPPORTUNITY": {
+      "split_group": "cross_domain_11",
+      "family": "OPPORTUNITY",
+      "filename": "129_OPPORTUNITY_id_1_HumanActivity_tr_1801_1st_1901.csv",
+      "num_channels": 248,
+      "tr_len": 1801,
+      "te_len": 22892,
+      "anom_ratio": 0.03149571902848156,
+      "sliding_window": 34,
+      "models": {
+        "OST_Fuse": {
+          "vus_pr": 0.018389605541927756,
+          "vus_roc": 0.10768228236547907,
+          "auc_pr": 0.017017937576713455,
+          "auc_roc": 0.10122571431449073,
+          "standard_f1": 0.0629166208721366,
+          "r_based_f1": 0.20896906626932288,
+          "affiliation_f1": 0.7004302603876119,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 43601,
+          "train_sec": 13.368,
+          "sec_per_epoch": 0.535,
+          "infer_ms_per_1k": 948.677,
+          "total_sec": 35.085,
+          "peak_vram_mb": 2193.33,
+          "best_val_loss": 200.6307,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.018389605541927756,
+              "vus_roc": 0.10768228236547907,
+              "auc_pr": 0.017017937576713455,
+              "auc_roc": 0.10122571431449073,
+              "standard_f1": 0.0629166208721366,
+              "r_based_f1": 0.20896906626932288,
+              "affiliation_f1": 0.7004302603876119,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "params": 43601,
+              "train_sec": 13.368,
+              "sec_per_epoch": 0.535,
+              "infer_ms_per_1k": 948.677,
+              "total_sec": 35.085,
+              "peak_vram_mb": 2193.33,
+              "best_val_loss": 200.6307
+            },
+            "1024": {
+              "vus_pr": 0.01891682475540457,
+              "vus_roc": 0.12011122328067006,
+              "auc_pr": 0.017239011407424107,
+              "auc_roc": 0.113530870348247,
+              "standard_f1": 0.06305969452923643,
+              "r_based_f1": 0.20811068659221824,
+              "affiliation_f1": 0.6960979456079782,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "params": 43601,
+              "train_sec": 13.201,
+              "sec_per_epoch": 0.528,
+              "infer_ms_per_1k": 1005.279,
+              "total_sec": 36.214,
+              "peak_vram_mb": 2193.33,
+              "best_val_loss": 195.38946
+            },
+            "2025": {
+              "vus_pr": 0.01845999083201714,
+              "vus_roc": 0.0799158690981669,
+              "auc_pr": 0.01663804047905744,
+              "auc_roc": 0.07268607121384278,
+              "standard_f1": 0.06307348591109634,
+              "r_based_f1": 0.20896906626932288,
+              "affiliation_f1": 0.6995033903743924,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "params": 43601,
+              "train_sec": 12.94,
+              "sec_per_epoch": 0.518,
+              "infer_ms_per_1k": 987.301,
+              "total_sec": 35.541,
+              "peak_vram_mb": 2193.33,
+              "best_val_loss": 200.36681
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.018588807043116492,
+              "std": 0.00023371669024165658
+            },
+            "vus_roc": {
+              "mean": 0.10256979158143868,
+              "std": 0.016803170255974356
+            },
+            "auc_pr": {
+              "mean": 0.016964996487731667,
+              "std": 0.0002481848549803241
+            },
+            "standard_f1": {
+              "mean": 0.0630166004374898,
+              "std": 7.092007552900826e-05
+            },
+            "affiliation_f1": {
+              "mean": 0.6986771987899942,
+              "std": 0.0018626472627340427
+            },
+            "r_based_f1": {
+              "mean": 0.20868293971028798,
+              "std": 0.00040464406034227454
+            }
+          }
+        },
+        "PCA_Inductive": {
+          "vus_pr": 0.021843626534765865,
+          "vus_roc": 0.18835927300147723,
+          "auc_pr": 0.018807896074002815,
+          "auc_roc": 0.21649096034598309,
+          "standard_f1": 0.06278512791485366,
+          "r_based_f1": 0.03100875212351891,
+          "affiliation_f1": 0.6671127208247992,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.191,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "OPPORTUNITY/PCA: TimeoutExpired: Command '['/usr/bin/python3', '-c', '\\nimport inspect, sys, numpy as np\\nfor _a, _t in ((\"Inf\", np.inf), (\"NaN\", np.nan), (\"float_\", np.float64), (\"int_\", np.int64)):\\n    if not hasattr(np, _a):\\n        setattr(np, _a, _t)\\nimport TSB_AD.model_wrapper as mw\\nfrom TSB_AD.HP_list import Optimal_Multi_algo_HP_dict\\nfrom TSB_AD.model_wrapper import run_Unsupervise_AD\\narr = np.load(sys.argv[1])\\nhp = dict(Optimal_Multi_algo_HP_dict.get(\"PCA\", {}))\\nfn = getattr(mw, \"run_PCA\", None)\\nif fn is not None:\\n    sig = inspect.signature(fn)\\n    if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()):\\n        kw = hp\\n    else:\\n        kw = {k: v for k, v in hp.items() if k in sig.parameters}\\n    raw = fn(arr, **kw)\\nelse:\\n    raw = run_Unsupervise_AD(\"PCA\", arr, **hp)\\nif isinstance(raw, str):\\n    raise RuntimeError(f\"TSB-AD PCA error string: {raw}\")\\nnp.save(sys.argv[2], np.asarray(raw, dtype=np.float64).reshape(-1))\\n', '/tmp/pca_eval_in.npy', '/tmp/pca_score_out.npy']' timed out after 1200 seconds",
+          "vus_pr": null
+        },
+        "AutoEncoder": {
+          "vus_pr": 0.02587574387325984,
+          "vus_roc": 0.4307175457500714,
+          "auc_pr": 0.024893880696712885,
+          "auc_roc": 0.4223625957137721,
+          "standard_f1": 0.07176181383429538,
+          "r_based_f1": 0.1697563240029813,
+          "affiliation_f1": 0.6671193483882855,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 3.06,
+          "peak_vram_mb": 19.61
+        },
+        "LSTMAD": {
+          "vus_pr": 0.036722621903470885,
+          "vus_roc": 0.5667364609102586,
+          "auc_pr": 0.03476860478332587,
+          "auc_roc": 0.5644503437566447,
+          "standard_f1": 0.11896539369168432,
+          "r_based_f1": 0.1405602157116281,
+          "affiliation_f1": 0.6671186027716808,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 13.35,
+          "peak_vram_mb": 171.41
+        },
+        "CNN": {
+          "vus_pr": 0.03096612315372538,
+          "vus_roc": 0.49163864931085977,
+          "auc_pr": 0.02936894746958328,
+          "auc_roc": 0.487921114479555,
+          "standard_f1": 0.09979551616144361,
+          "r_based_f1": 0.17800763014357915,
+          "affiliation_f1": 0.6671188604717486,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 5.65,
+          "peak_vram_mb": 27.63,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.03096612315372538,
+              "vus_roc": 0.49163864931085977,
+              "auc_pr": 0.02936894746958328,
+              "auc_roc": 0.487921114479555,
+              "standard_f1": 0.09979551616144361,
+              "r_based_f1": 0.17800763014357915,
+              "affiliation_f1": 0.6671188604717486,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 5.65,
+              "peak_vram_mb": 27.63
+            },
+            "1024": {
+              "vus_pr": 0.031071805126275148,
+              "vus_roc": 0.49400848651574053,
+              "auc_pr": 0.029497044120138014,
+              "auc_roc": 0.49058866053799083,
+              "standard_f1": 0.10123588499694881,
+              "r_based_f1": 0.16981305759174933,
+              "affiliation_f1": 0.6671193448526597,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 5.2,
+              "peak_vram_mb": 27.63
+            },
+            "2025": {
+              "vus_pr": 0.03102992144689077,
+              "vus_roc": 0.49323139697229834,
+              "auc_pr": 0.029401862487285442,
+              "auc_roc": 0.48954842298460505,
+              "standard_f1": 0.09981392000081149,
+              "r_based_f1": 0.17800763014357915,
+              "affiliation_f1": 0.6671188604717486,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 4.55,
+              "peak_vram_mb": 27.63
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.031022616575630435,
+              "std": 4.345258479921884e-05
+            },
+            "vus_roc": {
+              "mean": 0.49295951093296625,
+              "std": 0.0009863987051211603
+            },
+            "auc_pr": {
+              "mean": 0.029422618025668913,
+              "std": 5.431563464924944e-05
+            },
+            "standard_f1": {
+              "mean": 0.10028177371973464,
+              "std": 0.0006747003889660056
+            },
+            "affiliation_f1": {
+              "mean": 0.6671190219320522,
+              "std": 2.2833935125278499e-07
+            },
+            "r_based_f1": {
+              "mean": 0.17527610595963586,
+              "std": 0.0038629585468826755
+            }
+          }
+        },
+        "IForest": {
+          "vus_pr": 0.07351303850175604,
+          "vus_roc": 0.8134027002601357,
+          "auc_pr": 0.0700968987980664,
+          "auc_roc": 0.8068849669361665,
+          "standard_f1": 0.16521087750440586,
+          "r_based_f1": 0.13325965647487922,
+          "affiliation_f1": 0.6905024942479917,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 401.49,
+          "peak_vram_mb": 17.25,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.07351303850175604,
+              "vus_roc": 0.8134027002601357,
+              "auc_pr": 0.0700968987980664,
+              "auc_roc": 0.8068849669361665,
+              "standard_f1": 0.16521087750440586,
+              "r_based_f1": 0.13325965647487922,
+              "affiliation_f1": 0.6905024942479917,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 401.49,
+              "peak_vram_mb": 17.25
+            },
+            "1024": {
+              "vus_pr": 0.07351303850175604,
+              "vus_roc": 0.8134027002601357,
+              "auc_pr": 0.0700968987980664,
+              "auc_roc": 0.8068849669361665,
+              "standard_f1": 0.16521087750440586,
+              "r_based_f1": 0.13325965647487922,
+              "affiliation_f1": 0.6905024942479917,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 412.74,
+              "peak_vram_mb": 17.25
+            },
+            "2025": {
+              "vus_pr": 0.07351303850175604,
+              "vus_roc": 0.8134027002601357,
+              "auc_pr": 0.0700968987980664,
+              "auc_roc": 0.8068849669361665,
+              "standard_f1": 0.16521087750440586,
+              "r_based_f1": 0.13325965647487922,
+              "affiliation_f1": 0.6905024942479917,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 406.78,
+              "peak_vram_mb": 17.25
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.07351303850175604,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.8134027002601357,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.0700968987980664,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.16521087750440586,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.6905024942479917,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.13325965647487922,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "PSM": {
+      "split_group": "cross_domain_11",
+      "family": "PSM",
+      "filename": "115_PSM_id_1_Facility_tr_50000_1st_129872.csv",
+      "num_channels": 25,
+      "tr_len": 50000,
+      "te_len": 167624,
+      "anom_ratio": 0.1454505321433685,
+      "sliding_window": 125,
+      "models": {
+        "OST_Fuse": {
+          "vus_pr": 0.21054437322803757,
+          "vus_roc": 0.652668275918475,
+          "auc_pr": 0.19781473784114975,
+          "auc_roc": 0.6352005673101873,
+          "standard_f1": 0.3371898564191644,
+          "r_based_f1": 0.30675195214264406,
+          "affiliation_f1": 0.8262633302579272,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 27483,
+          "train_sec": 29.599,
+          "sec_per_epoch": 1.184,
+          "infer_ms_per_1k": 103.401,
+          "total_sec": 46.932,
+          "peak_vram_mb": 241.83,
+          "best_val_loss": -0.07163,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.21054437322803757,
+              "vus_roc": 0.652668275918475,
+              "auc_pr": 0.19781473784114975,
+              "auc_roc": 0.6352005673101873,
+              "standard_f1": 0.3371898564191644,
+              "r_based_f1": 0.30675195214264406,
+              "affiliation_f1": 0.8262633302579272,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "params": 27483,
+              "train_sec": 29.599,
+              "sec_per_epoch": 1.184,
+              "infer_ms_per_1k": 103.401,
+              "total_sec": 46.932,
+              "peak_vram_mb": 241.83,
+              "best_val_loss": -0.07163
+            },
+            "1024": {
+              "vus_pr": 0.2095979865657641,
+              "vus_roc": 0.6518370735278864,
+              "auc_pr": 0.1971107733442443,
+              "auc_roc": 0.6351152551028005,
+              "standard_f1": 0.3366570892916089,
+              "r_based_f1": 0.30694815400673575,
+              "affiliation_f1": 0.8153206271173407,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "params": 27483,
+              "train_sec": 29.329,
+              "sec_per_epoch": 1.173,
+              "infer_ms_per_1k": 105.069,
+              "total_sec": 46.941,
+              "peak_vram_mb": 241.83,
+              "best_val_loss": -0.07295
+            },
+            "2025": {
+              "vus_pr": 0.2100477991332566,
+              "vus_roc": 0.6515104863096667,
+              "auc_pr": 0.19744877179268783,
+              "auc_roc": 0.6341403906521068,
+              "standard_f1": 0.337307295482269,
+              "r_based_f1": 0.3076974365354361,
+              "affiliation_f1": 0.819766275301068,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "params": 27483,
+              "train_sec": 29.238,
+              "sec_per_epoch": 1.17,
+              "infer_ms_per_1k": 104.313,
+              "total_sec": 46.724,
+              "peak_vram_mb": 241.83,
+              "best_val_loss": -0.06892
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.2100633863090194,
+              "std": 0.00038651791564210826
+            },
+            "vus_roc": {
+              "mean": 0.6520052785853427,
+              "std": 0.00048740052016216066
+            },
+            "auc_pr": {
+              "mean": 0.19745809432602726,
+              "std": 0.0002874678943774873
+            },
+            "standard_f1": {
+              "mean": 0.3370514137310141,
+              "std": 0.00028292143316932896
+            },
+            "affiliation_f1": {
+              "mean": 0.8204500775587786,
+              "std": 0.004493430549256563
+            },
+            "r_based_f1": {
+              "mean": 0.307132514228272,
+              "std": 0.00040741191499266263
+            }
+          }
+        },
+        "PCA_Inductive": {
+          "vus_pr": 0.17692113751766847,
+          "vus_roc": 0.5565799090768169,
+          "auc_pr": 0.16237234905077166,
+          "auc_roc": 0.5727389391022291,
+          "standard_f1": 0.28123498664518887,
+          "r_based_f1": 0.3411546981639186,
+          "affiliation_f1": 0.7325432778360489,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.077,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.20692988174932458,
+          "vus_roc": 0.5431124480673353,
+          "auc_pr": 0.19716999139116753,
+          "auc_roc": 0.618079321699835,
+          "standard_f1": 0.3026295088100288,
+          "r_based_f1": 0.30751641817336944,
+          "affiliation_f1": 0.7112518342782878,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 121.55,
+          "peak_vram_mb": 0.0
+        },
+        "AutoEncoder": {
+          "vus_pr": 0.28905471414515,
+          "vus_roc": 0.6651868265041844,
+          "auc_pr": 0.31723802030294557,
+          "auc_roc": 0.6724913167158244,
+          "standard_f1": 0.37757038539229193,
+          "r_based_f1": 0.31279338138769724,
+          "affiliation_f1": 0.7719194355563587,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 66.83,
+          "peak_vram_mb": 18.19
+        },
+        "LSTMAD": {
+          "vus_pr": 0.23868300182472568,
+          "vus_roc": 0.6253733231777548,
+          "auc_pr": 0.2587205639153826,
+          "auc_roc": 0.6607769829710624,
+          "standard_f1": 0.33035814196799607,
+          "r_based_f1": 0.36705096781579766,
+          "affiliation_f1": 0.7944695282293373,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 32.01,
+          "peak_vram_mb": 72.26
+        },
+        "CNN": {
+          "vus_pr": 0.2198411011384719,
+          "vus_roc": 0.5963462667703762,
+          "auc_pr": 0.23927337261505305,
+          "auc_roc": 0.6149444609369352,
+          "standard_f1": 0.3275506150643562,
+          "r_based_f1": 0.31810477023681527,
+          "affiliation_f1": 0.7927507440915899,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 21.9,
+          "peak_vram_mb": 21.43,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.2198411011384719,
+              "vus_roc": 0.5963462667703762,
+              "auc_pr": 0.23927337261505305,
+              "auc_roc": 0.6149444609369352,
+              "standard_f1": 0.3275506150643562,
+              "r_based_f1": 0.31810477023681527,
+              "affiliation_f1": 0.7927507440915899,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 21.9,
+              "peak_vram_mb": 21.43
+            },
+            "1024": {
+              "vus_pr": 0.24397800967176786,
+              "vus_roc": 0.6214997067188647,
+              "auc_pr": 0.26269544014675894,
+              "auc_roc": 0.6568346518791762,
+              "standard_f1": 0.3203628983430717,
+              "r_based_f1": 0.35071507002533875,
+              "affiliation_f1": 0.8061435485062863,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 33.73,
+              "peak_vram_mb": 21.43
+            },
+            "2025": {
+              "vus_pr": 0.24292938807250156,
+              "vus_roc": 0.627746401722483,
+              "auc_pr": 0.27343874255325745,
+              "auc_roc": 0.6561997093796827,
+              "standard_f1": 0.33458143807337715,
+              "r_based_f1": 0.3611344708084785,
+              "affiliation_f1": 0.7881755973318116,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 27.74,
+              "peak_vram_mb": 21.43
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.23558283296091376,
+              "std": 0.011139314532826848
+            },
+            "vus_roc": {
+              "mean": 0.6151974584039079,
+              "std": 0.013571560193290505
+            },
+            "auc_pr": {
+              "mean": 0.25846918510502315,
+              "std": 0.01426450255031555
+            },
+            "standard_f1": {
+              "mean": 0.32749831716026834,
+              "std": 0.00580481233223192
+            },
+            "affiliation_f1": {
+              "mean": 0.7956899633098958,
+              "std": 0.007624131625394966
+            },
+            "r_based_f1": {
+              "mean": 0.3433181036902108,
+              "std": 0.018328940977663535
+            }
+          }
+        },
+        "IForest": {
+          "vus_pr": 0.1830270745209392,
+          "vus_roc": 0.5271950523267562,
+          "auc_pr": 0.17398767846964358,
+          "auc_roc": 0.561294331177725,
+          "standard_f1": 0.27588153800186677,
+          "r_based_f1": 0.2506403211961319,
+          "affiliation_f1": 0.6983627479930589,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 280.21,
+          "peak_vram_mb": 17.25,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.1830270745209392,
+              "vus_roc": 0.5271950523267562,
+              "auc_pr": 0.17398767846964358,
+              "auc_roc": 0.561294331177725,
+              "standard_f1": 0.27588153800186677,
+              "r_based_f1": 0.2506403211961319,
+              "affiliation_f1": 0.6983627479930589,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 280.21,
+              "peak_vram_mb": 17.25
+            },
+            "1024": {
+              "vus_pr": 0.1830270745209392,
+              "vus_roc": 0.5271950523267562,
+              "auc_pr": 0.17398767846964358,
+              "auc_roc": 0.561294331177725,
+              "standard_f1": 0.27588153800186677,
+              "r_based_f1": 0.2506403211961319,
+              "affiliation_f1": 0.6983627479930589,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 281.56,
+              "peak_vram_mb": 17.25
+            },
+            "2025": {
+              "vus_pr": 0.1830270745209392,
+              "vus_roc": 0.5271950523267562,
+              "auc_pr": 0.17398767846964358,
+              "auc_roc": 0.561294331177725,
+              "standard_f1": 0.27588153800186677,
+              "r_based_f1": 0.2506403211961319,
+              "affiliation_f1": 0.6983627479930589,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 282.97,
+              "peak_vram_mb": 17.25
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.18302707452093916,
+              "std": 2.7755575615628914e-17
+            },
+            "vus_roc": {
+              "mean": 0.5271950523267562,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.17398767846964358,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.27588153800186677,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.6983627479930589,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.2506403211961319,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "SVDB": {
+      "split_group": "cross_domain_11",
+      "family": "SVDB",
+      "filename": "084_SVDB_id_1_Medical_tr_12973_1st_13073.csv",
+      "num_channels": 2,
+      "tr_len": 12973,
+      "te_len": 217427,
+      "anom_ratio": 0.01626752887175926,
+      "sliding_window": 120,
+      "models": {
+        "OST_Fuse": {
+          "vus_pr": 0.03871400987379399,
+          "vus_roc": 0.6909518421411768,
+          "auc_pr": 0.04553512595914748,
+          "auc_roc": 0.6050953841249666,
+          "standard_f1": 0.06805441298252621,
+          "r_based_f1": 0.16061565309577275,
+          "affiliation_f1": 0.7404862491727686,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 27243,
+          "train_sec": 3.807,
+          "sec_per_epoch": 0.152,
+          "infer_ms_per_1k": 20.376,
+          "total_sec": 8.237,
+          "peak_vram_mb": 36.79,
+          "best_val_loss": 0.0446,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.03871400987379399,
+              "vus_roc": 0.6909518421411768,
+              "auc_pr": 0.04553512595914748,
+              "auc_roc": 0.6050953841249666,
+              "standard_f1": 0.06805441298252621,
+              "r_based_f1": 0.16061565309577275,
+              "affiliation_f1": 0.7404862491727686,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "params": 27243,
+              "train_sec": 3.807,
+              "sec_per_epoch": 0.152,
+              "infer_ms_per_1k": 20.376,
+              "total_sec": 8.237,
+              "peak_vram_mb": 36.79,
+              "best_val_loss": 0.0446
+            },
+            "1024": {
+              "vus_pr": 0.03899568375578097,
+              "vus_roc": 0.6897622868225204,
+              "auc_pr": 0.04594690428362316,
+              "auc_roc": 0.5987949581782683,
+              "standard_f1": 0.06425311550935382,
+              "r_based_f1": 0.1580261378106877,
+              "affiliation_f1": 0.736731350193664,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "params": 27243,
+              "train_sec": 3.693,
+              "sec_per_epoch": 0.148,
+              "infer_ms_per_1k": 20.876,
+              "total_sec": 8.232,
+              "peak_vram_mb": 36.79,
+              "best_val_loss": 0.02303
+            },
+            "2025": {
+              "vus_pr": 0.04000455688858211,
+              "vus_roc": 0.6931743695135947,
+              "auc_pr": 0.046667900294597706,
+              "auc_roc": 0.609885593535729,
+              "standard_f1": 0.06789168907207473,
+              "r_based_f1": 0.15024835432075653,
+              "affiliation_f1": 0.7470875212832285,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "params": 27243,
+              "train_sec": 3.605,
+              "sec_per_epoch": 0.144,
+              "infer_ms_per_1k": 20.534,
+              "total_sec": 8.07,
+              "peak_vram_mb": 36.79,
+              "best_val_loss": 0.01805
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.03923808350605235,
+              "std": 0.0005540433969424861
+            },
+            "vus_roc": {
+              "mean": 0.6912961661590974,
+              "std": 0.001414094844690385
+            },
+            "auc_pr": {
+              "mean": 0.04604997684578945,
+              "std": 0.0004681612176500154
+            },
+            "standard_f1": {
+              "mean": 0.06673307252131826,
+              "std": 0.0017548522926734342
+            },
+            "affiliation_f1": {
+              "mean": 0.7414350402165537,
+              "std": 0.004280788341934091
+            },
+            "r_based_f1": {
+              "mean": 0.15629671507573897,
+              "std": 0.004405556962120398
+            }
+          }
+        },
+        "PCA_Inductive": {
+          "vus_pr": 0.028697268547635758,
+          "vus_roc": 0.6103659580804387,
+          "auc_pr": 0.03395720406922666,
+          "auc_roc": 0.49417875202736794,
+          "standard_f1": 0.048208019257930626,
+          "r_based_f1": 0.13015994546675225,
+          "affiliation_f1": 0.6875421569671145,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.016,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.24052329614264548,
+          "vus_roc": 0.8041795487555167,
+          "auc_pr": 0.3470560847156766,
+          "auc_roc": 0.728043994299068,
+          "standard_f1": 0.3860641541296724,
+          "r_based_f1": 0.3910538526806401,
+          "affiliation_f1": 0.8998293215310562,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 5.35,
+          "peak_vram_mb": 0.0
+        },
+        "AutoEncoder": {
+          "vus_pr": 0.023321186955896984,
+          "vus_roc": 0.5851928655173415,
+          "auc_pr": 0.017724552890792177,
+          "auc_roc": 0.5386897233394631,
+          "standard_f1": 0.03737611688669035,
+          "r_based_f1": 0.032733259537684405,
+          "affiliation_f1": 0.6726690812002089,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 18.93,
+          "peak_vram_mb": 18.05
+        },
+        "LSTMAD": {
+          "vus_pr": 0.05428026175763941,
+          "vus_roc": 0.677357925322352,
+          "auc_pr": 0.07046293161257176,
+          "auc_roc": 0.5875696795891202,
+          "standard_f1": 0.11147271147706657,
+          "r_based_f1": 0.16351010804435523,
+          "affiliation_f1": 0.7253932887415716,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 25.14,
+          "peak_vram_mb": 63.84
+        },
+        "CNN": {
+          "vus_pr": 0.060534267481089345,
+          "vus_roc": 0.703838459239349,
+          "auc_pr": 0.08331811302916171,
+          "auc_roc": 0.6235167768138093,
+          "standard_f1": 0.111614424815885,
+          "r_based_f1": 0.19634475440914886,
+          "affiliation_f1": 0.8119062410397943,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 22.3,
+          "peak_vram_mb": 20.79,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.060534267481089345,
+              "vus_roc": 0.703838459239349,
+              "auc_pr": 0.08331811302916171,
+              "auc_roc": 0.6235167768138093,
+              "standard_f1": 0.111614424815885,
+              "r_based_f1": 0.19634475440914886,
+              "affiliation_f1": 0.8119062410397943,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 22.3,
+              "peak_vram_mb": 20.79
+            },
+            "1024": {
+              "vus_pr": 0.0635589537615808,
+              "vus_roc": 0.6933802040151017,
+              "auc_pr": 0.09184684495889442,
+              "auc_roc": 0.6094340238911948,
+              "standard_f1": 0.12334803774959231,
+              "r_based_f1": 0.1877106235796722,
+              "affiliation_f1": 0.7974995655225159,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 21.78,
+              "peak_vram_mb": 20.79
+            },
+            "2025": {
+              "vus_pr": 0.05040218670476635,
+              "vus_roc": 0.6973560649756669,
+              "auc_pr": 0.07095810158041904,
+              "auc_roc": 0.6104864628243628,
+              "standard_f1": 0.09162637623380268,
+              "r_based_f1": 0.17180924095664782,
+              "affiliation_f1": 0.7633250655108224,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 20.74,
+              "peak_vram_mb": 20.79
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.05816513598247883,
+              "std": 0.005626409031824878
+            },
+            "vus_roc": {
+              "mean": 0.6981915760767059,
+              "std": 0.004310246294884105
+            },
+            "auc_pr": {
+              "mean": 0.0820410198561584,
+              "std": 0.00857547375610034
+            },
+            "standard_f1": {
+              "mean": 0.10886294626642667,
+              "std": 0.013095646299099541
+            },
+            "affiliation_f1": {
+              "mean": 0.7909102906910442,
+              "std": 0.020373128724665644
+            },
+            "r_based_f1": {
+              "mean": 0.1852882063151563,
+              "std": 0.01016198583437422
+            }
+          }
+        },
+        "IForest": {
+          "vus_pr": 0.03023300235836746,
+          "vus_roc": 0.6561664352087989,
+          "auc_pr": 0.02077440864934414,
+          "auc_roc": 0.5624181014465632,
+          "standard_f1": 0.04431070472247396,
+          "r_based_f1": 0.06662019417816202,
+          "affiliation_f1": 0.7122165353976867,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 27.16,
+          "peak_vram_mb": 17.25,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.03023300235836746,
+              "vus_roc": 0.6561664352087989,
+              "auc_pr": 0.02077440864934414,
+              "auc_roc": 0.5624181014465632,
+              "standard_f1": 0.04431070472247396,
+              "r_based_f1": 0.06662019417816202,
+              "affiliation_f1": 0.7122165353976867,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 27.16,
+              "peak_vram_mb": 17.25
+            },
+            "1024": {
+              "vus_pr": 0.03023300235836746,
+              "vus_roc": 0.6561664352087989,
+              "auc_pr": 0.02077440864934414,
+              "auc_roc": 0.5624181014465632,
+              "standard_f1": 0.04431070472247396,
+              "r_based_f1": 0.06662019417816202,
+              "affiliation_f1": 0.7122165353976867,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 28.01,
+              "peak_vram_mb": 17.25
+            },
+            "2025": {
+              "vus_pr": 0.03023300235836746,
+              "vus_roc": 0.6561664352087989,
+              "auc_pr": 0.02077440864934414,
+              "auc_roc": 0.5624181014465632,
+              "standard_f1": 0.04431070472247396,
+              "r_based_f1": 0.06662019417816202,
+              "affiliation_f1": 0.7122165353976867,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 27.84,
+              "peak_vram_mb": 17.25
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.03023300235836746,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.6561664352087989,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.02077440864934414,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.04431070472247397,
+              "std": 6.938893903907228e-18
+            },
+            "affiliation_f1": {
+              "mean": 0.7122165353976867,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.06662019417816202,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "TAO": {
+      "split_group": "cross_domain_11",
+      "family": "TAO",
+      "filename": "116_TAO_id_1_Environment_tr_500_1st_3.csv",
+      "num_channels": 3,
+      "tr_len": 500,
+      "te_len": 9500,
+      "anom_ratio": 0.04905263157894737,
+      "sliding_window": 125,
+      "models": {
+        "OST_Fuse": {
+          "vus_pr": 0.999607173759221,
+          "vus_roc": 0.9999889140603826,
+          "auc_pr": 0.9995592863415443,
+          "auc_roc": 0.9999774338431542,
+          "standard_f1": 0.9924762030384766,
+          "r_based_f1": 0.9926107284937075,
+          "affiliation_f1": 0.9960644018138299,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 27248,
+          "train_sec": 0.832,
+          "sec_per_epoch": 0.033,
+          "infer_ms_per_1k": 26.003,
+          "total_sec": 1.079,
+          "peak_vram_mb": 46.65,
+          "best_val_loss": 0.57855,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.999607173759221,
+              "vus_roc": 0.9999889140603826,
+              "auc_pr": 0.9995592863415443,
+              "auc_roc": 0.9999774338431542,
+              "standard_f1": 0.9924762030384766,
+              "r_based_f1": 0.9926107284937075,
+              "affiliation_f1": 0.9960644018138299,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "params": 27248,
+              "train_sec": 0.832,
+              "sec_per_epoch": 0.033,
+              "infer_ms_per_1k": 26.003,
+              "total_sec": 1.079,
+              "peak_vram_mb": 46.65,
+              "best_val_loss": 0.57855
+            },
+            "1024": {
+              "vus_pr": 0.9993455998896079,
+              "vus_roc": 0.9999772845735696,
+              "auc_pr": 0.9986722573052649,
+              "auc_roc": 0.9999337267604216,
+              "standard_f1": 0.9924762030384766,
+              "r_based_f1": 0.9931350114416475,
+              "affiliation_f1": 0.9960644018138299,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "params": 27248,
+              "train_sec": 0.766,
+              "sec_per_epoch": 0.031,
+              "infer_ms_per_1k": 25.236,
+              "total_sec": 1.006,
+              "peak_vram_mb": 46.65,
+              "best_val_loss": 0.58691
+            },
+            "2025": {
+              "vus_pr": 0.9995332311326236,
+              "vus_roc": 0.9999863688723752,
+              "auc_pr": 0.9995369066563833,
+              "auc_roc": 0.999976721227675,
+              "standard_f1": 0.9924762030384766,
+              "r_based_f1": 0.9931350114416475,
+              "affiliation_f1": 0.9963449349988777,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "params": 27248,
+              "train_sec": 0.819,
+              "sec_per_epoch": 0.033,
+              "infer_ms_per_1k": 26.198,
+              "total_sec": 1.068,
+              "peak_vram_mb": 46.65,
+              "best_val_loss": 0.58196
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.9994953349271509,
+              "std": 0.00011009787799353772
+            },
+            "vus_roc": {
+              "mean": 0.9999841891687757,
+              "std": 4.991631110796714e-06
+            },
+            "auc_pr": {
+              "mean": 0.9992561501010643,
+              "std": 0.00041297563311226216
+            },
+            "standard_f1": {
+              "mean": 0.9924762030384766,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.9961579128755126,
+              "std": 0.0001322446116634054
+            },
+            "r_based_f1": {
+              "mean": 0.9929602504590008,
+              "std": 0.0002471493518325872
+            }
+          }
+        },
+        "PCA_Inductive": {
+          "vus_pr": 0.9996007136197763,
+          "vus_roc": 0.9999890347244199,
+          "auc_pr": 1.0,
+          "auc_roc": 1.0,
+          "standard_f1": 0.9999950000249999,
+          "r_based_f1": 1.0000000000000002,
+          "affiliation_f1": 0.9999999999999996,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.003,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.8744614449925927,
+          "vus_roc": 0.9283416224345648,
+          "auc_pr": 0.06969535043023468,
+          "auc_roc": 0.6118144757858012,
+          "standard_f1": 0.12616856104569574,
+          "r_based_f1": 0.09315541019274184,
+          "affiliation_f1": 0.6724114934106142,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 4.02,
+          "peak_vram_mb": 0.0
+        },
+        "AutoEncoder": {
+          "vus_pr": 0.9996868269204147,
+          "vus_roc": 0.9999913960126159,
+          "auc_pr": 0.9992234732972696,
+          "auc_roc": 0.9999581932252121,
+          "standard_f1": 0.9913369917420113,
+          "r_based_f1": 0.9921767142199724,
+          "affiliation_f1": 0.9942397305213017,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.66,
+          "peak_vram_mb": 18.05
+        },
+        "LSTMAD": {
+          "vus_pr": 0.9959884406506466,
+          "vus_roc": 0.9965022164916061,
+          "auc_pr": 0.9819358278258125,
+          "auc_roc": 0.9857448399513141,
+          "standard_f1": 0.990244187932919,
+          "r_based_f1": 0.9896193771626298,
+          "affiliation_f1": 0.9896193771626292,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.45,
+          "peak_vram_mb": 64.08
+        },
+        "CNN": {
+          "vus_pr": 0.9985832776330761,
+          "vus_roc": 0.9993033236066075,
+          "auc_pr": 0.9941914263905292,
+          "auc_roc": 0.9969514309793903,
+          "standard_f1": 0.9967657212828189,
+          "r_based_f1": 0.9965635738831615,
+          "affiliation_f1": 0.996563573883161,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.62,
+          "peak_vram_mb": 20.81,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.9985832776330761,
+              "vus_roc": 0.9993033236066075,
+              "auc_pr": 0.9941914263905292,
+              "auc_roc": 0.9969514309793903,
+              "standard_f1": 0.9967657212828189,
+              "r_based_f1": 0.9965635738831615,
+              "affiliation_f1": 0.996563573883161,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 0.62,
+              "peak_vram_mb": 20.81
+            },
+            "1024": {
+              "vus_pr": 0.9990463553774698,
+              "vus_roc": 0.9997530966920821,
+              "auc_pr": 0.9947059603147462,
+              "auc_roc": 0.9984799911825711,
+              "standard_f1": 0.9967657212828189,
+              "r_based_f1": 0.9965635738831615,
+              "affiliation_f1": 0.996563573883161,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 0.5,
+              "peak_vram_mb": 20.81
+            },
+            "2025": {
+              "vus_pr": 0.9990994580397025,
+              "vus_roc": 0.9998027057870447,
+              "auc_pr": 0.9949209274118306,
+              "auc_roc": 0.9987757266064965,
+              "standard_f1": 0.9967657212828189,
+              "r_based_f1": 0.9965635738831615,
+              "affiliation_f1": 0.996563573883161,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 0.57,
+              "peak_vram_mb": 20.81
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.9989096970167495,
+              "std": 0.00023182922408865233
+            },
+            "vus_roc": {
+              "mean": 0.9996197086952447,
+              "std": 0.0002246328987626584
+            },
+            "auc_pr": {
+              "mean": 0.994606104705702,
+              "std": 0.00030607329406876095
+            },
+            "standard_f1": {
+              "mean": 0.9967657212828188,
+              "std": 1.1102230246251565e-16
+            },
+            "affiliation_f1": {
+              "mean": 0.996563573883161,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.9965635738831615,
+              "std": 0.0
+            }
+          }
+        },
+        "IForest": {
+          "vus_pr": 0.6173217746524198,
+          "vus_roc": 0.9245463010223648,
+          "auc_pr": 0.04728987404653535,
+          "auc_roc": 0.5043057414954094,
+          "standard_f1": 0.09592112873443955,
+          "r_based_f1": 0.11482325508751376,
+          "affiliation_f1": 0.6715000043563801,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.61,
+          "peak_vram_mb": 17.25,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.6173217746524198,
+              "vus_roc": 0.9245463010223648,
+              "auc_pr": 0.04728987404653535,
+              "auc_roc": 0.5043057414954094,
+              "standard_f1": 0.09592112873443955,
+              "r_based_f1": 0.11482325508751376,
+              "affiliation_f1": 0.6715000043563801,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 0.61,
+              "peak_vram_mb": 17.25
+            },
+            "1024": {
+              "vus_pr": 0.6173217746524198,
+              "vus_roc": 0.9245463010223648,
+              "auc_pr": 0.04728987404653535,
+              "auc_roc": 0.5043057414954094,
+              "standard_f1": 0.09592112873443955,
+              "r_based_f1": 0.11482325508751376,
+              "affiliation_f1": 0.6715000043563801,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 0.61,
+              "peak_vram_mb": 17.25
+            },
+            "2025": {
+              "vus_pr": 0.6173217746524198,
+              "vus_roc": 0.9245463010223648,
+              "auc_pr": 0.04728987404653535,
+              "auc_roc": 0.5043057414954094,
+              "standard_f1": 0.09592112873443955,
+              "r_based_f1": 0.11482325508751376,
+              "affiliation_f1": 0.6715000043563801,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 0.62,
+              "peak_vram_mb": 17.25
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.6173217746524198,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.9245463010223648,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.04728987404653535,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.09592112873443955,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.6715000043563801,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.11482325508751375,
+              "std": 1.3877787807814457e-17
+            }
+          }
+        }
+      }
+    }
+  },
+  "failures": [
+    "OPPORTUNITY/PCA: TimeoutExpired: Command '['/usr/bin/python3', '-c', '\\nimport inspect, sys, numpy as np\\nfor _a, _t in ((\"Inf\", np.inf), (\"NaN\", np.nan), (\"float_\", np.float64), (\"int_\", np.int64)):\\n    if not hasattr(np, _a):\\n        setattr(np, _a, _t)\\nimport TSB_AD.model_wrapper as mw\\nfrom TSB_AD.HP_list import Optimal_Multi_algo_HP_dict\\nfrom TSB_AD.model_wrapper import run_Unsupervise_AD\\narr = np.load(sys.argv[1])\\nhp = dict(Optimal_Multi_algo_HP_dict.get(\"PCA\", {}))\\nfn = getattr(mw, \"run_PCA\", None)\\nif fn is not None:\\n    sig = inspect.signature(fn)\\n    if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()):\\n        kw = hp\\n    else:\\n        kw = {k: v for k, v in hp.items() if k in sig.parameters}\\n    raw = fn(arr, **kw)\\nelse:\\n    raw = run_Unsupervise_AD(\"PCA\", arr, **hp)\\nif isinstance(raw, str):\\n    raise RuntimeError(f\"TSB-AD PCA error string: {raw}\")\\nnp.save(sys.argv[2], np.asarray(raw, dtype=np.float64).reshape(-1))\\n', '/tmp/pca_eval_in.npy', '/tmp/pca_score_out.npy']' timed out after 1200 seconds"
+  ]
+}

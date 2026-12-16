@@ -1,0 +1,44 @@
+import numpy as np
+
+
+def compute_val_stats_2d(tr_mat: np.ndarray, va_mat: np.ndarray):
+    med = np.median(va_mat, axis=0, keepdims=True)
+    iqr_tr = np.percentile(tr_mat, 75, axis=0, keepdims=True) - np.percentile(tr_mat, 25, axis=0, keepdims=True)
+    iqr_va = np.percentile(va_mat, 75, axis=0, keepdims=True) - np.percentile(va_mat, 25, axis=0, keepdims=True)
+    floor = max(0.05 * float(np.median(iqr_va)), 1e-3)
+    scale = np.maximum(np.maximum(iqr_va, iqr_tr), floor)
+    return med, scale
+
+
+def compute_val_stats_1d(tr_vec: np.ndarray, va_vec: np.ndarray):
+    med = float(np.median(va_vec))
+    iqr_tr = float(np.percentile(tr_vec, 75) - np.percentile(tr_vec, 25))
+    iqr_va = float(np.percentile(va_vec, 75) - np.percentile(va_vec, 25))
+    upper_va = float(np.percentile(va_vec, 90) - med)
+    scale = max(iqr_va, iqr_tr, upper_va, 1e-3)
+    return med, scale
+
+
+def reduce_channels(mat: np.ndarray, p: float = 2.0) -> np.ndarray:
+    return (np.mean(mat ** p, axis=1)) ** (1.0 / p)
+
+
+def calibrate_2d_stream(tr_mat: np.ndarray, va_mat: np.ndarray, te_mat: np.ndarray) -> np.ndarray:
+    med, scale = compute_val_stats_2d(tr_mat, va_mat)
+    r_tr = reduce_channels(np.maximum(0.0, (tr_mat - med) / scale), 2.0)
+    r_va = reduce_channels(np.maximum(0.0, (va_mat - med) / scale), 2.0)
+    r_te = reduce_channels(np.maximum(0.0, (te_mat - med) / scale), 2.0)
+    m1, s1 = compute_val_stats_1d(r_tr, r_va)
+    return np.maximum(0.0, (r_te - m1) / s1)
+
+
+def calibrate_1d_stream(tr_vec: np.ndarray, va_vec: np.ndarray, te_vec: np.ndarray) -> np.ndarray:
+    med, scale = compute_val_stats_1d(tr_vec, va_vec)
+    return np.maximum(0.0, (te_vec - med) / scale)
+
+
+def log_damped_fusion(z_perp: np.ndarray, z_par: np.ndarray, nu: float = 1.0) -> np.ndarray:
+    if np.isinf(nu):
+        return 0.5 * (z_perp ** 2 + z_par ** 2)
+    coef = (nu + 1.0) / 2.0
+    return coef * (np.log1p((z_perp ** 2) / nu) + np.log1p((z_par ** 2) / nu))

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+results/figures/
+figures/
+data/
+*.pt
+*.pth
+*.log
+.DS_Store
+.ipynb_checkpoints/

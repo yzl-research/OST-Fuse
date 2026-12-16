@@ -1,0 +1,5436 @@
+{
+  "device": "cuda",
+  "all20": {
+    "SMD": {
+      "split_group": "dev_10",
+      "family": "SMD",
+      "filename": "057_SMD_id_1_Facility_tr_4529_1st_4629.csv",
+      "num_channels": 38,
+      "sliding_window": 30,
+      "pca_full_ncomp": {
+        "vus_pr": 0.36712820525412193,
+        "vus_roc": 0.9038253359642221,
+        "auc_pr": 0.3382814330927967,
+        "auc_roc": 0.8627919727084292,
+        "standard_f1": 0.4323354555790882,
+        "r_based_f1": 0.35276055994720357,
+        "affiliation_f1": 0.9065556802414712,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.028,
+        "n_components_kept": 9,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.367445129082001,
+        "vus_roc": 0.9051213910669227,
+        "auc_pr": 0.3383596744700881,
+        "auc_roc": 0.8640784230427281,
+        "standard_f1": 0.4323354555790882,
+        "r_based_f1": 0.3505124333606443,
+        "affiliation_f1": 0.9073418652915678,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.031,
+        "n_components_kept": 38,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 9,
+        "native": {
+          "vus_pr": 0.38481098047575246,
+          "vus_roc": 0.8895594514104087,
+          "auc_pr": 0.3603322263054247,
+          "auc_roc": 0.8478469566954168,
+          "standard_f1": 0.46520377762622434,
+          "r_based_f1": 0.40169051268283434,
+          "affiliation_f1": 0.9255753118434255,
+          "metric_backend": "TSB-AD",
+          "sec": 0.021
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.37997167543356225,
+          "vus_roc": 0.8647718616439973,
+          "auc_pr": 0.3557975958020694,
+          "auc_roc": 0.8354716710459807,
+          "standard_f1": 0.46520377762622434,
+          "r_based_f1": 0.3962366524942733,
+          "affiliation_f1": 0.9250576051717618,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.32438661562685267,
+          "vus_roc": 0.9096211079275823,
+          "auc_pr": 0.31508112324709764,
+          "auc_roc": 0.875351829553306,
+          "standard_f1": 0.3783744589156918,
+          "r_based_f1": 0.3110490268780035,
+          "affiliation_f1": 0.8576710154297579,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 38,
+        "native": {
+          "vus_pr": 0.38512387487093536,
+          "vus_roc": 0.8907515341364696,
+          "auc_pr": 0.3602917738120756,
+          "auc_roc": 0.8491241933307483,
+          "standard_f1": 0.465529499963644,
+          "r_based_f1": 0.40169051268283434,
+          "affiliation_f1": 0.9255753118434255,
+          "metric_backend": "TSB-AD",
+          "sec": 0.036
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.38032801581952086,
+          "vus_roc": 0.8656692109094548,
+          "auc_pr": 0.35576265751026914,
+          "auc_roc": 0.8357657168366776,
+          "standard_f1": 0.465529499963644,
+          "r_based_f1": 0.3880331315574376,
+          "affiliation_f1": 0.9250576051717618,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.34519293858227984,
+          "vus_roc": 0.881135779759782,
+          "auc_pr": 0.3301617399483158,
+          "auc_roc": 0.8396153587804472,
+          "standard_f1": 0.42776235608064145,
+          "r_based_f1": 0.34901760154830075,
+          "affiliation_f1": 0.9148097550010308,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.4383114177707795,
+            "vus_roc": 0.875387015821121,
+            "auc_pr": 0.43798156162705826,
+            "auc_roc": 0.8293191987925893,
+            "standard_f1": 0.5113074731711019,
+            "r_based_f1": 0.38389064825292396,
+            "affiliation_f1": 0.917492962249207,
+            "metric_backend": "TSB-AD",
+            "sec": 10.684,
+            "peak_vram_mb": 21.78
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.43285827551551226,
+            "vus_roc": 0.8468170854547166,
+            "auc_pr": 0.43275042593256136,
+            "auc_roc": 0.813198395904917,
+            "standard_f1": 0.5113074731711019,
+            "r_based_f1": 0.38152908681910447,
+            "affiliation_f1": 0.9235978854708522,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.45894111537640947,
+            "vus_roc": 0.8893295866575931,
+            "auc_pr": 0.4640993550711049,
+            "auc_roc": 0.8471058483607443,
+            "standard_f1": 0.5250751657971624,
+            "r_based_f1": 0.3887148347371669,
+            "affiliation_f1": 0.9270963393521975,
+            "metric_backend": "TSB-AD",
+            "sec": 2.967,
+            "peak_vram_mb": 78.24
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.4554450001227917,
+            "vus_roc": 0.8707964519661049,
+            "auc_pr": 0.46043427452502844,
+            "auc_roc": 0.837673002058915,
+            "standard_f1": 0.5250751657971624,
+            "r_based_f1": 0.4014985638275489,
+            "affiliation_f1": 0.9272866036545054,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.18535170506214527,
+            "vus_roc": 0.7508606549686297,
+            "auc_pr": 0.18120163106793094,
+            "auc_roc": 0.6992112677395904,
+            "standard_f1": 0.3501896749335674,
+            "r_based_f1": 0.08408728046833422,
+            "affiliation_f1": 0.6698779833748688,
+            "metric_backend": "TSB-AD",
+            "sec": 4.964,
+            "peak_vram_mb": 18.28
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.17818566515195053,
+            "vus_roc": 0.7237225121699197,
+            "auc_pr": 0.17522891490255368,
+            "auc_roc": 0.7095842085521751,
+            "standard_f1": 0.3501896749335674,
+            "r_based_f1": 0.2928603535176022,
+            "affiliation_f1": 0.8586561800080854,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.4108682969716033,
+          "vus_roc": 0.912712379468849,
+          "auc_pr": 0.41534990068129807,
+          "auc_roc": 0.8753572785150607,
+          "standard_f1": 0.4832745393696001,
+          "r_based_f1": 0.3690477085544872,
+          "affiliation_f1": 0.90890849843706,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.4486876039666242,
+          "vus_roc": 0.8872224749532955,
+          "auc_pr": 0.42913299782016895,
+          "auc_roc": 0.8484515933061387,
+          "standard_f1": 0.5096653516366437,
+          "r_based_f1": 0.4441416469394445,
+          "affiliation_f1": 0.951607155139306,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.4253383297978297,
+          "vus_roc": 0.9172538306869674,
+          "auc_pr": 0.4280961289696502,
+          "auc_roc": 0.880117392432046,
+          "standard_f1": 0.4892192792731345,
+          "r_based_f1": 0.377899818329194,
+          "affiliation_f1": 0.9133128782791844,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.45893092751572495,
+          "vus_roc": 0.8883831725653414,
+          "auc_pr": 0.44045137574016424,
+          "auc_roc": 0.8507703742128975,
+          "standard_f1": 0.5169252723252942,
+          "r_based_f1": 0.4530226672483737,
+          "affiliation_f1": 0.9542816774583771,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.33861739951736836,
+          "vus_roc": 0.8953419001732128,
+          "auc_pr": 0.329372279214293,
+          "auc_roc": 0.8596629807247437,
+          "standard_f1": 0.39999572543819106,
+          "r_based_f1": 0.37086363665238026,
+          "affiliation_f1": 0.923104876043745,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.33110302218857385,
+          "vus_roc": 0.8555925901040117,
+          "auc_pr": 0.3111007995580075,
+          "auc_roc": 0.8256072669731692,
+          "standard_f1": 0.44032802507215585,
+          "r_based_f1": 0.3267071778218118,
+          "affiliation_f1": 0.8903283055699417,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.24660242381005482,
+        "vus_roc": 0.9180474826975307,
+        "auc_pr": 0.24115776705569653,
+        "auc_roc": 0.8872015380734809,
+        "standard_f1": 0.32927227325436037,
+        "r_based_f1": 0.3642931318762728,
+        "affiliation_f1": 0.9107763018844739,
+        "metric_backend": "TSB-AD",
+        "params": 27689,
+        "train_sec": 5.875
+      }
+    },
+    "MSL": {
+      "split_group": "dev_10",
+      "family": "MSL",
+      "filename": "006_MSL_id_5_Sensor_tr_1150_1st_1250.csv",
+      "num_channels": 55,
+      "sliding_window": 9,
+      "pca_full_ncomp": {
+        "vus_pr": 0.14237611196100305,
+        "vus_roc": 0.5292101641942393,
+        "auc_pr": 0.138186189332128,
+        "auc_roc": 0.5233791952667062,
+        "standard_f1": 0.25480684454863256,
+        "r_based_f1": 0.19552494323476696,
+        "affiliation_f1": 0.7305301478473704,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.008,
+        "n_components_kept": 13,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.14237611196100305,
+        "vus_roc": 0.5292101641942393,
+        "auc_pr": 0.138186189332128,
+        "auc_roc": 0.5233791952667062,
+        "standard_f1": 0.25480684454863256,
+        "r_based_f1": 0.19552494323476696,
+        "affiliation_f1": 0.7305301478473704,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.008,
+        "n_components_kept": 55,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 13,
+        "native": {
+          "vus_pr": 0.14160771347719198,
+          "vus_roc": 0.5252358771145291,
+          "auc_pr": 0.13754232684930948,
+          "auc_roc": 0.5195346164895144,
+          "standard_f1": 0.25480684454863256,
+          "r_based_f1": 0.33280956863968764,
+          "affiliation_f1": 0.7327721482321431,
+          "metric_backend": "TSB-AD",
+          "sec": 0.01
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.14472824460685466,
+          "vus_roc": 0.5561288652534458,
+          "auc_pr": 0.1406885557487918,
+          "auc_roc": 0.5539140881638452,
+          "standard_f1": 0.25480684454863256,
+          "r_based_f1": 0.18654424937202294,
+          "affiliation_f1": 0.7305301478473704,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.13234619876330048,
+          "vus_roc": 0.5842806464347788,
+          "auc_pr": 0.13090303132524247,
+          "auc_roc": 0.5820326215327651,
+          "standard_f1": 0.26140949224757404,
+          "r_based_f1": 0.11344261166637627,
+          "affiliation_f1": 0.7019912176074287,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 55,
+        "native": {
+          "vus_pr": 0.14160771347719198,
+          "vus_roc": 0.5252358771145291,
+          "auc_pr": 0.13754232684930948,
+          "auc_roc": 0.5195346164895144,
+          "standard_f1": 0.25480684454863256,
+          "r_based_f1": 0.33280956863968764,
+          "affiliation_f1": 0.7327721482321431,
+          "metric_backend": "TSB-AD",
+          "sec": 0.01
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.14472824460685466,
+          "vus_roc": 0.5561288652534458,
+          "auc_pr": 0.1406885557487918,
+          "auc_roc": 0.5539140881638452,
+          "standard_f1": 0.25480684454863256,
+          "r_based_f1": 0.18654424937202294,
+          "affiliation_f1": 0.7305301478473704,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.1333046960869889,
+          "vus_roc": 0.5866753239250626,
+          "auc_pr": 0.13191021646604006,
+          "auc_roc": 0.5841898913589001,
+          "standard_f1": 0.26222947623825127,
+          "r_based_f1": 0.18453718087953197,
+          "affiliation_f1": 0.727306308013231,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.14294545342157056,
+            "vus_roc": 0.5507264900320427,
+            "auc_pr": 0.13966189876253365,
+            "auc_roc": 0.5425542101906805,
+            "standard_f1": 0.28936521880643584,
+            "r_based_f1": 0.23323034324503336,
+            "affiliation_f1": 0.7570692284003279,
+            "metric_backend": "TSB-AD",
+            "sec": 0.882,
+            "peak_vram_mb": 22.26
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.14548665598753005,
+            "vus_roc": 0.5732904969278967,
+            "auc_pr": 0.1423500329946779,
+            "auc_roc": 0.5671636570834038,
+            "standard_f1": 0.28936521880643584,
+            "r_based_f1": 0.21676749536190107,
+            "affiliation_f1": 0.7565901656088375,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.14213446884279135,
+            "vus_roc": 0.5761717962190728,
+            "auc_pr": 0.1392220940029269,
+            "auc_roc": 0.5689718519242928,
+            "standard_f1": 0.28462517582798513,
+            "r_based_f1": 0.2159577895182883,
+            "affiliation_f1": 0.7532537053643541,
+            "metric_backend": "TSB-AD",
+            "sec": 1.399,
+            "peak_vram_mb": 85.38
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.14196077355242454,
+            "vus_roc": 0.5836465179646717,
+            "auc_pr": 0.13919988756336782,
+            "auc_roc": 0.5790094555856413,
+            "standard_f1": 0.28462517582798513,
+            "r_based_f1": 0.2161674810359035,
+            "affiliation_f1": 0.7534404353842876,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.1770905810782872,
+            "vus_roc": 0.6187149391295289,
+            "auc_pr": 0.17570343393570861,
+            "auc_roc": 0.6145387014818029,
+            "standard_f1": 0.3215851605778509,
+            "r_based_f1": 0.2436845572738318,
+            "affiliation_f1": 0.7402081401376374,
+            "metric_backend": "TSB-AD",
+            "sec": 1.247,
+            "peak_vram_mb": 18.39
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.17737509594083783,
+            "vus_roc": 0.6182378823220239,
+            "auc_pr": 0.17599598397107524,
+            "auc_roc": 0.6174440376430511,
+            "standard_f1": 0.3215851605778509,
+            "r_based_f1": 0.19967625261629027,
+            "affiliation_f1": 0.7379068428403179,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.14717187673645948,
+          "vus_roc": 0.5980038873759389,
+          "auc_pr": 0.14391466328619257,
+          "auc_roc": 0.5920233649334483,
+          "standard_f1": 0.2868244208600316,
+          "r_based_f1": 0.2146277011888163,
+          "affiliation_f1": 0.7541154787328531,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.12373389021362238,
+          "vus_roc": 0.5515434442264041,
+          "auc_pr": 0.12072846465291007,
+          "auc_roc": 0.5467553344294559,
+          "standard_f1": 0.2581873428355091,
+          "r_based_f1": 0.18646897319328548,
+          "affiliation_f1": 0.7304350278931436,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.14419254424137948,
+          "vus_roc": 0.604722885370701,
+          "auc_pr": 0.1413854980884689,
+          "auc_roc": 0.6002303623248937,
+          "standard_f1": 0.28248108262465854,
+          "r_based_f1": 0.21222745816513267,
+          "affiliation_f1": 0.7516438944720251,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.11963472525336072,
+          "vus_roc": 0.5517182916222135,
+          "auc_pr": 0.11705416416399428,
+          "auc_roc": 0.5478487405116461,
+          "standard_f1": 0.25637271456273825,
+          "r_based_f1": 0.1870872474971849,
+          "affiliation_f1": 0.7300077271894531,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.18333360589624248,
+          "vus_roc": 0.6292453303238362,
+          "auc_pr": 0.18206469485737115,
+          "auc_roc": 0.6256323588436518,
+          "standard_f1": 0.3178524421772984,
+          "r_based_f1": 0.19855418031440877,
+          "affiliation_f1": 0.737153335695971,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.1447450583967475,
+          "vus_roc": 0.5561786684290322,
+          "auc_pr": 0.14072366381316626,
+          "auc_roc": 0.5539826807193118,
+          "standard_f1": 0.25480684454863256,
+          "r_based_f1": 0.1866194452270593,
+          "affiliation_f1": 0.7305301478473704,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.1138136513642893,
+        "vus_roc": 0.5454350915699294,
+        "auc_pr": 0.11117813771598788,
+        "auc_roc": 0.5455081044481254,
+        "standard_f1": 0.22533311675503356,
+        "r_based_f1": 0.20053181208413126,
+        "affiliation_f1": 0.7169047720835521,
+        "metric_backend": "TSB-AD",
+        "params": 28113,
+        "train_sec": 3.02
+      }
+    },
+    "SMAP": {
+      "split_group": "dev_10",
+      "family": "SMAP",
+      "filename": "144_SMAP_id_1_Sensor_tr_2052_1st_5300.csv",
+      "num_channels": 25,
+      "sliding_window": 37,
+      "pca_full_ncomp": {
+        "vus_pr": 0.7084060872288399,
+        "vus_roc": 0.8707842446443135,
+        "auc_pr": 0.7057503171892543,
+        "auc_roc": 0.8658283020592502,
+        "standard_f1": 0.636508188451113,
+        "r_based_f1": 0.3376873323868118,
+        "affiliation_f1": 0.999434300318939,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.006,
+        "n_components_kept": 6,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.6947019572027399,
+        "vus_roc": 0.8636805316045125,
+        "auc_pr": 0.6919057281418921,
+        "auc_roc": 0.8587433635717571,
+        "standard_f1": 0.5973104642464372,
+        "r_based_f1": 0.3376873323868118,
+        "affiliation_f1": 0.999434300318939,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.009,
+        "n_components_kept": 25,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 6,
+        "native": {
+          "vus_pr": 0.7069777073702729,
+          "vus_roc": 0.8695188832828006,
+          "auc_pr": 0.7043212565547734,
+          "auc_roc": 0.8646127896982937,
+          "standard_f1": 0.6324318751705398,
+          "r_based_f1": 0.3376873323868118,
+          "affiliation_f1": 0.9994345904180012,
+          "metric_backend": "TSB-AD",
+          "sec": 0.007
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.7052880735939047,
+          "vus_roc": 0.8670103429221955,
+          "auc_pr": 0.7026675478534221,
+          "auc_roc": 0.8631014589691067,
+          "standard_f1": 0.6324318751705398,
+          "r_based_f1": 0.3376519988136678,
+          "affiliation_f1": 0.999434300318939,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.6868668656721046,
+          "vus_roc": 0.861119095479733,
+          "auc_pr": 0.6831859029476692,
+          "auc_roc": 0.8568166471698152,
+          "standard_f1": 0.584483700515696,
+          "r_based_f1": 0.336645534722591,
+          "affiliation_f1": 0.999116661306286,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 25,
+        "native": {
+          "vus_pr": 0.6976699604294249,
+          "vus_roc": 0.8656825210696845,
+          "auc_pr": 0.694949606333137,
+          "auc_roc": 0.8606902735629074,
+          "standard_f1": 0.6062667798104293,
+          "r_based_f1": 0.3376873323868118,
+          "affiliation_f1": 0.9994378177587248,
+          "metric_backend": "TSB-AD",
+          "sec": 0.01
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.6970176477671216,
+          "vus_roc": 0.8651422240754698,
+          "auc_pr": 0.6942975840390954,
+          "auc_roc": 0.860982194922694,
+          "standard_f1": 0.6062667798104293,
+          "r_based_f1": 0.3376873323868118,
+          "affiliation_f1": 0.999434300318939,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.7116835412297418,
+          "vus_roc": 0.8743298509924465,
+          "auc_pr": 0.7094785144957167,
+          "auc_roc": 0.8704705247994989,
+          "standard_f1": 0.6409568822561914,
+          "r_based_f1": 0.33782197153093835,
+          "affiliation_f1": 0.9994799888481539,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.49911951719771447,
+            "vus_roc": 0.8853571789376119,
+            "auc_pr": 0.49413520594363414,
+            "auc_roc": 0.8802211941992676,
+            "standard_f1": 0.708442145884587,
+            "r_based_f1": 0.33481877599524656,
+            "affiliation_f1": 0.931882444651635,
+            "metric_backend": "TSB-AD",
+            "sec": 2.206,
+            "peak_vram_mb": 21.45
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.49795075887765483,
+            "vus_roc": 0.8873031678831267,
+            "auc_pr": 0.49308683375779083,
+            "auc_roc": 0.8841431789244114,
+            "standard_f1": 0.708442145884587,
+            "r_based_f1": 0.33481877599524656,
+            "affiliation_f1": 0.931882444651635,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.3578903321469337,
+            "vus_roc": 0.5989162607730663,
+            "auc_pr": 0.3516088256413934,
+            "auc_roc": 0.5918598401943119,
+            "standard_f1": 0.47764108857977405,
+            "r_based_f1": 0.3353133353133353,
+            "affiliation_f1": 0.9319106682625592,
+            "metric_backend": "TSB-AD",
+            "sec": 1.513,
+            "peak_vram_mb": 72.13
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.3620978108587641,
+            "vus_roc": 0.6924996883673394,
+            "auc_pr": 0.3566645921643983,
+            "auc_roc": 0.6886644526935058,
+            "standard_f1": 0.47764108857977405,
+            "r_based_f1": 0.33481877599524656,
+            "affiliation_f1": 0.931880337118644,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.527138843234586,
+            "vus_roc": 0.6739733322206826,
+            "auc_pr": 0.5244512058260081,
+            "auc_roc": 0.6692971178434097,
+            "standard_f1": 0.5615344171971102,
+            "r_based_f1": 0.3379180678498647,
+            "affiliation_f1": 0.9994565286722072,
+            "metric_backend": "TSB-AD",
+            "sec": 2.079,
+            "peak_vram_mb": 18.22
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.5230245234465315,
+            "vus_roc": 0.6830057109386596,
+            "auc_pr": 0.5203575923275078,
+            "auc_roc": 0.6807704421120653,
+            "standard_f1": 0.5615344171971102,
+            "r_based_f1": 0.3379180678498647,
+            "affiliation_f1": 0.9994565286722072,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.6550623596340944,
+          "vus_roc": 0.8648287585960726,
+          "auc_pr": 0.6536742073340568,
+          "auc_roc": 0.8611335582733844,
+          "standard_f1": 0.6195421303813433,
+          "r_based_f1": 0.3353133353133353,
+          "affiliation_f1": 0.9926319267708765,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.6709694948443695,
+          "vus_roc": 0.8659345045857403,
+          "auc_pr": 0.6699127595851262,
+          "auc_roc": 0.8628370823735473,
+          "standard_f1": 0.6139041418928463,
+          "r_based_f1": 0.3346577942200975,
+          "affiliation_f1": 0.995194805145258,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.6583175443508731,
+          "vus_roc": 0.8531069039358378,
+          "auc_pr": 0.6543672563315368,
+          "auc_roc": 0.8484653580748496,
+          "standard_f1": 0.5775005912935831,
+          "r_based_f1": 0.3353133353133353,
+          "affiliation_f1": 0.9980780155579854,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.6653998516657876,
+          "vus_roc": 0.8561871858119446,
+          "auc_pr": 0.662036743915726,
+          "auc_roc": 0.8521857611814029,
+          "standard_f1": 0.5829646018809296,
+          "r_based_f1": 0.3351422060070924,
+          "affiliation_f1": 0.9969922899463721,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.6675587115506209,
+          "vus_roc": 0.8512645301871089,
+          "auc_pr": 0.6645476412641196,
+          "auc_roc": 0.8470900683676991,
+          "standard_f1": 0.5683091252464728,
+          "r_based_f1": 0.3379180678498647,
+          "affiliation_f1": 0.9994608799471398,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.6733898285731911,
+          "vus_roc": 0.8526136811486286,
+          "auc_pr": 0.6701618762753958,
+          "auc_roc": 0.8484253251699273,
+          "standard_f1": 0.5885994474438673,
+          "r_based_f1": 0.3379180678498647,
+          "affiliation_f1": 0.9994565286722072,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.7747613229224036,
+        "vus_roc": 0.9180511665131231,
+        "auc_pr": 0.7706882623815703,
+        "auc_roc": 0.9139812440526338,
+        "standard_f1": 0.7605710580437057,
+        "r_based_f1": 0.33469732613827174,
+        "affiliation_f1": 0.9971725289651509,
+        "metric_backend": "TSB-AD",
+        "params": 27458,
+        "train_sec": 2.191
+      }
+    },
+    "SWaT": {
+      "split_group": "dev_10",
+      "family": "SWaT",
+      "filename": "171_SWaT_id_1_Sensor_tr_3749_1st_9522.csv",
+      "num_channels": 66,
+      "sliding_window": 125,
+      "pca_full_ncomp": {
+        "vus_pr": 0.4233338571084157,
+        "vus_roc": 0.8116966740836892,
+        "auc_pr": 0.3636353869620367,
+        "auc_roc": 0.8000300777290728,
+        "standard_f1": 0.5159357695273624,
+        "r_based_f1": 0.15141423560232672,
+        "affiliation_f1": 0.7163249489376029,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.028,
+        "n_components_kept": 16,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.4235266629608847,
+        "vus_roc": 0.8119810584062723,
+        "auc_pr": 0.3638846897575404,
+        "auc_roc": 0.8003645646944658,
+        "standard_f1": 0.5161246549296313,
+        "r_based_f1": 0.15141423560232672,
+        "affiliation_f1": 0.7163249489376029,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.038,
+        "n_components_kept": 66,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 16,
+        "native": {
+          "vus_pr": 0.4252289501845483,
+          "vus_roc": 0.8133227892150683,
+          "auc_pr": 0.36558877349157437,
+          "auc_roc": 0.8018378949591314,
+          "standard_f1": 0.5155569714929882,
+          "r_based_f1": 0.15275142314990517,
+          "affiliation_f1": 0.716322434287181,
+          "metric_backend": "TSB-AD",
+          "sec": 0.026
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.4252289501845483,
+          "vus_roc": 0.8133227892150683,
+          "auc_pr": 0.36558877349157437,
+          "auc_roc": 0.8018378949591314,
+          "standard_f1": 0.5155569714929882,
+          "r_based_f1": 0.5537574446141492,
+          "affiliation_f1": 0.8108078871580923,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.5223455877726942,
+          "vus_roc": 0.8827218813292659,
+          "auc_pr": 0.4413219559493364,
+          "auc_roc": 0.8507519377897741,
+          "standard_f1": 0.6500617647227103,
+          "r_based_f1": 0.506693515296869,
+          "affiliation_f1": 0.864678621176667,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 66,
+        "native": {
+          "vus_pr": 0.42504173329325146,
+          "vus_roc": 0.8131358567224709,
+          "auc_pr": 0.3653857035317308,
+          "auc_roc": 0.8015466324959305,
+          "standard_f1": 0.5155874545690573,
+          "r_based_f1": 0.15275142314990517,
+          "affiliation_f1": 0.716322434287181,
+          "metric_backend": "TSB-AD",
+          "sec": 0.04
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.42504173329325146,
+          "vus_roc": 0.8131358567224709,
+          "auc_pr": 0.3653857035317308,
+          "auc_roc": 0.8015466324959307,
+          "standard_f1": 0.5155874545690573,
+          "r_based_f1": 0.5805927241771016,
+          "affiliation_f1": 0.8108078871580923,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.3910629160268282,
+          "vus_roc": 0.7885739232385889,
+          "auc_pr": 0.32028048701156187,
+          "auc_roc": 0.7688280766357918,
+          "standard_f1": 0.49622387934873,
+          "r_based_f1": 0.15429063382248007,
+          "affiliation_f1": 0.7180240950455438,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.3806666167577065,
+            "vus_roc": 0.733331141645006,
+            "auc_pr": 0.3641388688363438,
+            "auc_roc": 0.7627972799119809,
+            "standard_f1": 0.4543391346571823,
+            "r_based_f1": 0.4898656706013687,
+            "affiliation_f1": 0.7673337641591734,
+            "metric_backend": "TSB-AD",
+            "sec": 2.63,
+            "peak_vram_mb": 22.57
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.3806666167577065,
+            "vus_roc": 0.733331141645006,
+            "auc_pr": 0.3641388688363438,
+            "auc_roc": 0.7627972799119808,
+            "standard_f1": 0.4543391346571823,
+            "r_based_f1": 0.3592536906958795,
+            "affiliation_f1": 0.7669351745811736,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.27299901145994965,
+            "vus_roc": 0.6513596520901213,
+            "auc_pr": 0.24296368100274007,
+            "auc_roc": 0.6536097678893165,
+            "standard_f1": 0.4159053333787594,
+            "r_based_f1": 0.419251297634285,
+            "affiliation_f1": 0.786417514108736,
+            "metric_backend": "TSB-AD",
+            "sec": 9.387,
+            "peak_vram_mb": 90.27
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.20825164529874143,
+            "vus_roc": 0.4601639577374401,
+            "auc_pr": 0.19690646589020866,
+            "auc_roc": 0.47256396764175707,
+            "standard_f1": 0.3001561430846057,
+            "r_based_f1": 0.2467925120002641,
+            "affiliation_f1": 0.6174816094722374,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.6056979158265509,
+            "vus_roc": 0.8961313995805328,
+            "auc_pr": 0.5423328162295324,
+            "auc_roc": 0.8836656019846516,
+            "standard_f1": 0.6835448111403021,
+            "r_based_f1": 0.5216987657942114,
+            "affiliation_f1": 0.716319064944057,
+            "metric_backend": "TSB-AD",
+            "sec": 4.135,
+            "peak_vram_mb": 18.47
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.604613637285564,
+            "vus_roc": 0.8955890562855252,
+            "auc_pr": 0.539173982916578,
+            "auc_roc": 0.8833830931627755,
+            "standard_f1": 0.6835448111403021,
+            "r_based_f1": 0.49722999433823145,
+            "affiliation_f1": 0.8647513145638108,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.49189796192603774,
+          "vus_roc": 0.8544757093993577,
+          "auc_pr": 0.40131194634968104,
+          "auc_roc": 0.834122683424942,
+          "standard_f1": 0.6019516777944096,
+          "r_based_f1": 0.4106937279338879,
+          "affiliation_f1": 0.8181246189082121,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.47513433200724686,
+          "vus_roc": 0.8224351125068854,
+          "auc_pr": 0.42101138063178195,
+          "auc_roc": 0.8301416795878025,
+          "standard_f1": 0.5787443748167775,
+          "r_based_f1": 0.513739382655432,
+          "affiliation_f1": 0.7731928743668166,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.49911924192797164,
+          "vus_roc": 0.8714550860072079,
+          "auc_pr": 0.4177725767632936,
+          "auc_roc": 0.839024994418874,
+          "standard_f1": 0.605072991369657,
+          "r_based_f1": 0.47698096229981696,
+          "affiliation_f1": 0.8446157168718663,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.4202185553132766,
+          "vus_roc": 0.8086060412340348,
+          "auc_pr": 0.35666871571090997,
+          "auc_roc": 0.7943510305863103,
+          "standard_f1": 0.4964430746003243,
+          "r_based_f1": 0.4523378773562023,
+          "affiliation_f1": 0.8115710732812418,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.6225549672825808,
+          "vus_roc": 0.8996845300697853,
+          "auc_pr": 0.5572413293614494,
+          "auc_roc": 0.890489391619753,
+          "standard_f1": 0.6903956339052579,
+          "r_based_f1": 0.5471789362832123,
+          "affiliation_f1": 0.8663295754536227,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.6206890324198219,
+          "vus_roc": 0.9004954152551427,
+          "auc_pr": 0.5432351242372032,
+          "auc_roc": 0.8863901864395112,
+          "standard_f1": 0.6755083217802431,
+          "r_based_f1": 0.5347343293843063,
+          "affiliation_f1": 0.8868587495079893,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.4625747215457909,
+        "vus_roc": 0.8655905207817197,
+        "auc_pr": 0.3811437507666604,
+        "auc_roc": 0.8306443887038663,
+        "standard_f1": 0.608372033547003,
+        "r_based_f1": 0.39098225648875484,
+        "affiliation_f1": 0.8589882408155843,
+        "metric_backend": "TSB-AD",
+        "params": 28487,
+        "train_sec": 6.519
+      }
+    },
+    "Daphnet": {
+      "split_group": "dev_10",
+      "family": "Daphnet",
+      "filename": "018_Daphnet_id_1_HumanActivity_tr_9693_1st_20732.csv",
+      "num_channels": 9,
+      "sliding_window": 59,
+      "pca_full_ncomp": {
+        "vus_pr": 0.3756995037468691,
+        "vus_roc": 0.909846063988459,
+        "auc_pr": 0.35293556412861155,
+        "auc_roc": 0.9017927494790919,
+        "standard_f1": 0.43017352590673724,
+        "r_based_f1": 0.2918639862340042,
+        "affiliation_f1": 0.8929675607137477,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.009,
+        "n_components_kept": 2,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.3781791636377871,
+        "vus_roc": 0.9107875223977528,
+        "auc_pr": 0.3552415672382219,
+        "auc_roc": 0.9030069084586712,
+        "standard_f1": 0.43349736290378715,
+        "r_based_f1": 0.2886827575644772,
+        "affiliation_f1": 0.897947010166756,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.011,
+        "n_components_kept": 9,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 2,
+        "native": {
+          "vus_pr": 0.3759391473991916,
+          "vus_roc": 0.9101234662089264,
+          "auc_pr": 0.35398727418636244,
+          "auc_roc": 0.9021853760295677,
+          "standard_f1": 0.43098068561995073,
+          "r_based_f1": 0.2887839152666409,
+          "affiliation_f1": 0.8982535626604508,
+          "metric_backend": "TSB-AD",
+          "sec": 0.01
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.3759391473991916,
+          "vus_roc": 0.9101234662089264,
+          "auc_pr": 0.35398727418636244,
+          "auc_roc": 0.9021853760295677,
+          "standard_f1": 0.43098068561995073,
+          "r_based_f1": 0.2920819715614994,
+          "affiliation_f1": 0.9122173548094842,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.3856411690027757,
+          "vus_roc": 0.9053030809675595,
+          "auc_pr": 0.36359864623542026,
+          "auc_roc": 0.8963441612551352,
+          "standard_f1": 0.41933633263513465,
+          "r_based_f1": 0.3028917037121747,
+          "affiliation_f1": 0.9135546184918374,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 9,
+        "native": {
+          "vus_pr": 0.3794090372353909,
+          "vus_roc": 0.9111950572010655,
+          "auc_pr": 0.3563802891486805,
+          "auc_roc": 0.9034448679732083,
+          "standard_f1": 0.43409248763811464,
+          "r_based_f1": 0.2911285810566145,
+          "affiliation_f1": 0.8965228856908638,
+          "metric_backend": "TSB-AD",
+          "sec": 0.013
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.3794090372353909,
+          "vus_roc": 0.9111950572010655,
+          "auc_pr": 0.3563802891486805,
+          "auc_roc": 0.9034448679732084,
+          "standard_f1": 0.43409248763811464,
+          "r_based_f1": 0.2936746353481927,
+          "affiliation_f1": 0.9103826529720183,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.36820209879376703,
+          "vus_roc": 0.908353989554588,
+          "auc_pr": 0.3452494370403501,
+          "auc_roc": 0.9003872089454458,
+          "standard_f1": 0.4257981593857977,
+          "r_based_f1": 0.2824623428207483,
+          "affiliation_f1": 0.8730086629501407,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.214945707405262,
+            "vus_roc": 0.7882706232900569,
+            "auc_pr": 0.2077165011533629,
+            "auc_roc": 0.7804672421151172,
+            "standard_f1": 0.2998866167167613,
+            "r_based_f1": 0.26006129852999765,
+            "affiliation_f1": 0.9007012564124406,
+            "metric_backend": "TSB-AD",
+            "sec": 3.512,
+            "peak_vram_mb": 20.99
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.214945707405262,
+            "vus_roc": 0.7882706232900569,
+            "auc_pr": 0.20771650115336288,
+            "auc_roc": 0.7804672421151172,
+            "standard_f1": 0.2998866167167613,
+            "r_based_f1": 0.33629881730013245,
+            "affiliation_f1": 0.9043098180534467,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.33353483931689426,
+            "vus_roc": 0.7966043280786239,
+            "auc_pr": 0.3150855371778003,
+            "auc_roc": 0.7695170962284885,
+            "standard_f1": 0.449747942043093,
+            "r_based_f1": 0.2589921419645903,
+            "affiliation_f1": 0.9040112435365396,
+            "metric_backend": "TSB-AD",
+            "sec": 18.081,
+            "peak_vram_mb": 66.19
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.3330171306616837,
+            "vus_roc": 0.8241543124249681,
+            "auc_pr": 0.31462929409498924,
+            "auc_roc": 0.8048810515822402,
+            "standard_f1": 0.449747942043093,
+            "r_based_f1": 0.2734459778123679,
+            "affiliation_f1": 0.9078292636239027,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.1576282028088717,
+            "vus_roc": 0.740271926213516,
+            "auc_pr": 0.1472636973923911,
+            "auc_roc": 0.7197530738227641,
+            "standard_f1": 0.2677692926356506,
+            "r_based_f1": 0.35681473853180934,
+            "affiliation_f1": 0.8608835604423408,
+            "metric_backend": "TSB-AD",
+            "sec": 10.171,
+            "peak_vram_mb": 18.09
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.15550416758586366,
+            "vus_roc": 0.7340075094108812,
+            "auc_pr": 0.14471248191312217,
+            "auc_roc": 0.7155389707198287,
+            "standard_f1": 0.2677692926356506,
+            "r_based_f1": 0.30206381039874936,
+            "affiliation_f1": 0.8609400968679286,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.3010686723709204,
+          "vus_roc": 0.8368274262747482,
+          "auc_pr": 0.287746646436808,
+          "auc_roc": 0.8264839905317433,
+          "standard_f1": 0.3417617245368521,
+          "r_based_f1": 0.32804123657427886,
+          "affiliation_f1": 0.9071638140056029,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.3169468917094942,
+          "vus_roc": 0.8531053239310188,
+          "auc_pr": 0.3015151727002267,
+          "auc_roc": 0.8420478223090334,
+          "standard_f1": 0.3951743224855264,
+          "r_based_f1": 0.32597038214239343,
+          "affiliation_f1": 0.8876401326333876,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.3936703490275027,
+          "vus_roc": 0.9185192303792774,
+          "auc_pr": 0.37450332115512386,
+          "auc_roc": 0.9106010950202574,
+          "standard_f1": 0.4662760654394158,
+          "r_based_f1": 0.2866573798738408,
+          "affiliation_f1": 0.8956665166802809,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.3866053391972172,
+          "vus_roc": 0.9177676103696564,
+          "auc_pr": 0.3682764037063697,
+          "auc_roc": 0.910557268296159,
+          "standard_f1": 0.4680128002524581,
+          "r_based_f1": 0.2876082241534496,
+          "affiliation_f1": 0.8969811872737808,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.29693085352339743,
+          "vus_roc": 0.8401770320428594,
+          "auc_pr": 0.28147354100971617,
+          "auc_roc": 0.8287801642773328,
+          "standard_f1": 0.36146155393444956,
+          "r_based_f1": 0.3191728282448169,
+          "affiliation_f1": 0.8810456327885373,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.30654201053104096,
+          "vus_roc": 0.8658907866959406,
+          "auc_pr": 0.2880347909013675,
+          "auc_roc": 0.8542895851604592,
+          "standard_f1": 0.38627233698151875,
+          "r_based_f1": 0.2909396512242581,
+          "affiliation_f1": 0.8612004664564884,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.4235842070762511,
+        "vus_roc": 0.9280147016432039,
+        "auc_pr": 0.4023943634452538,
+        "auc_roc": 0.9211141559832953,
+        "standard_f1": 0.4824294247097342,
+        "r_based_f1": 0.289280218425004,
+        "affiliation_f1": 0.9226043657444739,
+        "metric_backend": "TSB-AD",
+        "params": 27278,
+        "train_sec": 3.348
+      }
+    },
+    "Exathlon": {
+      "split_group": "dev_10",
+      "family": "Exathlon",
+      "filename": "174_Exathlon_id_1_Facility_tr_10766_1st_12590.csv",
+      "num_channels": 18,
+      "sliding_window": 23,
+      "pca_full_ncomp": {
+        "vus_pr": 0.9993223864405681,
+        "vus_roc": 0.9998915407022447,
+        "auc_pr": 0.9993524827747962,
+        "auc_roc": 0.9998591344191422,
+        "standard_f1": 0.9922215410338511,
+        "r_based_f1": 0.8332361169905895,
+        "affiliation_f1": 0.9999645771960899,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.012,
+        "n_components_kept": 4,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.9993232344562651,
+        "vus_roc": 0.999892216236169,
+        "auc_pr": 0.9993628458283603,
+        "auc_roc": 0.9998618731297645,
+        "standard_f1": 0.9922215410338511,
+        "r_based_f1": 0.8332361169905895,
+        "affiliation_f1": 0.9999645771960899,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.021,
+        "n_components_kept": 18,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 4,
+        "native": {
+          "vus_pr": 0.9991352064617695,
+          "vus_roc": 0.999846319402199,
+          "auc_pr": 0.9991277149522453,
+          "auc_roc": 0.9998066196429597,
+          "standard_f1": 0.9928792067803704,
+          "r_based_f1": 0.9891179996066383,
+          "affiliation_f1": 0.9999751739404691,
+          "metric_backend": "TSB-AD",
+          "sec": 0.016
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.9991352064617695,
+          "vus_roc": 0.999846319402199,
+          "auc_pr": 0.9991277149522453,
+          "auc_roc": 0.9998066196429597,
+          "standard_f1": 0.9928792067803704,
+          "r_based_f1": 0.9891179996066383,
+          "affiliation_f1": 0.9999781474640571,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.9991507845446974,
+          "vus_roc": 0.9998561828245672,
+          "auc_pr": 0.999248116469564,
+          "auc_roc": 0.9998411547839069,
+          "standard_f1": 0.9899014730879812,
+          "r_based_f1": 0.8036617715109137,
+          "affiliation_f1": 0.9999643133919616,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 18,
+        "native": {
+          "vus_pr": 0.9991373467875221,
+          "vus_roc": 0.999846706683939,
+          "auc_pr": 0.9991138410755424,
+          "auc_roc": 0.9998025731980152,
+          "standard_f1": 0.9928792067803704,
+          "r_based_f1": 0.9891179996066383,
+          "affiliation_f1": 0.9999751739404691,
+          "metric_backend": "TSB-AD",
+          "sec": 0.026
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.9991373467875221,
+          "vus_roc": 0.999846706683939,
+          "auc_pr": 0.9991138410755424,
+          "auc_roc": 0.9998025731980152,
+          "standard_f1": 0.9928792067803704,
+          "r_based_f1": 0.9891179996066383,
+          "affiliation_f1": 0.9999781429116937,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.9992168057045102,
+          "vus_roc": 0.9998662621247599,
+          "auc_pr": 0.9991869301604437,
+          "auc_roc": 0.9998208951720784,
+          "standard_f1": 0.9927714403543669,
+          "r_based_f1": 0.9857437115120609,
+          "affiliation_f1": 0.9999734766294929,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.9834360863193297,
+            "vus_roc": 0.9967603355544304,
+            "auc_pr": 0.9834863755293937,
+            "auc_roc": 0.9965843759667435,
+            "standard_f1": 0.9229248962106157,
+            "r_based_f1": 0.8668624635169679,
+            "affiliation_f1": 0.9995049796772891,
+            "metric_backend": "TSB-AD",
+            "sec": 5.927,
+            "peak_vram_mb": 21.23
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.9834360863193297,
+            "vus_roc": 0.9967603355544304,
+            "auc_pr": 0.9834863755293936,
+            "auc_roc": 0.9965843759667435,
+            "standard_f1": 0.9229248962106157,
+            "r_based_f1": 0.8668707347081617,
+            "affiliation_f1": 0.9995212706180006,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.9695198586148036,
+            "vus_roc": 0.9929207817307826,
+            "auc_pr": 0.9693943080454318,
+            "auc_roc": 0.9922148042495287,
+            "standard_f1": 0.8960943648287847,
+            "r_based_f1": 0.8626339789339448,
+            "affiliation_f1": 0.9968790155295573,
+            "metric_backend": "TSB-AD",
+            "sec": 21.235,
+            "peak_vram_mb": 69.66
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.9684458176713631,
+            "vus_roc": 0.9917394876839672,
+            "auc_pr": 0.9685045986424932,
+            "auc_roc": 0.9913776899607173,
+            "standard_f1": 0.8960943648287847,
+            "r_based_f1": 0.8626339789339448,
+            "affiliation_f1": 0.9968435869109006,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.9995133782202154,
+            "vus_roc": 0.9999295886770794,
+            "auc_pr": 0.9996397614712454,
+            "auc_roc": 0.9999241993367515,
+            "standard_f1": 0.993428829833784,
+            "r_based_f1": 0.9934211617949955,
+            "affiliation_f1": 0.9999781439146027,
+            "metric_backend": "TSB-AD",
+            "sec": 11.755,
+            "peak_vram_mb": 18.15
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.9995133782202154,
+            "vus_roc": 0.9999295886770794,
+            "auc_pr": 0.9996397614712454,
+            "auc_roc": 0.9999241993367515,
+            "standard_f1": 0.993428829833784,
+            "r_based_f1": 0.9926868197177392,
+            "affiliation_f1": 0.9999781530193295,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.999475807763544,
+          "vus_roc": 0.9999244701574517,
+          "auc_pr": 0.99968769226345,
+          "auc_roc": 0.9999345448161271,
+          "standard_f1": 0.992786127691308,
+          "r_based_f1": 0.7945350091496802,
+          "affiliation_f1": 0.9999700824626826,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.999690783898214,
+          "vus_roc": 0.9999539490464887,
+          "auc_pr": 0.999770297528088,
+          "auc_roc": 0.9999510318540733,
+          "standard_f1": 0.9960307703151365,
+          "r_based_f1": 0.9938577802832502,
+          "affiliation_f1": 0.9999825177303842,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.9994819679314316,
+          "vus_roc": 0.9999269294467693,
+          "auc_pr": 0.9995617378862858,
+          "auc_roc": 0.9999097663317719,
+          "standard_f1": 0.989084575573017,
+          "r_based_f1": 0.9867337235497168,
+          "affiliation_f1": 0.9999469378410286,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.9995994923037991,
+          "vus_roc": 0.9999449882394279,
+          "auc_pr": 0.9997324498988884,
+          "auc_roc": 0.9999439522871147,
+          "standard_f1": 0.9928923342657704,
+          "r_based_f1": 0.9919960292860376,
+          "affiliation_f1": 0.9999779498569105,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.9993164846513919,
+          "vus_roc": 0.9998925527431172,
+          "auc_pr": 0.9994264475941524,
+          "auc_roc": 0.9998788736759524,
+          "standard_f1": 0.9920320372969745,
+          "r_based_f1": 0.9889627039706599,
+          "affiliation_f1": 0.99997269605664,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.999390235074829,
+          "vus_roc": 0.9999048966965156,
+          "auc_pr": 0.9994451852391557,
+          "auc_roc": 0.9998807839266115,
+          "standard_f1": 0.9933381954352162,
+          "r_based_f1": 0.9927639025057098,
+          "affiliation_f1": 0.9999781852551729,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.9991848992318744,
+        "vus_roc": 0.9998790296438546,
+        "auc_pr": 0.9992169972033378,
+        "auc_roc": 0.9998555398614505,
+        "standard_f1": 0.9900288303091012,
+        "r_based_f1": 0.3531761889915509,
+        "affiliation_f1": 0.9999428807368704,
+        "metric_backend": "TSB-AD",
+        "params": 27359,
+        "train_sec": 5.856
+      }
+    },
+    "SMD_2": {
+      "split_group": "dev_10",
+      "family": "SMD",
+      "filename": "058_SMD_id_2_Facility_tr_1087_1st_1187.csv",
+      "num_channels": 38,
+      "sliding_window": 125,
+      "pca_full_ncomp": {
+        "vus_pr": 0.49834085038680614,
+        "vus_roc": 0.9220343986438869,
+        "auc_pr": 0.4193875645052372,
+        "auc_roc": 0.8611118870333262,
+        "standard_f1": 0.45274273978656243,
+        "r_based_f1": 0.5202296510944077,
+        "affiliation_f1": 0.9752790563239845,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.018,
+        "n_components_kept": 9,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.5005985420343602,
+        "vus_roc": 0.9236008891725301,
+        "auc_pr": 0.4212665898247323,
+        "auc_roc": 0.8634432007519796,
+        "standard_f1": 0.45274273978656243,
+        "r_based_f1": 0.5202370053770018,
+        "affiliation_f1": 0.9752790563239845,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.036,
+        "n_components_kept": 38,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 9,
+        "native": {
+          "vus_pr": 0.49181448426163343,
+          "vus_roc": 0.9063425700333024,
+          "auc_pr": 0.41007904402755857,
+          "auc_roc": 0.8340904117233296,
+          "standard_f1": 0.4472622110807564,
+          "r_based_f1": 0.5406651627195493,
+          "affiliation_f1": 0.979214861411046,
+          "metric_backend": "TSB-AD",
+          "sec": 0.02
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.49181448426163343,
+          "vus_roc": 0.9063425700333024,
+          "auc_pr": 0.4100790440275586,
+          "auc_roc": 0.8340904117233296,
+          "standard_f1": 0.4472622110807564,
+          "r_based_f1": 0.544498899258619,
+          "affiliation_f1": 0.9811733505769719,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.5016366715977006,
+          "vus_roc": 0.9721453352600348,
+          "auc_pr": 0.4317704196755282,
+          "auc_roc": 0.9459101456738537,
+          "standard_f1": 0.6140253856704166,
+          "r_based_f1": 0.5108641746619241,
+          "affiliation_f1": 0.9633604821195965,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 38,
+        "native": {
+          "vus_pr": 0.4934671432855884,
+          "vus_roc": 0.9077748185389203,
+          "auc_pr": 0.41175551271315364,
+          "auc_roc": 0.8362702464233944,
+          "standard_f1": 0.45074679294602826,
+          "r_based_f1": 0.5406651627195493,
+          "affiliation_f1": 0.979214861411046,
+          "metric_backend": "TSB-AD",
+          "sec": 0.036
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.4934671432855884,
+          "vus_roc": 0.9077748185389203,
+          "auc_pr": 0.41175551271315375,
+          "auc_roc": 0.8362702464233944,
+          "standard_f1": 0.45074679294602826,
+          "r_based_f1": 0.5442124374239458,
+          "affiliation_f1": 0.9811733505769719,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.48853468353380924,
+          "vus_roc": 0.9295079061813062,
+          "auc_pr": 0.4073922913195582,
+          "auc_roc": 0.8712187647761717,
+          "standard_f1": 0.40863558959629764,
+          "r_based_f1": 0.2702226758563584,
+          "affiliation_f1": 0.8029512826347184,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.49717361452963565,
+            "vus_roc": 0.9611728074765077,
+            "auc_pr": 0.3993990749550101,
+            "auc_roc": 0.9191892847992403,
+            "standard_f1": 0.44903987281509944,
+            "r_based_f1": 0.4191561641536217,
+            "affiliation_f1": 0.9054405646115458,
+            "metric_backend": "TSB-AD",
+            "sec": 1.804,
+            "peak_vram_mb": 21.8
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.49717059843860345,
+            "vus_roc": 0.9611499293589904,
+            "auc_pr": 0.3992830408446516,
+            "auc_roc": 0.918405603361865,
+            "standard_f1": 0.44903987281509944,
+            "r_based_f1": 0.4192200263271178,
+            "affiliation_f1": 0.9054403591301051,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.5313958765585359,
+            "vus_roc": 0.9698293888578671,
+            "auc_pr": 0.4483249859624662,
+            "auc_roc": 0.939254031549314,
+            "standard_f1": 0.49532854145969046,
+            "r_based_f1": 0.4561249169807373,
+            "affiliation_f1": 0.9528195912521192,
+            "metric_backend": "TSB-AD",
+            "sec": 3.479,
+            "peak_vram_mb": 77.97
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.531392914333305,
+            "vus_roc": 0.9698116580814782,
+            "auc_pr": 0.4482159457698299,
+            "auc_roc": 0.9387449949058333,
+            "standard_f1": 0.49532854145969046,
+            "r_based_f1": 0.4665592276567892,
+            "affiliation_f1": 0.9528195912521192,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.48895624306627955,
+            "vus_roc": 0.9538746825052568,
+            "auc_pr": 0.42051623269345356,
+            "auc_roc": 0.9314956328247401,
+            "standard_f1": 0.4610020698463423,
+            "r_based_f1": 0.21164995631390587,
+            "affiliation_f1": 0.6696509512751421,
+            "metric_backend": "TSB-AD",
+            "sec": 1.394,
+            "peak_vram_mb": 18.28
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.48895624306627955,
+            "vus_roc": 0.9538746825052568,
+            "auc_pr": 0.42051623269345356,
+            "auc_roc": 0.9314956328247402,
+            "standard_f1": 0.4610020698463423,
+            "r_based_f1": 0.4669201529302468,
+            "affiliation_f1": 0.903985810726546,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.6495716190321214,
+          "vus_roc": 0.9792025284170118,
+          "auc_pr": 0.5448569381591201,
+          "auc_roc": 0.9532540119137313,
+          "standard_f1": 0.610232849183878,
+          "r_based_f1": 0.507099985106225,
+          "affiliation_f1": 0.9740296607150138,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.5784208777367896,
+          "vus_roc": 0.9538452689459604,
+          "auc_pr": 0.4853308583574626,
+          "auc_roc": 0.9130072749833494,
+          "standard_f1": 0.4826308170098406,
+          "r_based_f1": 0.5343890673552353,
+          "affiliation_f1": 0.9775687456569622,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.7522795763268209,
+          "vus_roc": 0.9863088833051742,
+          "auc_pr": 0.6329251284061241,
+          "auc_roc": 0.9625797418427614,
+          "standard_f1": 0.6097334596059828,
+          "r_based_f1": 0.5115577047246787,
+          "affiliation_f1": 0.9754744230089837,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.5976225079468614,
+          "vus_roc": 0.9612587395736836,
+          "auc_pr": 0.5068080900440135,
+          "auc_roc": 0.9330959328057695,
+          "standard_f1": 0.47799838466238864,
+          "r_based_f1": 0.5436812959897501,
+          "affiliation_f1": 0.9769513204906993,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.5485926461801587,
+          "vus_roc": 0.9773616941728597,
+          "auc_pr": 0.4862860923436897,
+          "auc_roc": 0.9662814292043821,
+          "standard_f1": 0.6071283704179744,
+          "r_based_f1": 0.4917340837080031,
+          "affiliation_f1": 0.9227761482009891,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.4719951353121271,
+          "vus_roc": 0.9437081169569139,
+          "auc_pr": 0.39703794543039184,
+          "auc_roc": 0.8956734577279162,
+          "standard_f1": 0.4659098105842886,
+          "r_based_f1": 0.48361769105830377,
+          "affiliation_f1": 0.9050201229387747,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.7701727673877272,
+        "vus_roc": 0.9880818756583385,
+        "auc_pr": 0.675084172141046,
+        "auc_roc": 0.9788598884002162,
+        "standard_f1": 0.6645368445192756,
+        "r_based_f1": 0.5028650679583937,
+        "affiliation_f1": 0.976205774816037,
+        "metric_backend": "TSB-AD",
+        "params": 27689,
+        "train_sec": 2.224
+      }
+    },
+    "MSL_2": {
+      "split_group": "dev_10",
+      "family": "MSL",
+      "filename": "011_MSL_id_10_Sensor_tr_1525_1st_4590.csv",
+      "num_channels": 55,
+      "sliding_window": 125,
+      "pca_full_ncomp": {
+        "vus_pr": 0.2903556281782768,
+        "vus_roc": 0.7971313272763827,
+        "auc_pr": 0.1106285745423185,
+        "auc_roc": 0.6967040215471928,
+        "standard_f1": 0.290904273220282,
+        "r_based_f1": 0.5241292131377346,
+        "affiliation_f1": 0.9909920375369644,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.009,
+        "n_components_kept": 13,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.2903556281782768,
+        "vus_roc": 0.7971313272763827,
+        "auc_pr": 0.1106285745423185,
+        "auc_roc": 0.6967040215471928,
+        "standard_f1": 0.290904273220282,
+        "r_based_f1": 0.5241292131377346,
+        "affiliation_f1": 0.9909920375369644,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.009,
+        "n_components_kept": 55,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 13,
+        "native": {
+          "vus_pr": 0.29040548536674193,
+          "vus_roc": 0.7976327482240156,
+          "auc_pr": 0.11065532145950555,
+          "auc_roc": 0.6973129564864883,
+          "standard_f1": 0.290904273220282,
+          "r_based_f1": 0.5241292131377346,
+          "affiliation_f1": 0.9909920375369644,
+          "metric_backend": "TSB-AD",
+          "sec": 0.011
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.29035930740771954,
+          "vus_roc": 0.7972914235063958,
+          "auc_pr": 0.11041058053194058,
+          "auc_roc": 0.6983384407143004,
+          "standard_f1": 0.290904273220282,
+          "r_based_f1": 0.5241292131377346,
+          "affiliation_f1": 0.9909920375369644,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.17616927133998578,
+          "vus_roc": 0.8337936966641742,
+          "auc_pr": 0.14010738145374377,
+          "auc_roc": 0.7583610460282669,
+          "standard_f1": 0.2690534489803182,
+          "r_based_f1": 0.24078432700611274,
+          "affiliation_f1": 0.8774985868588223,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 55,
+        "native": {
+          "vus_pr": 0.29040548536674193,
+          "vus_roc": 0.7976327482240156,
+          "auc_pr": 0.11065532145950555,
+          "auc_roc": 0.6973129564864883,
+          "standard_f1": 0.290904273220282,
+          "r_based_f1": 0.5241292131377346,
+          "affiliation_f1": 0.9909920375369644,
+          "metric_backend": "TSB-AD",
+          "sec": 0.01
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.29035930740771954,
+          "vus_roc": 0.7972914235063958,
+          "auc_pr": 0.11041058053194058,
+          "auc_roc": 0.6983384407143004,
+          "standard_f1": 0.290904273220282,
+          "r_based_f1": 0.5241292131377346,
+          "affiliation_f1": 0.9909920375369644,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.08883950092573875,
+          "vus_roc": 0.7701381591098856,
+          "auc_pr": 0.050885312024113075,
+          "auc_roc": 0.671425921218076,
+          "standard_f1": 0.12887087526620733,
+          "r_based_f1": 0.42623233293558654,
+          "affiliation_f1": 0.9570425782714962,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.16249880670930836,
+            "vus_roc": 0.6654123959370957,
+            "auc_pr": 0.08381209854848981,
+            "auc_roc": 0.49411162490294824,
+            "standard_f1": 0.2749951643428452,
+            "r_based_f1": 0.4228690566215079,
+            "affiliation_f1": 0.9909402233207165,
+            "metric_backend": "TSB-AD",
+            "sec": 1.254,
+            "peak_vram_mb": 22.27
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.16403092125309776,
+            "vus_roc": 0.6933666006944221,
+            "auc_pr": 0.08622242300289358,
+            "auc_roc": 0.560807607478305,
+            "standard_f1": 0.2749951643428452,
+            "r_based_f1": 0.4228690566215079,
+            "affiliation_f1": 0.9909402233207165,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.1863223540487971,
+            "vus_roc": 0.8041603791847505,
+            "auc_pr": 0.1287861479090595,
+            "auc_roc": 0.7202145787097792,
+            "standard_f1": 0.2886548435562748,
+            "r_based_f1": 0.42859338630606486,
+            "affiliation_f1": 0.9914296977318207,
+            "metric_backend": "TSB-AD",
+            "sec": 1.617,
+            "peak_vram_mb": 85.39
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.18623392196519092,
+            "vus_roc": 0.8033882872906561,
+            "auc_pr": 0.12839416906216825,
+            "auc_roc": 0.7207230265011234,
+            "standard_f1": 0.2886548435562748,
+            "r_based_f1": 0.4304858175050911,
+            "affiliation_f1": 0.9914296977318207,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.04912131096846096,
+            "vus_roc": 0.652668929809852,
+            "auc_pr": 0.03127681639885562,
+            "auc_roc": 0.567933606337733,
+            "standard_f1": 0.0898861387546102,
+            "r_based_f1": 0.41980073998766065,
+            "affiliation_f1": 0.8130549069798487,
+            "metric_backend": "TSB-AD",
+            "sec": 1.597,
+            "peak_vram_mb": 18.4
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.04912131096846096,
+            "vus_roc": 0.652668929809852,
+            "auc_pr": 0.03129920035740443,
+            "auc_roc": 0.5679275942861463,
+            "standard_f1": 0.0898861387546102,
+            "r_based_f1": 0.41980073998766065,
+            "affiliation_f1": 0.8134568438591289,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.21806592328191643,
+          "vus_roc": 0.7696328399237494,
+          "auc_pr": 0.1507739377039134,
+          "auc_roc": 0.6554707951711202,
+          "standard_f1": 0.35097029544997815,
+          "r_based_f1": 0.34177215189873417,
+          "affiliation_f1": 0.9909402233207165,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.1471381005601088,
+          "vus_roc": 0.7971573598793001,
+          "auc_pr": 0.08458904502448264,
+          "auc_roc": 0.7018219951766169,
+          "standard_f1": 0.20983116507010593,
+          "r_based_f1": 0.5241292131377346,
+          "affiliation_f1": 0.9909402233207165,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.2448014000142798,
+          "vus_roc": 0.8416365089443002,
+          "auc_pr": 0.18417054200666177,
+          "auc_roc": 0.7606799802117616,
+          "standard_f1": 0.36969218206383797,
+          "r_based_f1": 0.34177215189873417,
+          "affiliation_f1": 0.9909402233207165,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.1660870352695223,
+          "vus_roc": 0.8010029164398265,
+          "auc_pr": 0.11380446837808383,
+          "auc_roc": 0.7115340350828976,
+          "standard_f1": 0.2199950803322389,
+          "r_based_f1": 0.5241292131377346,
+          "affiliation_f1": 0.9909920375369644,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.14947132954514092,
+          "vus_roc": 0.809814221483195,
+          "auc_pr": 0.11630485356811604,
+          "auc_roc": 0.7323280037927458,
+          "standard_f1": 0.2653981357947476,
+          "r_based_f1": 0.3182799371963479,
+          "affiliation_f1": 0.8774985868588223,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.28715348598168805,
+          "vus_roc": 0.8003872116090855,
+          "auc_pr": 0.10311258946818581,
+          "auc_roc": 0.7092460200218496,
+          "standard_f1": 0.28168540553266624,
+          "r_based_f1": 0.4304858175050911,
+          "affiliation_f1": 0.8187927322840343,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.5332685155571812,
+        "vus_roc": 0.8517733993642213,
+        "auc_pr": 0.3697639895304366,
+        "auc_roc": 0.7773806006554853,
+        "standard_f1": 0.5024584765880893,
+        "r_based_f1": 0.42623233293558654,
+        "affiliation_f1": 0.9940989956240786,
+        "metric_backend": "TSB-AD",
+        "params": 28113,
+        "train_sec": 3.409
+      }
+    },
+    "SMAP_2": {
+      "split_group": "dev_10",
+      "family": "SMAP",
+      "filename": "145_SMAP_id_2_Sensor_tr_2133_1st_5400.csv",
+      "num_channels": 25,
+      "sliding_window": 46,
+      "pca_full_ncomp": {
+        "vus_pr": 0.2372063441120703,
+        "vus_roc": 0.6818110787184078,
+        "auc_pr": 0.23753884486291535,
+        "auc_roc": 0.673365017363041,
+        "standard_f1": 0.40409196256163715,
+        "r_based_f1": 0.23662183767516223,
+        "affiliation_f1": 0.8139402148001438,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.006,
+        "n_components_kept": 6,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.24424585443917637,
+        "vus_roc": 0.6891650367371002,
+        "auc_pr": 0.24227050867388897,
+        "auc_roc": 0.6808563024948533,
+        "standard_f1": 0.3992756482059596,
+        "r_based_f1": 0.23662183767516223,
+        "affiliation_f1": 0.8083334031572013,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.008,
+        "n_components_kept": 25,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 6,
+        "native": {
+          "vus_pr": 0.24119919870583062,
+          "vus_roc": 0.6829053389957452,
+          "auc_pr": 0.2393173545099074,
+          "auc_roc": 0.674348219009973,
+          "standard_f1": 0.40109906288208835,
+          "r_based_f1": 0.23662183767516223,
+          "affiliation_f1": 0.8104649518398291,
+          "metric_backend": "TSB-AD",
+          "sec": 0.007
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.23990414252833492,
+          "vus_roc": 0.6876532242520427,
+          "auc_pr": 0.23789081948680052,
+          "auc_roc": 0.6814455843185729,
+          "standard_f1": 0.40109906288208835,
+          "r_based_f1": 0.23662183767516223,
+          "affiliation_f1": 0.8139402148001438,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.18828619785474585,
+          "vus_roc": 0.6912519912661979,
+          "auc_pr": 0.18613486342674693,
+          "auc_roc": 0.685470513954905,
+          "standard_f1": 0.3671257019780062,
+          "r_based_f1": 0.2327512167191526,
+          "affiliation_f1": 0.8008276989207759,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 25,
+        "native": {
+          "vus_pr": 0.24479335751844594,
+          "vus_roc": 0.6893267527873097,
+          "auc_pr": 0.24249691439144422,
+          "auc_roc": 0.6809299453542195,
+          "standard_f1": 0.3992756482059596,
+          "r_based_f1": 0.23662183767516223,
+          "affiliation_f1": 0.8070028221732262,
+          "metric_backend": "TSB-AD",
+          "sec": 0.009
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.24335290915264315,
+          "vus_roc": 0.7027134368112493,
+          "auc_pr": 0.24091210741793187,
+          "auc_roc": 0.6968469462390452,
+          "standard_f1": 0.3992756482059596,
+          "r_based_f1": 0.23662183767516223,
+          "affiliation_f1": 0.8107961267744805,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.22810428899783175,
+          "vus_roc": 0.7044124515839226,
+          "auc_pr": 0.2274751810413991,
+          "auc_roc": 0.6981532038256493,
+          "standard_f1": 0.37010681626367287,
+          "r_based_f1": 0.3351149118118653,
+          "affiliation_f1": 0.9726500580989762,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.23210092122347661,
+            "vus_roc": 0.6886917003302506,
+            "auc_pr": 0.22683669061156003,
+            "auc_roc": 0.6814326620809859,
+            "standard_f1": 0.40700720783596706,
+            "r_based_f1": 0.3351149118118653,
+            "affiliation_f1": 0.9726500580989762,
+            "metric_backend": "TSB-AD",
+            "sec": 1.591,
+            "peak_vram_mb": 21.45
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.23143773451261931,
+            "vus_roc": 0.6934416431001161,
+            "auc_pr": 0.22596565802431112,
+            "auc_roc": 0.6877956830277941,
+            "standard_f1": 0.40700720783596706,
+            "r_based_f1": 0.3351149118118653,
+            "affiliation_f1": 0.9726500580989762,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.16968831949058868,
+            "vus_roc": 0.6793837015871369,
+            "auc_pr": 0.16597923655580415,
+            "auc_roc": 0.6702834110705505,
+            "standard_f1": 0.31859790807222144,
+            "r_based_f1": 0.3351149118118653,
+            "affiliation_f1": 0.9726500580989762,
+            "metric_backend": "TSB-AD",
+            "sec": 3.309,
+            "peak_vram_mb": 72.14
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.16845566702027542,
+            "vus_roc": 0.685064970422757,
+            "auc_pr": 0.16464454315710364,
+            "auc_roc": 0.6779997932441986,
+            "standard_f1": 0.31859790807222144,
+            "r_based_f1": 0.3351149118118653,
+            "affiliation_f1": 0.9726500580989762,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.2521239163213235,
+            "vus_roc": 0.7162840108956472,
+            "auc_pr": 0.2507438093618626,
+            "auc_roc": 0.7092775830024499,
+            "standard_f1": 0.4213514724297509,
+            "r_based_f1": 0.1551427870059733,
+            "affiliation_f1": 0.7497840986460403,
+            "metric_backend": "TSB-AD",
+            "sec": 2.277,
+            "peak_vram_mb": 18.22
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.24952456860817404,
+            "vus_roc": 0.7067953033185256,
+            "auc_pr": 0.24828793199275503,
+            "auc_roc": 0.7058160907146637,
+            "standard_f1": 0.4213514724297509,
+            "r_based_f1": 0.1551427870059733,
+            "affiliation_f1": 0.7498114159806277,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.22231006153072178,
+          "vus_roc": 0.6990954689537318,
+          "auc_pr": 0.21711166836176254,
+          "auc_roc": 0.6929235881691218,
+          "standard_f1": 0.38046446573638776,
+          "r_based_f1": 0.2412285379119121,
+          "affiliation_f1": 0.8759962424442791,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.23821481810256095,
+          "vus_roc": 0.6942062982006187,
+          "auc_pr": 0.23129019532876757,
+          "auc_roc": 0.687625609707296,
+          "standard_f1": 0.40822829975556396,
+          "r_based_f1": 0.25100080064051244,
+          "affiliation_f1": 0.806702147842413,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.16832442779450635,
+          "vus_roc": 0.6747308054371692,
+          "auc_pr": 0.1642503258746837,
+          "auc_roc": 0.6683711978052761,
+          "standard_f1": 0.30042446322511257,
+          "r_based_f1": 0.23662183767516223,
+          "affiliation_f1": 0.8759962424442791,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.19146014440514478,
+          "vus_roc": 0.6814615390367413,
+          "auc_pr": 0.18742307583252124,
+          "auc_roc": 0.674395739496583,
+          "standard_f1": 0.3308502785865706,
+          "r_based_f1": 0.25100080064051244,
+          "affiliation_f1": 0.8244924324344987,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.19578331458519685,
+          "vus_roc": 0.6953465235400345,
+          "auc_pr": 0.19358836603479526,
+          "auc_roc": 0.689998299266795,
+          "standard_f1": 0.38845674109310596,
+          "r_based_f1": 0.2415343633457645,
+          "affiliation_f1": 0.8008276989207759,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.258495277882329,
+          "vus_roc": 0.7013486833032391,
+          "auc_pr": 0.25612807403164095,
+          "auc_roc": 0.6959033449976213,
+          "standard_f1": 0.414228670355544,
+          "r_based_f1": 0.2773851590106007,
+          "affiliation_f1": 0.8164313783217338,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.20386272083953913,
+        "vus_roc": 0.7411075395999611,
+        "auc_pr": 0.19951983564914963,
+        "auc_roc": 0.7343136541086602,
+        "standard_f1": 0.35871763407299784,
+        "r_based_f1": 0.251797986255394,
+        "affiliation_f1": 0.808334533713205,
+        "metric_backend": "TSB-AD",
+        "params": 27458,
+        "train_sec": 2.185
+      }
+    },
+    "Exathlon_2": {
+      "split_group": "dev_10",
+      "family": "Exathlon",
+      "filename": "175_Exathlon_id_2_Facility_tr_10684_1st_10784.csv",
+      "num_channels": 8,
+      "sliding_window": 10,
+      "pca_full_ncomp": {
+        "vus_pr": 0.9979523185917241,
+        "vus_roc": 0.9994702835376941,
+        "auc_pr": 0.9978090023554776,
+        "auc_roc": 0.9988267590338221,
+        "standard_f1": 0.9870495848882721,
+        "r_based_f1": 0.984039046148986,
+        "affiliation_f1": 0.9999871057775903,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.008,
+        "n_components_kept": 2,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.9978759101517354,
+        "vus_roc": 0.9994960615568325,
+        "auc_pr": 0.9977668196874014,
+        "auc_roc": 0.9989012721418978,
+        "standard_f1": 0.987438228073978,
+        "r_based_f1": 0.984039046148986,
+        "affiliation_f1": 0.9999836887306104,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.011,
+        "n_components_kept": 8,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 2,
+        "native": {
+          "vus_pr": 0.9979734449905312,
+          "vus_roc": 0.9995913644796424,
+          "auc_pr": 0.9979059433549704,
+          "auc_roc": 0.9992565344291459,
+          "standard_f1": 0.9883903586959893,
+          "r_based_f1": 0.9839326250377032,
+          "affiliation_f1": 0.9999892034722561,
+          "metric_backend": "TSB-AD",
+          "sec": 0.01
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.9979734449905312,
+          "vus_roc": 0.9995913644796424,
+          "auc_pr": 0.9979059433549704,
+          "auc_roc": 0.9992565344291459,
+          "standard_f1": 0.9883903586959893,
+          "r_based_f1": 0.984039046148986,
+          "affiliation_f1": 0.9999891317530061,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.998123059154307,
+          "vus_roc": 0.9996044966613469,
+          "auc_pr": 0.9978919731229238,
+          "auc_roc": 0.9990723273929736,
+          "standard_f1": 0.9897460984514999,
+          "r_based_f1": 0.980613657035378,
+          "affiliation_f1": 0.9999844066971,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 8,
+        "native": {
+          "vus_pr": 0.9978756460471885,
+          "vus_roc": 0.9995277314371865,
+          "auc_pr": 0.9978106793956094,
+          "auc_roc": 0.998975096073462,
+          "standard_f1": 0.987025352483344,
+          "r_based_f1": 0.984039046148986,
+          "affiliation_f1": 0.9999806875338729,
+          "metric_backend": "TSB-AD",
+          "sec": 0.013
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.9978706639947489,
+          "vus_roc": 0.9995228778301288,
+          "auc_pr": 0.9977946356778188,
+          "auc_roc": 0.9989831774885087,
+          "standard_f1": 0.987025352483344,
+          "r_based_f1": 0.984039046148986,
+          "affiliation_f1": 0.9999809180421854,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.9951032579538183,
+          "vus_roc": 0.9988378683787594,
+          "auc_pr": 0.9950270072874334,
+          "auc_roc": 0.9983323159091597,
+          "standard_f1": 0.9841135112195901,
+          "r_based_f1": 0.9807207744912699,
+          "affiliation_f1": 0.9999582033055665,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.1750851087275328,
+            "vus_roc": 0.5922324126995876,
+            "auc_pr": 0.1766147440434238,
+            "auc_roc": 0.5914762567000366,
+            "standard_f1": 0.29802543194626724,
+            "r_based_f1": 0.3730747863837896,
+            "affiliation_f1": 0.9721368453498439,
+            "metric_backend": "TSB-AD",
+            "sec": 4.059,
+            "peak_vram_mb": 20.97
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.1747661153038922,
+            "vus_roc": 0.5913237592192994,
+            "auc_pr": 0.1763254419796226,
+            "auc_roc": 0.5907896153734604,
+            "standard_f1": 0.29802543194626724,
+            "r_based_f1": 0.3734851323309243,
+            "affiliation_f1": 0.9721494214417497,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.05685337314718844,
+            "vus_roc": 0.02813873329338085,
+            "auc_pr": 0.05486842409657155,
+            "auc_roc": 0.028494823320371208,
+            "standard_f1": 0.1904960254224134,
+            "r_based_f1": 0.6527210896121969,
+            "affiliation_f1": 0.6728958795839843,
+            "metric_backend": "TSB-AD",
+            "sec": 19.981,
+            "peak_vram_mb": 65.82
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.10175087730257569,
+            "vus_roc": 0.1998849114626834,
+            "auc_pr": 0.10166327453153894,
+            "auc_roc": 0.19929993203817103,
+            "standard_f1": 0.1904960254224134,
+            "r_based_f1": 0.043312744786124124,
+            "affiliation_f1": 0.6467812806554153,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.9788128647572961,
+            "vus_roc": 0.989439011799909,
+            "auc_pr": 0.9788602542327546,
+            "auc_roc": 0.9888709807830925,
+            "standard_f1": 0.9811929601385286,
+            "r_based_f1": 0.9845746900510747,
+            "affiliation_f1": 0.9999476663872836,
+            "metric_backend": "TSB-AD",
+            "sec": 11.257,
+            "peak_vram_mb": 18.1
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.9783880924855551,
+            "vus_roc": 0.9885695705500226,
+            "auc_pr": 0.9784315865970254,
+            "auc_roc": 0.9881362529858674,
+            "standard_f1": 0.9811929601385286,
+            "r_based_f1": 0.9845746900510747,
+            "affiliation_f1": 0.9999476663872836,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.9963364753450269,
+          "vus_roc": 0.9993215835622127,
+          "auc_pr": 0.9962335296315544,
+          "auc_roc": 0.9986869546557545,
+          "standard_f1": 0.9818517077926822,
+          "r_based_f1": 0.8528575018004014,
+          "affiliation_f1": 0.999871944209452,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.9963737233845897,
+          "vus_roc": 0.9992314611837897,
+          "auc_pr": 0.9964398178781125,
+          "auc_roc": 0.9987991509509466,
+          "standard_f1": 0.9802236500582066,
+          "r_based_f1": 0.9313413660801061,
+          "affiliation_f1": 0.9999371205730598,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.9971222059329673,
+          "vus_roc": 0.9993713916639101,
+          "auc_pr": 0.9970211382890638,
+          "auc_roc": 0.9987640931981601,
+          "standard_f1": 0.9860005982339765,
+          "r_based_f1": 0.8523977204982308,
+          "affiliation_f1": 0.9999710397497713,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.9970812212811931,
+          "vus_roc": 0.999281253362744,
+          "auc_pr": 0.9970265326500598,
+          "auc_roc": 0.998827981501682,
+          "standard_f1": 0.9839092103082996,
+          "r_based_f1": 0.9790021659388362,
+          "affiliation_f1": 0.9999721100145129,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.9967987816900529,
+          "vus_roc": 0.999381521584623,
+          "auc_pr": 0.9968170194050288,
+          "auc_roc": 0.998785613555183,
+          "standard_f1": 0.9833685598298061,
+          "r_based_f1": 0.9869128329109155,
+          "affiliation_f1": 0.9999648155479582,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.9972752694744411,
+          "vus_roc": 0.9993930154173402,
+          "auc_pr": 0.9973198235259342,
+          "auc_roc": 0.9989554791563282,
+          "standard_f1": 0.9833507061085582,
+          "r_based_f1": 0.9867012800614405,
+          "affiliation_f1": 0.9999634903891786,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.9948169595484515,
+        "vus_roc": 0.9990341923286745,
+        "auc_pr": 0.9947522860617936,
+        "auc_roc": 0.9984018653054555,
+        "standard_f1": 0.9826662881426153,
+        "r_based_f1": 0.5993117049638786,
+        "affiliation_f1": 0.9998603785567934,
+        "metric_backend": "TSB-AD",
+        "params": 27273,
+        "train_sec": 3.464
+      }
+    },
+    "SMD_3": {
+      "split_group": "unseen_10",
+      "family": "SMD",
+      "filename": "060_SMD_id_4_Facility_tr_7176_1st_10609.csv",
+      "num_channels": 38,
+      "sliding_window": 125,
+      "pca_full_ncomp": {
+        "vus_pr": 0.37031345348725975,
+        "vus_roc": 0.8150008951085139,
+        "auc_pr": 0.37084457704307106,
+        "auc_roc": 0.7073787332486459,
+        "standard_f1": 0.4604268954609219,
+        "r_based_f1": 0.396926103963429,
+        "affiliation_f1": 0.9949964667185972,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.019,
+        "n_components_kept": 9,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.3699126141433573,
+        "vus_roc": 0.8167756404463388,
+        "auc_pr": 0.370061420838295,
+        "auc_roc": 0.7090004292628367,
+        "standard_f1": 0.45945469716810194,
+        "r_based_f1": 0.396926103963429,
+        "affiliation_f1": 0.9949964667185972,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.036,
+        "n_components_kept": 38,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 9,
+        "native": {
+          "vus_pr": 0.3724125590486027,
+          "vus_roc": 0.8181676832039357,
+          "auc_pr": 0.3719037333773533,
+          "auc_roc": 0.7108689787148985,
+          "standard_f1": 0.46321048283221494,
+          "r_based_f1": 0.396926103963429,
+          "affiliation_f1": 0.9949964667185972,
+          "metric_backend": "TSB-AD",
+          "sec": 0.025
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.37242304039926294,
+          "vus_roc": 0.8146559699417603,
+          "auc_pr": 0.37173579775815574,
+          "auc_roc": 0.7196376825049725,
+          "standard_f1": 0.46321048283221494,
+          "r_based_f1": 0.396926103963429,
+          "affiliation_f1": 0.9949964667185972,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.5171062710202405,
+          "vus_roc": 0.8452321686117814,
+          "auc_pr": 0.49368950508460385,
+          "auc_roc": 0.7552994845569143,
+          "standard_f1": 0.629027396990971,
+          "r_based_f1": 0.4556231515148754,
+          "affiliation_f1": 0.9939827571842363,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 38,
+        "native": {
+          "vus_pr": 0.37112514159967935,
+          "vus_roc": 0.8197252168077588,
+          "auc_pr": 0.3704851189566528,
+          "auc_roc": 0.7118951681170216,
+          "standard_f1": 0.4615336915953344,
+          "r_based_f1": 0.396926103963429,
+          "affiliation_f1": 0.9949964667185972,
+          "metric_backend": "TSB-AD",
+          "sec": 0.045
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.37113618834309664,
+          "vus_roc": 0.816271491345855,
+          "auc_pr": 0.3703382246744238,
+          "auc_roc": 0.7215057404347023,
+          "standard_f1": 0.4615336915953344,
+          "r_based_f1": 0.396926103963429,
+          "affiliation_f1": 0.9949964667185972,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.353467937941998,
+          "vus_roc": 0.8466931189555814,
+          "auc_pr": 0.3492958139067288,
+          "auc_roc": 0.75226941322064,
+          "standard_f1": 0.39864400485915374,
+          "r_based_f1": 0.396926103963429,
+          "affiliation_f1": 0.9942456517028975,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.26653614004255943,
+            "vus_roc": 0.7745413005131895,
+            "auc_pr": 0.38839594144680384,
+            "auc_roc": 0.6969655595763296,
+            "standard_f1": 0.4441404982335612,
+            "r_based_f1": 0.26147423630622213,
+            "affiliation_f1": 0.8645770841586046,
+            "metric_backend": "TSB-AD",
+            "sec": 4.492,
+            "peak_vram_mb": 21.8
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.2665877625766222,
+            "vus_roc": 0.7643460947576995,
+            "auc_pr": 0.38811646980968495,
+            "auc_roc": 0.6996102774042815,
+            "standard_f1": 0.4441404982335612,
+            "r_based_f1": 0.3535415778463906,
+            "affiliation_f1": 0.8663317470974573,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.2545969592491597,
+            "vus_roc": 0.7596418878287021,
+            "auc_pr": 0.4028510895103025,
+            "auc_roc": 0.7345130597483623,
+            "standard_f1": 0.4487847556946251,
+            "r_based_f1": 0.5177129934367434,
+            "affiliation_f1": 0.8553965463220802,
+            "metric_backend": "TSB-AD",
+            "sec": 5.506,
+            "peak_vram_mb": 77.99
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.25454107043372187,
+            "vus_roc": 0.7584218405447611,
+            "auc_pr": 0.4026170848403825,
+            "auc_roc": 0.7361259083605763,
+            "standard_f1": 0.4487847556946251,
+            "r_based_f1": 0.5177129934367434,
+            "affiliation_f1": 0.8553965463220802,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.4052428050657159,
+            "vus_roc": 0.8166585932858289,
+            "auc_pr": 0.4253760629939057,
+            "auc_roc": 0.7079893132122297,
+            "standard_f1": 0.5107246373599145,
+            "r_based_f1": 0.22056203102777464,
+            "affiliation_f1": 0.6671028356559384,
+            "metric_backend": "TSB-AD",
+            "sec": 7.648,
+            "peak_vram_mb": 18.29
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.4051346498886213,
+            "vus_roc": 0.8129392800392826,
+            "auc_pr": 0.4250003339395005,
+            "auc_roc": 0.7010960948004583,
+            "standard_f1": 0.5107246373599145,
+            "r_based_f1": 0.4979605352200352,
+            "affiliation_f1": 0.9225454587220356,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.4506056637240169,
+          "vus_roc": 0.8218878886051291,
+          "auc_pr": 0.39778188990558033,
+          "auc_roc": 0.737151551626775,
+          "standard_f1": 0.4671711013072882,
+          "r_based_f1": 0.5449032742513076,
+          "affiliation_f1": 0.9942523197484586,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.5628311918590977,
+          "vus_roc": 0.8040457435313273,
+          "auc_pr": 0.5034094253768662,
+          "auc_roc": 0.709451755990838,
+          "standard_f1": 0.6462274982965962,
+          "r_based_f1": 0.3933927137616701,
+          "affiliation_f1": 0.9959476547959453,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.40692303255687867,
+          "vus_roc": 0.8410841951266258,
+          "auc_pr": 0.4109733485317921,
+          "auc_roc": 0.747699238577294,
+          "standard_f1": 0.45521906171563664,
+          "r_based_f1": 0.5449032742513076,
+          "affiliation_f1": 0.9942220068093897,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.4279774819222979,
+          "vus_roc": 0.8173329497246635,
+          "auc_pr": 0.42922819091890607,
+          "auc_roc": 0.7174084102747829,
+          "standard_f1": 0.4727794380850749,
+          "r_based_f1": 0.39272846832018843,
+          "affiliation_f1": 0.9950805787021362,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.5282002883958736,
+          "vus_roc": 0.8394324745428684,
+          "auc_pr": 0.5108869616778318,
+          "auc_roc": 0.7453708972904012,
+          "standard_f1": 0.633947368977137,
+          "r_based_f1": 0.4430399175227432,
+          "affiliation_f1": 0.959177369987183,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.4136790217508872,
+          "vus_roc": 0.8041753411792468,
+          "auc_pr": 0.4117339162608046,
+          "auc_roc": 0.6953768501719783,
+          "standard_f1": 0.4796929908350709,
+          "r_based_f1": 0.37088018714596727,
+          "affiliation_f1": 0.9947299340350182,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.525213814679489,
+        "vus_roc": 0.9395858222793148,
+        "auc_pr": 0.4822811508029439,
+        "auc_roc": 0.8732948817233428,
+        "standard_f1": 0.5099191929067542,
+        "r_based_f1": 0.3926177073427172,
+        "affiliation_f1": 0.9950904429130102,
+        "metric_backend": "TSB-AD",
+        "params": 27689,
+        "train_sec": 7.451
+      }
+    },
+    "MSL_3": {
+      "split_group": "unseen_10",
+      "family": "MSL",
+      "filename": "014_MSL_id_13_Sensor_tr_1525_1st_4575.csv",
+      "num_channels": 55,
+      "sliding_window": 125,
+      "pca_full_ncomp": {
+        "vus_pr": 0.4531266497272671,
+        "vus_roc": 0.8076090522745083,
+        "auc_pr": 0.26878866507658855,
+        "auc_roc": 0.7339660813213398,
+        "standard_f1": 0.496291876856913,
+        "r_based_f1": 0.5980953517038451,
+        "affiliation_f1": 0.9894925283523563,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.009,
+        "n_components_kept": 13,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.4531266497272671,
+        "vus_roc": 0.8076090522745083,
+        "auc_pr": 0.26878866507658855,
+        "auc_roc": 0.7339660813213398,
+        "standard_f1": 0.496291876856913,
+        "r_based_f1": 0.5980953517038451,
+        "affiliation_f1": 0.9894925283523563,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.009,
+        "n_components_kept": 55,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 13,
+        "native": {
+          "vus_pr": 0.45322119147067397,
+          "vus_roc": 0.8082878409252062,
+          "auc_pr": 0.26881743966791194,
+          "auc_roc": 0.7344243908695182,
+          "standard_f1": 0.496291876856913,
+          "r_based_f1": 0.5980953517038451,
+          "affiliation_f1": 0.9894925283523563,
+          "metric_backend": "TSB-AD",
+          "sec": 0.01
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.453069083258361,
+          "vus_roc": 0.8070068514467058,
+          "auc_pr": 0.2683019648252721,
+          "auc_roc": 0.7329438435636743,
+          "standard_f1": 0.496291876856913,
+          "r_based_f1": 0.5246604148905939,
+          "affiliation_f1": 0.9894925283523563,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.1993512812922784,
+          "vus_roc": 0.8263775508190044,
+          "auc_pr": 0.1562900114944482,
+          "auc_roc": 0.7592667801648154,
+          "standard_f1": 0.25777296907735964,
+          "r_based_f1": 0.23785068125286177,
+          "affiliation_f1": 0.877320488728841,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 55,
+        "native": {
+          "vus_pr": 0.45322119147067397,
+          "vus_roc": 0.8082878409252062,
+          "auc_pr": 0.26881743966791194,
+          "auc_roc": 0.7344243908695182,
+          "standard_f1": 0.496291876856913,
+          "r_based_f1": 0.5980953517038451,
+          "affiliation_f1": 0.9894925283523563,
+          "metric_backend": "TSB-AD",
+          "sec": 0.01
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.453069083258361,
+          "vus_roc": 0.8070068514467058,
+          "auc_pr": 0.2683019648252721,
+          "auc_roc": 0.7329438435636743,
+          "standard_f1": 0.496291876856913,
+          "r_based_f1": 0.5246604148905939,
+          "affiliation_f1": 0.9894925283523563,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.1333590455049456,
+          "vus_roc": 0.7769234016110714,
+          "auc_pr": 0.08999978548598042,
+          "auc_roc": 0.6990760881865526,
+          "standard_f1": 0.1686583564084588,
+          "r_based_f1": 0.4518189589665653,
+          "affiliation_f1": 0.9703783361307577,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.22773433686065442,
+            "vus_roc": 0.6994895949733799,
+            "auc_pr": 0.14910393080414192,
+            "auc_roc": 0.5761397385183713,
+            "standard_f1": 0.42702202942298856,
+            "r_based_f1": 0.4447124905483743,
+            "affiliation_f1": 0.9894117517839289,
+            "metric_backend": "TSB-AD",
+            "sec": 1.204,
+            "peak_vram_mb": 22.28
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.22889501057624626,
+            "vus_roc": 0.7196377413295905,
+            "auc_pr": 0.15109674367927092,
+            "auc_roc": 0.6247532421156927,
+            "standard_f1": 0.42702202942298856,
+            "r_based_f1": 0.4447124905483743,
+            "affiliation_f1": 0.9894117517839289,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.24577640530521486,
+            "vus_roc": 0.810318902944536,
+            "auc_pr": 0.18016603426618738,
+            "auc_roc": 0.750229469115343,
+            "standard_f1": 0.42587101378274117,
+            "r_based_f1": 0.4518189589665653,
+            "affiliation_f1": 0.9903275925609241,
+            "metric_backend": "TSB-AD",
+            "sec": 1.567,
+            "peak_vram_mb": 85.4
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.24550381872768098,
+            "vus_roc": 0.8083162659290053,
+            "auc_pr": 0.17937051200458817,
+            "auc_roc": 0.7484817317436887,
+            "standard_f1": 0.42587101378274117,
+            "r_based_f1": 0.4518189589665653,
+            "affiliation_f1": 0.9903275925609241,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.06872996619023058,
+            "vus_roc": 0.6690716863505193,
+            "auc_pr": 0.050631476771440226,
+            "auc_roc": 0.6113736209849192,
+            "standard_f1": 0.13140251657412566,
+            "r_based_f1": 0.44736504548509737,
+            "affiliation_f1": 0.8164409073641801,
+            "metric_backend": "TSB-AD",
+            "sec": 1.568,
+            "peak_vram_mb": 18.41
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.06872996619023058,
+            "vus_roc": 0.6690716863505193,
+            "auc_pr": 0.05064632627023373,
+            "auc_roc": 0.6113692202073647,
+            "standard_f1": 0.13140251657412566,
+            "r_based_f1": 0.44736504548509737,
+            "affiliation_f1": 0.8168092050147209,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.26586294477669437,
+          "vus_roc": 0.7787988631796116,
+          "auc_pr": 0.1986092098437012,
+          "auc_roc": 0.6913256902305253,
+          "standard_f1": 0.4792126699894055,
+          "r_based_f1": 0.3394495412844037,
+          "affiliation_f1": 0.9894117517839289,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.21313821780965025,
+          "vus_roc": 0.8074897349190943,
+          "auc_pr": 0.14531711143660533,
+          "auc_roc": 0.7295282114988545,
+          "standard_f1": 0.3742966766686274,
+          "r_based_f1": 0.5246604148905939,
+          "affiliation_f1": 0.9894117517839289,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.28214439303852873,
+          "vus_roc": 0.8367806641546712,
+          "auc_pr": 0.22186054974520178,
+          "auc_roc": 0.7766869437731512,
+          "standard_f1": 0.4780438490693131,
+          "r_based_f1": 0.3394495412844037,
+          "affiliation_f1": 0.9894117517839289,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.2282888023724202,
+          "vus_roc": 0.8076774568393157,
+          "auc_pr": 0.16499822330684483,
+          "auc_roc": 0.7396437130491855,
+          "standard_f1": 0.37882508398060144,
+          "r_based_f1": 0.5246604148905939,
+          "affiliation_f1": 0.9894925283523563,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.167185765854449,
+          "vus_roc": 0.804603788952573,
+          "auc_pr": 0.13160377378771818,
+          "auc_roc": 0.7392325546890913,
+          "standard_f1": 0.2414923373536419,
+          "r_based_f1": 0.32323692878536564,
+          "affiliation_f1": 0.877320488728841,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.4351427261465622,
+          "vus_roc": 0.8083927792024831,
+          "auc_pr": 0.26755047634694334,
+          "auc_roc": 0.7393476035880167,
+          "standard_f1": 0.48668772372909,
+          "r_based_f1": 0.4518189589665653,
+          "affiliation_f1": 0.8220615185753983,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.5807108322726392,
+        "vus_roc": 0.8570788817626874,
+        "auc_pr": 0.48419463225579995,
+        "auc_roc": 0.793689662196315,
+        "standard_f1": 0.6394008021198339,
+        "r_based_f1": 0.4518189589665653,
+        "affiliation_f1": 0.9965050848780281,
+        "metric_backend": "TSB-AD",
+        "params": 28113,
+        "train_sec": 3.396
+      }
+    },
+    "SMAP_3": {
+      "split_group": "unseen_10",
+      "family": "SMAP",
+      "filename": "146_SMAP_id_3_Sensor_tr_2128_1st_5000.csv",
+      "num_channels": 25,
+      "sliding_window": 98,
+      "pca_full_ncomp": {
+        "vus_pr": 0.17593985080920266,
+        "vus_roc": 0.8436779930795669,
+        "auc_pr": 0.17163019773844654,
+        "auc_roc": 0.8390000250438966,
+        "standard_f1": 0.3641385056028394,
+        "r_based_f1": 0.16987058348212541,
+        "affiliation_f1": 0.821881612253165,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.006,
+        "n_components_kept": 6,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.17585340836599236,
+        "vus_roc": 0.8436679056368428,
+        "auc_pr": 0.17166815789127784,
+        "auc_roc": 0.8389900074853425,
+        "standard_f1": 0.3641385056028394,
+        "r_based_f1": 0.16987058348212541,
+        "affiliation_f1": 0.821881612253165,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.009,
+        "n_components_kept": 25,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 6,
+        "native": {
+          "vus_pr": 0.17585169339004691,
+          "vus_roc": 0.8436668294778179,
+          "auc_pr": 0.17177954670566428,
+          "auc_roc": 0.8389894509543117,
+          "standard_f1": 0.3641385056028394,
+          "r_based_f1": 0.16987058348212541,
+          "affiliation_f1": 0.821881612253165,
+          "metric_backend": "TSB-AD",
+          "sec": 0.007
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.17585169339004691,
+          "vus_roc": 0.8436668294778179,
+          "auc_pr": 0.17177954670566428,
+          "auc_roc": 0.8389894509543117,
+          "standard_f1": 0.3641385056028394,
+          "r_based_f1": 0.16987058348212541,
+          "affiliation_f1": 0.821881612253165,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.2880513506118156,
+          "vus_roc": 0.8922225002493329,
+          "auc_pr": 0.2810512369416504,
+          "auc_roc": 0.8861036984269651,
+          "standard_f1": 0.48220930819907726,
+          "r_based_f1": 0.1557788944723618,
+          "affiliation_f1": 0.8161728672606704,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 25,
+        "native": {
+          "vus_pr": 0.1758532126874982,
+          "vus_roc": 0.8436720162415628,
+          "auc_pr": 0.1716665523553818,
+          "auc_roc": 0.8389888944232808,
+          "standard_f1": 0.3641385056028394,
+          "r_based_f1": 0.16987058348212541,
+          "affiliation_f1": 0.821881612253165,
+          "metric_backend": "TSB-AD",
+          "sec": 0.01
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.1758532126874982,
+          "vus_roc": 0.8436720162415628,
+          "auc_pr": 0.1716665523553818,
+          "auc_roc": 0.8389888944232808,
+          "standard_f1": 0.3641385056028394,
+          "r_based_f1": 0.12627291242362526,
+          "affiliation_f1": 0.79387069392698,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.14353942453369745,
+          "vus_roc": 0.8094028616747101,
+          "auc_pr": 0.13975837660595625,
+          "auc_roc": 0.8048089846369609,
+          "standard_f1": 0.29058616287500894,
+          "r_based_f1": 0.12627291242362526,
+          "affiliation_f1": 0.7931411134375351,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.2350992132890746,
+            "vus_roc": 0.9090701940773,
+            "auc_pr": 0.22034333188953567,
+            "auc_roc": 0.8880473830519606,
+            "standard_f1": 0.4994840138266715,
+            "r_based_f1": 0.2550853774662088,
+            "affiliation_f1": 0.9443729609210123,
+            "metric_backend": "TSB-AD",
+            "sec": 2.021,
+            "peak_vram_mb": 21.46
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.2349865154903128,
+            "vus_roc": 0.9081922137507312,
+            "auc_pr": 0.2197569425345575,
+            "auc_roc": 0.8855969769234407,
+            "standard_f1": 0.4994840138266715,
+            "r_based_f1": 0.2550853774662088,
+            "affiliation_f1": 0.9443729609210123,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.18019351872966943,
+            "vus_roc": 0.885138072652011,
+            "auc_pr": 0.1699241446437484,
+            "auc_roc": 0.878472544932924,
+            "standard_f1": 0.39684931945656693,
+            "r_based_f1": 0.29526096411743386,
+            "affiliation_f1": 0.9466844175840928,
+            "metric_backend": "TSB-AD",
+            "sec": 3.729,
+            "peak_vram_mb": 72.15
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.1801524373006387,
+            "vus_roc": 0.8849167660089147,
+            "auc_pr": 0.16923960835220875,
+            "auc_roc": 0.8748005531918445,
+            "standard_f1": 0.39684931945656693,
+            "r_based_f1": 0.29526096411743386,
+            "affiliation_f1": 0.9466844175840928,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.23772996411219563,
+            "vus_roc": 0.8821750954984461,
+            "auc_pr": 0.2332871674888917,
+            "auc_roc": 0.877632183076448,
+            "standard_f1": 0.39598626072973864,
+            "r_based_f1": 0.06923946920207814,
+            "affiliation_f1": 0.712867165766712,
+            "metric_backend": "TSB-AD",
+            "sec": 2.251,
+            "peak_vram_mb": 18.23
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.23772996411219563,
+            "vus_roc": 0.8821750954984461,
+            "auc_pr": 0.2332871674888917,
+            "auc_roc": 0.877632183076448,
+            "standard_f1": 0.39598626072973864,
+            "r_based_f1": 0.06923946920207814,
+            "affiliation_f1": 0.712867165766712,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.23500961871497544,
+          "vus_roc": 0.9102088308120998,
+          "auc_pr": 0.21714829355710286,
+          "auc_roc": 0.8878531537222186,
+          "standard_f1": 0.51330772481533,
+          "r_based_f1": 0.1557788944723618,
+          "affiliation_f1": 0.834761165158946,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.20360728947869497,
+          "vus_roc": 0.8965828422949583,
+          "auc_pr": 0.18744073148806792,
+          "auc_roc": 0.874569314548556,
+          "standard_f1": 0.45676290962940286,
+          "r_based_f1": 0.24670031545741328,
+          "affiliation_f1": 0.848776933547055,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.18296837891244824,
+          "vus_roc": 0.8892311765976009,
+          "auc_pr": 0.17040556914123822,
+          "auc_roc": 0.8791081033700736,
+          "standard_f1": 0.40661978034752627,
+          "r_based_f1": 0.1557788944723618,
+          "affiliation_f1": 0.8161728672606704,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.1827611783875854,
+          "vus_roc": 0.8885198978253332,
+          "auc_pr": 0.16852484196383938,
+          "auc_roc": 0.8782232190311351,
+          "standard_f1": 0.4094038468256729,
+          "r_based_f1": 0.24670031545741328,
+          "affiliation_f1": 0.8476707024896462,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.3431265451137761,
+          "vus_roc": 0.9033176686319374,
+          "auc_pr": 0.3329445959226732,
+          "auc_roc": 0.8970167154095094,
+          "standard_f1": 0.5242675054965695,
+          "r_based_f1": 0.20819051963941335,
+          "affiliation_f1": 0.8385027386464154,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.17584996481341378,
+          "vus_roc": 0.8435912501047171,
+          "auc_pr": 0.17174702752189827,
+          "auc_roc": 0.8390300777195585,
+          "standard_f1": 0.3641385056028394,
+          "r_based_f1": 0.13537598670544249,
+          "affiliation_f1": 0.8099296909868,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.15633189609479145,
+        "vus_roc": 0.8577953575233779,
+        "auc_pr": 0.14848074692663304,
+        "auc_roc": 0.8416911308432279,
+        "standard_f1": 0.35127148207694364,
+        "r_based_f1": 0.1452045943205998,
+        "affiliation_f1": 0.80931179817573,
+        "metric_backend": "TSB-AD",
+        "params": 27458,
+        "train_sec": 2.099
+      }
+    },
+    "Exathlon_3": {
+      "split_group": "unseen_10",
+      "family": "Exathlon",
+      "filename": "176_Exathlon_id_3_Facility_tr_10766_1st_12590.csv",
+      "num_channels": 31,
+      "sliding_window": 125,
+      "pca_full_ncomp": {
+        "vus_pr": 0.9993779689252157,
+        "vus_roc": 0.9999005119321888,
+        "auc_pr": 0.9991114501099281,
+        "auc_roc": 0.9997959660586389,
+        "standard_f1": 0.9927847949456309,
+        "r_based_f1": 0.8898801977822609,
+        "affiliation_f1": 0.999963932144068,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.022,
+        "n_components_kept": 7,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.9993882413027955,
+        "vus_roc": 0.9999027192978,
+        "auc_pr": 0.9991196480522593,
+        "auc_roc": 0.9997978078415324,
+        "standard_f1": 0.9927847949456309,
+        "r_based_f1": 0.8898801977822609,
+        "affiliation_f1": 0.999963932144068,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.045,
+        "n_components_kept": 31,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 7,
+        "native": {
+          "vus_pr": 0.9990830724632543,
+          "vus_roc": 0.999835808374004,
+          "auc_pr": 0.9986883480799014,
+          "auc_roc": 0.9996925318052112,
+          "standard_f1": 0.9920305624140264,
+          "r_based_f1": 0.989642443281324,
+          "affiliation_f1": 0.999972271553411,
+          "metric_backend": "TSB-AD",
+          "sec": 0.027
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.9990830724632543,
+          "vus_roc": 0.999835808374004,
+          "auc_pr": 0.9986883480799014,
+          "auc_roc": 0.9996925318052112,
+          "standard_f1": 0.9920305624140264,
+          "r_based_f1": 0.9850620053155884,
+          "affiliation_f1": 0.999972271553411,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.998820081429202,
+          "vus_roc": 0.9997933167365479,
+          "auc_pr": 0.9985209697735816,
+          "auc_roc": 0.9996670960303068,
+          "standard_f1": 0.9876148462495505,
+          "r_based_f1": 0.6702541519854301,
+          "affiliation_f1": 0.9999560516221397,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 31,
+        "native": {
+          "vus_pr": 0.9990858644927075,
+          "vus_roc": 0.9998364242568556,
+          "auc_pr": 0.9986923750355184,
+          "auc_roc": 0.9996937162975555,
+          "standard_f1": 0.9920305624140264,
+          "r_based_f1": 0.9850620053155884,
+          "affiliation_f1": 0.999972271553411,
+          "metric_backend": "TSB-AD",
+          "sec": 0.055
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.9990858644927075,
+          "vus_roc": 0.9998364242568556,
+          "auc_pr": 0.9986923750355184,
+          "auc_roc": 0.9996937162975555,
+          "standard_f1": 0.9920305624140264,
+          "r_based_f1": 0.9850620053155884,
+          "affiliation_f1": 0.999972271553411,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.9989451798809247,
+          "vus_roc": 0.9998067631789762,
+          "auc_pr": 0.9985762585754777,
+          "auc_roc": 0.9996618582462417,
+          "standard_f1": 0.9914685869825514,
+          "r_based_f1": 0.7926484441668579,
+          "affiliation_f1": 0.9999733947573434,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.9580236101077827,
+            "vus_roc": 0.9896373188213754,
+            "auc_pr": 0.9526743931437213,
+            "auc_roc": 0.9862070967373049,
+            "standard_f1": 0.8734475681136462,
+            "r_based_f1": 0.8626339789339448,
+            "affiliation_f1": 0.99856909625337,
+            "metric_backend": "TSB-AD",
+            "sec": 5.016,
+            "peak_vram_mb": 21.6
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.9580236101077827,
+            "vus_roc": 0.9896373188213754,
+            "auc_pr": 0.9526743931437213,
+            "auc_roc": 0.9862070967373049,
+            "standard_f1": 0.8734475681136462,
+            "r_based_f1": 0.8633248589537602,
+            "affiliation_f1": 0.9987106919681772,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.9691026209238447,
+            "vus_roc": 0.9932709787710068,
+            "auc_pr": 0.964037026783596,
+            "auc_roc": 0.9909020717804962,
+            "standard_f1": 0.8915551289564883,
+            "r_based_f1": 0.7676463266579249,
+            "affiliation_f1": 0.996745886774331,
+            "metric_backend": "TSB-AD",
+            "sec": 23.131,
+            "peak_vram_mb": 74.07
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.9689807406730772,
+            "vus_roc": 0.9931269896307321,
+            "auc_pr": 0.9635645318245818,
+            "auc_roc": 0.9904892248477382,
+            "standard_f1": 0.8915551289564883,
+            "r_based_f1": 0.7676463266579249,
+            "affiliation_f1": 0.9964521895769852,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.9995116279255765,
+            "vus_roc": 0.9999256246490578,
+            "auc_pr": 0.9993594495753055,
+            "auc_roc": 0.9998536159172382,
+            "standard_f1": 0.9921180658385594,
+            "r_based_f1": 0.7542604331526073,
+            "affiliation_f1": 0.9999750929131942,
+            "metric_backend": "TSB-AD",
+            "sec": 11.501,
+            "peak_vram_mb": 18.24
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.9995116279255765,
+            "vus_roc": 0.9999256246490577,
+            "auc_pr": 0.9993594495753055,
+            "auc_roc": 0.9998536159172382,
+            "standard_f1": 0.9921180658385594,
+            "r_based_f1": 0.7432079819073392,
+            "affiliation_f1": 0.9999725970393294,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.9988113590539246,
+          "vus_roc": 0.9997893965659677,
+          "auc_pr": 0.9982234939289791,
+          "auc_roc": 0.9995606834290773,
+          "standard_f1": 0.9845793274491632,
+          "r_based_f1": 0.9859152355966633,
+          "affiliation_f1": 0.9999366799486813,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.9984528084095466,
+          "vus_roc": 0.9996864628589844,
+          "auc_pr": 0.9976850278699105,
+          "auc_roc": 0.9994144157415171,
+          "standard_f1": 0.9883681752681568,
+          "r_based_f1": 0.989752254052717,
+          "affiliation_f1": 0.9999711004980112,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.99908849655974,
+          "vus_roc": 0.9998550064575535,
+          "auc_pr": 0.9988970956578769,
+          "auc_roc": 0.9997537009069603,
+          "standard_f1": 0.9854969270086916,
+          "r_based_f1": 0.7538553513570061,
+          "affiliation_f1": 0.9999414356818549,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.9990119916606328,
+          "vus_roc": 0.9998232117764484,
+          "auc_pr": 0.9985089852082547,
+          "auc_roc": 0.999649089007965,
+          "standard_f1": 0.9892143314415337,
+          "r_based_f1": 0.9904908794531916,
+          "affiliation_f1": 0.9999732278493809,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.9992660664031847,
+          "vus_roc": 0.9998790332133577,
+          "auc_pr": 0.9990409775807905,
+          "auc_roc": 0.9997849975225965,
+          "standard_f1": 0.990435835714149,
+          "r_based_f1": 0.708232569523206,
+          "affiliation_f1": 0.9999648045410747,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.9993039301077575,
+          "vus_roc": 0.9998861309309677,
+          "auc_pr": 0.9990143563211914,
+          "auc_roc": 0.9997732073733676,
+          "standard_f1": 0.992211456948402,
+          "r_based_f1": 0.8392681455159549,
+          "affiliation_f1": 0.9999780520415692,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.996011946990997,
+        "vus_roc": 0.9993371116280255,
+        "auc_pr": 0.9958471535354926,
+        "auc_roc": 0.9992578813125114,
+        "standard_f1": 0.9809568352421327,
+        "r_based_f1": 0.3529666585012996,
+        "affiliation_f1": 0.9999069882892544,
+        "metric_backend": "TSB-AD",
+        "params": 27543,
+        "train_sec": 9.35
+      }
+    },
+    "SMD_4": {
+      "split_group": "unseen_10",
+      "family": "SMD",
+      "filename": "061_SMD_id_5_Facility_tr_7176_1st_15144.csv",
+      "num_channels": 38,
+      "sliding_window": 125,
+      "pca_full_ncomp": {
+        "vus_pr": 0.2768866372267883,
+        "vus_roc": 0.8534139616638143,
+        "auc_pr": 0.26746785792783334,
+        "auc_roc": 0.826433937789664,
+        "standard_f1": 0.3929655461671784,
+        "r_based_f1": 0.28374221259104127,
+        "affiliation_f1": 0.8400522864233949,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.019,
+        "n_components_kept": 9,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.27646483622313245,
+        "vus_roc": 0.8535595526149166,
+        "auc_pr": 0.26728812802748353,
+        "auc_roc": 0.8265501661700363,
+        "standard_f1": 0.3918716628425991,
+        "r_based_f1": 0.28374221259104127,
+        "affiliation_f1": 0.84001330199505,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.043,
+        "n_components_kept": 38,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 9,
+        "native": {
+          "vus_pr": 0.2715163332548048,
+          "vus_roc": 0.8519053914584247,
+          "auc_pr": 0.2585286579650559,
+          "auc_roc": 0.8246841795913749,
+          "standard_f1": 0.38948695456188454,
+          "r_based_f1": 0.3032333050577167,
+          "affiliation_f1": 0.8402081347283704,
+          "metric_backend": "TSB-AD",
+          "sec": 0.024
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.2715163332548048,
+          "vus_roc": 0.8519053914584248,
+          "auc_pr": 0.2585286579650559,
+          "auc_roc": 0.8246841795913749,
+          "standard_f1": 0.38948695456188454,
+          "r_based_f1": 0.30333978200494693,
+          "affiliation_f1": 0.843962778507989,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.18359187012827427,
+          "vus_roc": 0.7463061083432332,
+          "auc_pr": 0.1750977085787768,
+          "auc_roc": 0.7065759897134265,
+          "standard_f1": 0.2451358556610321,
+          "r_based_f1": 0.3243641442369346,
+          "affiliation_f1": 0.8254018954838375,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 38,
+        "native": {
+          "vus_pr": 0.2710632280759717,
+          "vus_roc": 0.8523502013261337,
+          "auc_pr": 0.2583565554168657,
+          "auc_roc": 0.8251684162620294,
+          "standard_f1": 0.3894850698155921,
+          "r_based_f1": 0.3032333050577167,
+          "affiliation_f1": 0.8400178301854444,
+          "metric_backend": "TSB-AD",
+          "sec": 0.042
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.2710632280759717,
+          "vus_roc": 0.8523502013261338,
+          "auc_pr": 0.25835655541686564,
+          "auc_roc": 0.8251684162620294,
+          "standard_f1": 0.3894850698155921,
+          "r_based_f1": 0.3043814696720408,
+          "affiliation_f1": 0.8438846980346261,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.1960686462289928,
+          "vus_roc": 0.7900838146790521,
+          "auc_pr": 0.18259630532147686,
+          "auc_roc": 0.7569853093768258,
+          "standard_f1": 0.30222021434944585,
+          "r_based_f1": 0.2632204423627182,
+          "affiliation_f1": 0.8018356773342578,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.18565251205008387,
+            "vus_roc": 0.6802879335079528,
+            "auc_pr": 0.1902059812443774,
+            "auc_roc": 0.6310263483441997,
+            "standard_f1": 0.20882698814694284,
+            "r_based_f1": 0.24732251329139224,
+            "affiliation_f1": 0.8763145917478032,
+            "metric_backend": "TSB-AD",
+            "sec": 4.834,
+            "peak_vram_mb": 21.81
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.18565251205008387,
+            "vus_roc": 0.6802879335079528,
+            "auc_pr": 0.19020598124437738,
+            "auc_roc": 0.6310263483441997,
+            "standard_f1": 0.20882698814694284,
+            "r_based_f1": 0.2541152907830149,
+            "affiliation_f1": 0.8811170915231372,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.26915588838438426,
+            "vus_roc": 0.7399806573757001,
+            "auc_pr": 0.26739088752109663,
+            "auc_roc": 0.6983579339819181,
+            "standard_f1": 0.2680453234075232,
+            "r_based_f1": 0.2945995590527552,
+            "affiliation_f1": 0.874226596623796,
+            "metric_backend": "TSB-AD",
+            "sec": 6.677,
+            "peak_vram_mb": 77.99
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.26915588838438426,
+            "vus_roc": 0.7399806573757001,
+            "auc_pr": 0.26739088752109663,
+            "auc_roc": 0.6983579339819181,
+            "standard_f1": 0.2680453234075232,
+            "r_based_f1": 0.3070346334543233,
+            "affiliation_f1": 0.8821240949642183,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.10805758949055021,
+            "vus_roc": 0.6548024861164412,
+            "auc_pr": 0.09303490181652566,
+            "auc_roc": 0.5972221996061768,
+            "standard_f1": 0.16711732255870346,
+            "r_based_f1": 0.0656879067655517,
+            "affiliation_f1": 0.6849629744283005,
+            "metric_backend": "TSB-AD",
+            "sec": 7.526,
+            "peak_vram_mb": 18.29
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.10791455824473441,
+            "vus_roc": 0.6539105970746599,
+            "auc_pr": 0.09271319134536452,
+            "auc_roc": 0.5980199308513507,
+            "standard_f1": 0.16711732255870346,
+            "r_based_f1": 0.2550452901315443,
+            "affiliation_f1": 0.7525796978071493,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.18910045814545767,
+          "vus_roc": 0.7080739303736818,
+          "auc_pr": 0.19352630877301719,
+          "auc_roc": 0.6652224964734348,
+          "standard_f1": 0.20145541291691435,
+          "r_based_f1": 0.29111552461651563,
+          "affiliation_f1": 0.8348469332044621,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.23841239142745008,
+          "vus_roc": 0.7694170460775778,
+          "auc_pr": 0.2314871454879115,
+          "auc_roc": 0.7321719252228867,
+          "standard_f1": 0.2549630305914971,
+          "r_based_f1": 0.3103694790511997,
+          "affiliation_f1": 0.8597345196180545,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.2410969571276404,
+          "vus_roc": 0.7513073068317748,
+          "auc_pr": 0.23943711114918687,
+          "auc_roc": 0.7112535668669797,
+          "standard_f1": 0.23236620947757627,
+          "r_based_f1": 0.3072608568071722,
+          "affiliation_f1": 0.8495136277957542,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.3046656973056626,
+          "vus_roc": 0.8006854212646394,
+          "auc_pr": 0.2937794945330046,
+          "auc_roc": 0.76622995263983,
+          "standard_f1": 0.2975156768004293,
+          "r_based_f1": 0.3374484113173504,
+          "affiliation_f1": 0.9095751883365116,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.1319933214213613,
+          "vus_roc": 0.6898434662580807,
+          "auc_pr": 0.1254485472860122,
+          "auc_roc": 0.6515054488204864,
+          "standard_f1": 0.1766736682397958,
+          "r_based_f1": 0.2555993948448404,
+          "affiliation_f1": 0.8313510690015503,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.15649199387422705,
+          "vus_roc": 0.7400764892464828,
+          "auc_pr": 0.14224244321649576,
+          "auc_roc": 0.7064276284557905,
+          "standard_f1": 0.2172582773962839,
+          "r_based_f1": 0.2150646336154544,
+          "affiliation_f1": 0.7977049175236378,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.1811556706937394,
+        "vus_roc": 0.7930528117437337,
+        "auc_pr": 0.16048866021236052,
+        "auc_roc": 0.746184790749292,
+        "standard_f1": 0.26573330216069546,
+        "r_based_f1": 0.26393622384200766,
+        "affiliation_f1": 0.8231863640074047,
+        "metric_backend": "TSB-AD",
+        "params": 27689,
+        "train_sec": 7.536
+      }
+    },
+    "SMAP_4": {
+      "split_group": "unseen_10",
+      "family": "SMAP",
+      "filename": "147_SMAP_id_4_Sensor_tr_2160_1st_6449.csv",
+      "num_channels": 25,
+      "sliding_window": 98,
+      "pca_full_ncomp": {
+        "vus_pr": 0.027443099389045326,
+        "vus_roc": 0.5670506814718084,
+        "auc_pr": 0.01943418257662919,
+        "auc_roc": 0.45394241778750494,
+        "standard_f1": 0.05142404790811592,
+        "r_based_f1": 0.059988002399520096,
+        "affiliation_f1": 0.6933911519667967,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.006,
+        "n_components_kept": 6,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.02773592011791464,
+        "vus_roc": 0.5746367770073757,
+        "auc_pr": 0.019824787818957246,
+        "auc_roc": 0.46627867836176745,
+        "standard_f1": 0.05142404790811592,
+        "r_based_f1": 0.05824111822947001,
+        "affiliation_f1": 0.6933911519667967,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.008,
+        "n_components_kept": 25,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 6,
+        "native": {
+          "vus_pr": 0.02743054886825729,
+          "vus_roc": 0.5668487555349384,
+          "auc_pr": 0.019428310638529126,
+          "auc_roc": 0.45369288533593954,
+          "standard_f1": 0.05142404790811592,
+          "r_based_f1": 0.06816632583503748,
+          "affiliation_f1": 0.7062685537687413,
+          "metric_backend": "TSB-AD",
+          "sec": 0.007
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.02837046408596956,
+          "vus_roc": 0.579951266582616,
+          "auc_pr": 0.02055635505906825,
+          "auc_roc": 0.5067139825249305,
+          "standard_f1": 0.05142404790811592,
+          "r_based_f1": 0.06184291898577613,
+          "affiliation_f1": 0.688397748130952,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.032373342205803846,
+          "vus_roc": 0.6588945608965098,
+          "auc_pr": 0.023767165866920147,
+          "auc_roc": 0.5861471799583853,
+          "standard_f1": 0.06068126747588158,
+          "r_based_f1": 0.06778129236330774,
+          "affiliation_f1": 0.8271248459944793,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 25,
+        "native": {
+          "vus_pr": 0.027738293038580362,
+          "vus_roc": 0.5746368148781495,
+          "auc_pr": 0.019823241164636487,
+          "auc_roc": 0.46618510369243044,
+          "standard_f1": 0.05142404790811592,
+          "r_based_f1": 0.06184291898577613,
+          "affiliation_f1": 0.7062685537687413,
+          "metric_backend": "TSB-AD",
+          "sec": 0.009
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.02856484141133857,
+          "vus_roc": 0.5846645112123373,
+          "auc_pr": 0.020771215123811734,
+          "auc_roc": 0.512366152482523,
+          "standard_f1": 0.05142404790811592,
+          "r_based_f1": 0.06184291898577613,
+          "affiliation_f1": 0.688397748130952,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.030228496402953033,
+          "vus_roc": 0.6201812223358,
+          "auc_pr": 0.022808227692522987,
+          "auc_roc": 0.5597435274271254,
+          "standard_f1": 0.056223878048405486,
+          "r_based_f1": 0.06485084306095978,
+          "affiliation_f1": 0.706383620727889,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.042905008342154126,
+            "vus_roc": 0.6796646264108307,
+            "auc_pr": 0.03423669559978177,
+            "auc_roc": 0.5899596979097758,
+            "standard_f1": 0.060725046284056755,
+            "r_based_f1": 0.34246575342465757,
+            "affiliation_f1": 0.9948723207876109,
+            "metric_backend": "TSB-AD",
+            "sec": 1.931,
+            "peak_vram_mb": 21.45
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.04222316914800454,
+            "vus_roc": 0.6618479494450715,
+            "auc_pr": 0.03358359819194481,
+            "auc_roc": 0.5905471388895025,
+            "standard_f1": 0.060725046284056755,
+            "r_based_f1": 0.34246575342465757,
+            "affiliation_f1": 0.9948723207876109,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.04043328962255596,
+            "vus_roc": 0.6397250120726081,
+            "auc_pr": 0.03195321932247998,
+            "auc_roc": 0.5488154356615663,
+            "standard_f1": 0.055676955643501676,
+            "r_based_f1": 0.2923976608187135,
+            "affiliation_f1": 0.932849692824147,
+            "metric_backend": "TSB-AD",
+            "sec": 4.108,
+            "peak_vram_mb": 72.14
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.04037035251310582,
+            "vus_roc": 0.6199283115968246,
+            "auc_pr": 0.031803265648655016,
+            "auc_roc": 0.546590437968442,
+            "standard_f1": 0.055676955643501676,
+            "r_based_f1": 0.2923976608187135,
+            "affiliation_f1": 0.932849692824147,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.028003525056187247,
+            "vus_roc": 0.6255200755659094,
+            "auc_pr": 0.020407132491632743,
+            "auc_roc": 0.5454266030185629,
+            "standard_f1": 0.04255146638090884,
+            "r_based_f1": 0.06052785724594006,
+            "affiliation_f1": 0.6895167244962568,
+            "metric_backend": "TSB-AD",
+            "sec": 2.3,
+            "peak_vram_mb": 18.22
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.025590197748753412,
+            "vus_roc": 0.5509365663887864,
+            "auc_pr": 0.018961108647970782,
+            "auc_roc": 0.5104491714092995,
+            "standard_f1": 0.04255146638090884,
+            "r_based_f1": 0.05909705012059777,
+            "affiliation_f1": 0.6905624994230669,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.03334889396936834,
+          "vus_roc": 0.6700140600720679,
+          "auc_pr": 0.024503528652076223,
+          "auc_roc": 0.585201685903626,
+          "standard_f1": 0.05519203561023855,
+          "r_based_f1": 0.06022423714370518,
+          "affiliation_f1": 0.8460550476933385,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.03414852456361107,
+          "vus_roc": 0.6650897735150885,
+          "auc_pr": 0.025162699765966003,
+          "auc_roc": 0.5828233297246435,
+          "standard_f1": 0.05448405348515529,
+          "r_based_f1": 0.11210762331838564,
+          "affiliation_f1": 0.7642746835679691,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.032475399443225965,
+          "vus_roc": 0.6465954733102403,
+          "auc_pr": 0.023775002795317177,
+          "auc_roc": 0.5600742878902681,
+          "standard_f1": 0.056439189424116985,
+          "r_based_f1": 0.06421028727148859,
+          "affiliation_f1": 0.8460550476933385,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.0330580009111492,
+          "vus_roc": 0.6544875000530399,
+          "auc_pr": 0.02460326524879388,
+          "auc_roc": 0.563309112223321,
+          "standard_f1": 0.05532670597231378,
+          "r_based_f1": 0.11210762331838564,
+          "affiliation_f1": 0.7642746835679691,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.03254024732546827,
+          "vus_roc": 0.6591482038430301,
+          "auc_pr": 0.02384370831832403,
+          "auc_roc": 0.5865240779321038,
+          "standard_f1": 0.06068126747588158,
+          "r_based_f1": 0.06028938906752411,
+          "affiliation_f1": 0.7616900211344981,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.028683025803401502,
+          "vus_roc": 0.5803049065175474,
+          "auc_pr": 0.02060377022025351,
+          "auc_roc": 0.5069518181428287,
+          "standard_f1": 0.04999553758965569,
+          "r_based_f1": 0.059988002399520096,
+          "affiliation_f1": 0.676796350759522,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.028956961896987043,
+        "vus_roc": 0.630131540829565,
+        "auc_pr": 0.021989312620480827,
+        "auc_roc": 0.5530223968371761,
+        "standard_f1": 0.04917789576496649,
+        "r_based_f1": 0.06702412868632708,
+        "affiliation_f1": 0.701130332517599,
+        "metric_backend": "TSB-AD",
+        "params": 27458,
+        "train_sec": 2.151
+      }
+    },
+    "Exathlon_4": {
+      "split_group": "unseen_10",
+      "family": "Exathlon",
+      "filename": "177_Exathlon_id_4_Facility_tr_11665_1st_13484.csv",
+      "num_channels": 18,
+      "sliding_window": 6,
+      "pca_full_ncomp": {
+        "vus_pr": 0.9868890814889097,
+        "vus_roc": 0.9975641050799113,
+        "auc_pr": 0.9872514626939393,
+        "auc_roc": 0.9975139142584148,
+        "standard_f1": 0.9780895774598175,
+        "r_based_f1": 0.8034104982033795,
+        "affiliation_f1": 0.9996703900830977,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.015,
+        "n_components_kept": 4,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.9869816777411674,
+        "vus_roc": 0.9975961094691879,
+        "auc_pr": 0.9873383639237336,
+        "auc_roc": 0.9975422978800705,
+        "standard_f1": 0.9780819582464877,
+        "r_based_f1": 0.8034104982033795,
+        "affiliation_f1": 0.9996703900830977,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.024,
+        "n_components_kept": 18,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 4,
+        "native": {
+          "vus_pr": 0.9859245014742033,
+          "vus_roc": 0.9972106382288969,
+          "auc_pr": 0.9864062183838408,
+          "auc_roc": 0.9971640128992219,
+          "standard_f1": 0.9796789743559349,
+          "r_based_f1": 0.8333563411448686,
+          "affiliation_f1": 0.9997634598306876,
+          "metric_backend": "TSB-AD",
+          "sec": 0.016
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.9859245014742033,
+          "vus_roc": 0.9972106382288967,
+          "auc_pr": 0.9864062183838408,
+          "auc_roc": 0.9971640128992216,
+          "standard_f1": 0.9796789743559349,
+          "r_based_f1": 0.8331152439997547,
+          "affiliation_f1": 0.999770104906664,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.9802343717255886,
+          "vus_roc": 0.9964223006645809,
+          "auc_pr": 0.9813580196382459,
+          "auc_roc": 0.9963768546593276,
+          "standard_f1": 0.9586755569705073,
+          "r_based_f1": 0.7885587525461148,
+          "affiliation_f1": 0.999595132124574,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 18,
+        "native": {
+          "vus_pr": 0.9859822878712381,
+          "vus_roc": 0.9972431090769414,
+          "auc_pr": 0.9864863585827772,
+          "auc_roc": 0.9972095438495323,
+          "standard_f1": 0.9796789743559349,
+          "r_based_f1": 0.8333563411448686,
+          "affiliation_f1": 0.9997634598306876,
+          "metric_backend": "TSB-AD",
+          "sec": 0.028
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.9859822878712381,
+          "vus_roc": 0.9972431090769414,
+          "auc_pr": 0.9864863585827773,
+          "auc_roc": 0.9972095438495323,
+          "standard_f1": 0.9796789743559349,
+          "r_based_f1": 0.8331152439997547,
+          "affiliation_f1": 0.999770104906664,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.9857794265984613,
+          "vus_roc": 0.9973598799264181,
+          "auc_pr": 0.9863671822127151,
+          "auc_roc": 0.9972974957998629,
+          "standard_f1": 0.9736654468895769,
+          "r_based_f1": 0.8232976628014014,
+          "affiliation_f1": 0.9997785712724535,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.8914298747600828,
+            "vus_roc": 0.9918175113882243,
+            "auc_pr": 0.893950599675206,
+            "auc_roc": 0.9916373117180712,
+            "standard_f1": 0.8538661331725638,
+            "r_based_f1": 0.6947194615539429,
+            "affiliation_f1": 0.997009168087221,
+            "metric_backend": "TSB-AD",
+            "sec": 5.592,
+            "peak_vram_mb": 21.25
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.8914298747600828,
+            "vus_roc": 0.9918175113882243,
+            "auc_pr": 0.893950599675206,
+            "auc_roc": 0.9916373117180712,
+            "standard_f1": 0.8538661331725638,
+            "r_based_f1": 0.7283994707397301,
+            "affiliation_f1": 0.9969100443559662,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.8718045879258256,
+            "vus_roc": 0.9756830411840457,
+            "auc_pr": 0.8758578237331075,
+            "auc_roc": 0.9751216597642811,
+            "standard_f1": 0.7796453688153163,
+            "r_based_f1": 0.7751853073551902,
+            "affiliation_f1": 0.9971404257159536,
+            "metric_backend": "TSB-AD",
+            "sec": 23.427,
+            "peak_vram_mb": 69.68
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.8710999143772479,
+            "vus_roc": 0.9759009247825084,
+            "auc_pr": 0.8751488860127041,
+            "auc_roc": 0.9755242705206874,
+            "standard_f1": 0.7796453688153163,
+            "r_based_f1": 0.7696973942870984,
+            "affiliation_f1": 0.997262066043255,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.9861172440386082,
+            "vus_roc": 0.9974583041548424,
+            "auc_pr": 0.9865321786353957,
+            "auc_roc": 0.9974238322051456,
+            "standard_f1": 0.978011272381722,
+            "r_based_f1": 0.8694032399517523,
+            "affiliation_f1": 0.9999201148875971,
+            "metric_backend": "TSB-AD",
+            "sec": 12.171,
+            "peak_vram_mb": 18.17
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.9861172440386082,
+            "vus_roc": 0.9974583041548424,
+            "auc_pr": 0.9865321786353957,
+            "auc_roc": 0.9974238322051456,
+            "standard_f1": 0.978011272381722,
+            "r_based_f1": 0.8694032399517523,
+            "affiliation_f1": 0.9999211856675164,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.993243614577363,
+          "vus_roc": 0.9990704139899558,
+          "auc_pr": 0.9940318089628206,
+          "auc_roc": 0.9990007048084604,
+          "standard_f1": 0.9724183027683666,
+          "r_based_f1": 0.6720013457189139,
+          "affiliation_f1": 0.9998711682528594,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.9922828106143219,
+          "vus_roc": 0.9990105232833674,
+          "auc_pr": 0.9931210654855136,
+          "auc_roc": 0.9989308693836214,
+          "standard_f1": 0.9688578938139306,
+          "r_based_f1": 0.7138979909268681,
+          "affiliation_f1": 0.9998764720735938,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.993217284671453,
+          "vus_roc": 0.999282449693025,
+          "auc_pr": 0.9941168587915034,
+          "auc_roc": 0.9992385201510294,
+          "standard_f1": 0.9706340334906298,
+          "r_based_f1": 0.8184032925558908,
+          "affiliation_f1": 0.9997930098313628,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.9922467413252489,
+          "vus_roc": 0.9991976059315224,
+          "auc_pr": 0.9932308299422584,
+          "auc_roc": 0.999181838111836,
+          "standard_f1": 0.9664705964323562,
+          "r_based_f1": 0.8453893562292174,
+          "affiliation_f1": 0.9998992660188202,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.9856032045224404,
+          "vus_roc": 0.9972807179820335,
+          "auc_pr": 0.9862142803495831,
+          "auc_roc": 0.997265661411447,
+          "standard_f1": 0.9791833467171478,
+          "r_based_f1": 0.8256697274521106,
+          "affiliation_f1": 0.9998605156578756,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.9865411066790806,
+          "vus_roc": 0.9974442518823544,
+          "auc_pr": 0.986848781812269,
+          "auc_roc": 0.9974038731406119,
+          "standard_f1": 0.9789332090286932,
+          "r_based_f1": 0.8433227262548064,
+          "affiliation_f1": 0.9999099605749336,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.9913921517953418,
+        "vus_roc": 0.9995070387671696,
+        "auc_pr": 0.9909542858807708,
+        "auc_roc": 0.9995196191853088,
+        "standard_f1": 0.9841433987804031,
+        "r_based_f1": 0.3373506142530352,
+        "affiliation_f1": 0.9995376650796529,
+        "metric_backend": "TSB-AD",
+        "params": 27359,
+        "train_sec": 6.457
+      }
+    },
+    "SMD_5": {
+      "split_group": "unseen_10",
+      "family": "SMD",
+      "filename": "062_SMD_id_6_Facility_tr_7180_1st_15131.csv",
+      "num_channels": 38,
+      "sliding_window": 125,
+      "pca_full_ncomp": {
+        "vus_pr": 0.8809645418446269,
+        "vus_roc": 0.9796188588860469,
+        "auc_pr": 0.8353979277962951,
+        "auc_roc": 0.9510433409255867,
+        "standard_f1": 0.8199045195937619,
+        "r_based_f1": 0.1863561616263943,
+        "affiliation_f1": 0.7762432560203164,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.02,
+        "n_components_kept": 9,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.8810903227524524,
+        "vus_roc": 0.9797045840558103,
+        "auc_pr": 0.8356122819902315,
+        "auc_roc": 0.9512598634143083,
+        "standard_f1": 0.8201215607286299,
+        "r_based_f1": 0.1863561616263943,
+        "affiliation_f1": 0.7762432560203164,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.036,
+        "n_components_kept": 38,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 9,
+        "native": {
+          "vus_pr": 0.8784395868972333,
+          "vus_roc": 0.9783619342937632,
+          "auc_pr": 0.832429440953173,
+          "auc_roc": 0.9493967160515905,
+          "standard_f1": 0.8186447320508131,
+          "r_based_f1": 0.1863561616263943,
+          "affiliation_f1": 0.7762432560203164,
+          "metric_backend": "TSB-AD",
+          "sec": 0.023
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.8784394897642243,
+          "vus_roc": 0.9783615782201156,
+          "auc_pr": 0.832423152642558,
+          "auc_roc": 0.949373318721881,
+          "standard_f1": 0.8186447320508131,
+          "r_based_f1": 0.5233361345402741,
+          "affiliation_f1": 0.9650402753868215,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.7920273745683174,
+          "vus_roc": 0.944028466889592,
+          "auc_pr": 0.7346164031851673,
+          "auc_roc": 0.9035411750527735,
+          "standard_f1": 0.7341398562475696,
+          "r_based_f1": 0.5227100018747981,
+          "affiliation_f1": 0.9710480143547784,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 38,
+        "native": {
+          "vus_pr": 0.8786989315623885,
+          "vus_roc": 0.9784458141186785,
+          "auc_pr": 0.8326507999322823,
+          "auc_roc": 0.9496027853333155,
+          "standard_f1": 0.8187828990660987,
+          "r_based_f1": 0.1863561616263943,
+          "affiliation_f1": 0.7762432560203164,
+          "metric_backend": "TSB-AD",
+          "sec": 0.041
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.8786988189879068,
+          "vus_roc": 0.9784452802367523,
+          "auc_pr": 0.8326436475355078,
+          "auc_roc": 0.9495692227637444,
+          "standard_f1": 0.8187828990660987,
+          "r_based_f1": 0.5223886260392859,
+          "affiliation_f1": 0.9650742419318977,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.8747482457323135,
+          "vus_roc": 0.9781736678998749,
+          "auc_pr": 0.8258801171836323,
+          "auc_roc": 0.9477881604328261,
+          "standard_f1": 0.8143696465544477,
+          "r_based_f1": 0.18449897507753799,
+          "affiliation_f1": 0.6954564597433092,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.4062138503499311,
+            "vus_roc": 0.7920655790106661,
+            "auc_pr": 0.35388643457798236,
+            "auc_roc": 0.7338261890846921,
+            "standard_f1": 0.40183057700649166,
+            "r_based_f1": 0.48735597367676753,
+            "affiliation_f1": 0.9424420905674666,
+            "metric_backend": "TSB-AD",
+            "sec": 4.85,
+            "peak_vram_mb": 21.81
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.40621372175137505,
+            "vus_roc": 0.7920649265137056,
+            "auc_pr": 0.35387807901128104,
+            "auc_roc": 0.7337835699487288,
+            "standard_f1": 0.40183057700649166,
+            "r_based_f1": 0.4870345569209224,
+            "affiliation_f1": 0.9424396874802039,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.3904869128494419,
+            "vus_roc": 0.7920173113907796,
+            "auc_pr": 0.35754824906514476,
+            "auc_roc": 0.7365143334921472,
+            "standard_f1": 0.33922638178751496,
+            "r_based_f1": 0.5054774865000244,
+            "affiliation_f1": 0.9693246489821725,
+            "metric_backend": "TSB-AD",
+            "sec": 5.588,
+            "peak_vram_mb": 78.0
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.3904869128494419,
+            "vus_roc": 0.7920173113907796,
+            "auc_pr": 0.3575482490651448,
+            "auc_roc": 0.7365143334921472,
+            "standard_f1": 0.33922638178751496,
+            "r_based_f1": 0.5181034440396105,
+            "affiliation_f1": 0.9693361638468231,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.680564874738255,
+            "vus_roc": 0.8880275332839164,
+            "auc_pr": 0.6725751881435859,
+            "auc_roc": 0.8685045593116549,
+            "standard_f1": 0.7088803888000897,
+            "r_based_f1": 0.040251697579919345,
+            "affiliation_f1": 0.6912331982669078,
+            "metric_backend": "TSB-AD",
+            "sec": 7.67,
+            "peak_vram_mb": 18.3
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.680549215808442,
+            "vus_roc": 0.8879684618726328,
+            "auc_pr": 0.672319842697336,
+            "auc_roc": 0.8679829356435209,
+            "standard_f1": 0.7088803888000897,
+            "r_based_f1": 0.4599719667380109,
+            "affiliation_f1": 0.949197744491884,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.6978281024563057,
+          "vus_roc": 0.9205363377498417,
+          "auc_pr": 0.6369512637308536,
+          "auc_roc": 0.876457030911976,
+          "standard_f1": 0.6084305494613246,
+          "r_based_f1": 0.5139357330336337,
+          "affiliation_f1": 0.9690284672027382,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.8228675987011619,
+          "vus_roc": 0.9642742740095005,
+          "auc_pr": 0.767357821722405,
+          "auc_roc": 0.9287903638133588,
+          "standard_f1": 0.7285538035038505,
+          "r_based_f1": 0.5126082405801169,
+          "affiliation_f1": 0.9747092669518441,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.7109752901763607,
+          "vus_roc": 0.9317811571992303,
+          "auc_pr": 0.6602886782367158,
+          "auc_roc": 0.8908366409958364,
+          "standard_f1": 0.6215672362359367,
+          "r_based_f1": 0.551406732023445,
+          "affiliation_f1": 0.9775379334415795,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.826527694358241,
+          "vus_roc": 0.9671142785958802,
+          "auc_pr": 0.7800387001215036,
+          "auc_roc": 0.9338287231954792,
+          "standard_f1": 0.7333706163013894,
+          "r_based_f1": 0.5355429708163524,
+          "affiliation_f1": 0.984540454176484,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.7788404794683332,
+          "vus_roc": 0.9390660892413232,
+          "auc_pr": 0.7330131681411832,
+          "auc_roc": 0.8988860999271875,
+          "standard_f1": 0.7424911099959632,
+          "r_based_f1": 0.4771543782436545,
+          "affiliation_f1": 0.9583027048202867,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.8091989970907093,
+          "vus_roc": 0.9544290550027285,
+          "auc_pr": 0.7674143857746056,
+          "auc_roc": 0.9171050318369264,
+          "standard_f1": 0.7776009754926526,
+          "r_based_f1": 0.47145770126185127,
+          "affiliation_f1": 0.9543003296623229,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.8937057281218823,
+        "vus_roc": 0.9899808708877073,
+        "auc_pr": 0.8298903281849264,
+        "auc_roc": 0.9770936830521406,
+        "standard_f1": 0.7586561908367263,
+        "r_based_f1": 0.45776424721119935,
+        "affiliation_f1": 0.9533495061465965,
+        "metric_backend": "TSB-AD",
+        "params": 27689,
+        "train_sec": 7.455
+      }
+    },
+    "SMAP_5": {
+      "split_group": "unseen_10",
+      "family": "SMAP",
+      "filename": "148_SMAP_id_5_Sensor_tr_2011_1st_5060.csv",
+      "num_channels": 25,
+      "sliding_window": 125,
+      "pca_full_ncomp": {
+        "vus_pr": 0.026703252301490198,
+        "vus_roc": 0.7214683516588394,
+        "auc_pr": 0.016660242565168598,
+        "auc_roc": 0.6359844744414153,
+        "standard_f1": 0.03554924726929376,
+        "r_based_f1": 0.035598984264366904,
+        "affiliation_f1": 0.6791796905366708,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.006,
+        "n_components_kept": 6,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.026703252301490198,
+        "vus_roc": 0.7214683516588394,
+        "auc_pr": 0.016660242565168598,
+        "auc_roc": 0.6359844744414153,
+        "standard_f1": 0.03554924726929376,
+        "r_based_f1": 0.035598984264366904,
+        "affiliation_f1": 0.6791796905366708,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.007,
+        "n_components_kept": 25,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 6,
+        "native": {
+          "vus_pr": 0.026703252301490198,
+          "vus_roc": 0.7214683516588394,
+          "auc_pr": 0.016660242565168598,
+          "auc_roc": 0.6359844744414153,
+          "standard_f1": 0.03554924726929376,
+          "r_based_f1": 0.035598984264366904,
+          "affiliation_f1": 0.6791796905366708,
+          "metric_backend": "TSB-AD",
+          "sec": 0.007
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.026703252301490198,
+          "vus_roc": 0.7214683516588394,
+          "auc_pr": 0.016660242565168598,
+          "auc_roc": 0.6359844744414153,
+          "standard_f1": 0.03554924726929376,
+          "r_based_f1": 0.035598984264366904,
+          "affiliation_f1": 0.6791796905366708,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.026703252301490198,
+          "vus_roc": 0.7214683516588394,
+          "auc_pr": 0.016660242565168598,
+          "auc_roc": 0.6359844744414153,
+          "standard_f1": 0.03554924726929376,
+          "r_based_f1": 0.035598984264366904,
+          "affiliation_f1": 0.6791796905366708,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 25,
+        "native": {
+          "vus_pr": 0.026703252301490198,
+          "vus_roc": 0.7214683516588394,
+          "auc_pr": 0.016660242565168598,
+          "auc_roc": 0.6359844744414153,
+          "standard_f1": 0.03554924726929376,
+          "r_based_f1": 0.035598984264366904,
+          "affiliation_f1": 0.6791796905366708,
+          "metric_backend": "TSB-AD",
+          "sec": 0.007
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.026703252301490198,
+          "vus_roc": 0.7214683516588394,
+          "auc_pr": 0.016660242565168598,
+          "auc_roc": 0.6359844744414153,
+          "standard_f1": 0.03554924726929376,
+          "r_based_f1": 0.035598984264366904,
+          "affiliation_f1": 0.6791796905366708,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.020591612779298826,
+          "vus_roc": 0.5022455286586861,
+          "auc_pr": 0.01176860600033151,
+          "auc_roc": 0.5,
+          "standard_f1": 0.02326320388776367,
+          "r_based_f1": 0.0,
+          "affiliation_f1": NaN,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.3655664323331316,
+            "vus_roc": 0.7159500847347536,
+            "auc_pr": 0.388403457498958,
+            "auc_roc": 0.6497476978611014,
+            "standard_f1": 0.5510164161055567,
+            "r_based_f1": 0.6501901140684411,
+            "affiliation_f1": 0.998679221465339,
+            "metric_backend": "TSB-AD",
+            "sec": 1.527,
+            "peak_vram_mb": 21.45
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.3655664323331316,
+            "vus_roc": 0.7159500847347536,
+            "auc_pr": 0.388403457498958,
+            "auc_roc": 0.6497476978611014,
+            "standard_f1": 0.5510164161055567,
+            "r_based_f1": 0.6078431372549019,
+            "affiliation_f1": 0.9983888844720259,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.8693964012888674,
+            "vus_roc": 0.9335692644805783,
+            "auc_pr": 0.7633812155212061,
+            "auc_roc": 0.8217879906071788,
+            "standard_f1": 0.8639950925078745,
+            "r_based_f1": 0.7184115523465704,
+            "affiliation_f1": 0.9990968708268242,
+            "metric_backend": "TSB-AD",
+            "sec": 1.554,
+            "peak_vram_mb": 72.14
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.8693964012888674,
+            "vus_roc": 0.9335692644805783,
+            "auc_pr": 0.7633812155212061,
+            "auc_roc": 0.8217879906071788,
+            "standard_f1": 0.8639950925078745,
+            "r_based_f1": 0.6900369003690037,
+            "affiliation_f1": 0.9989319585123134,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.026703252301490198,
+            "vus_roc": 0.7214683516588394,
+            "auc_pr": 0.016660242565168598,
+            "auc_roc": 0.6359844744414153,
+            "standard_f1": 0.03554924726929376,
+            "r_based_f1": 0.035598984264366904,
+            "affiliation_f1": 0.6791796905366708,
+            "metric_backend": "TSB-AD",
+            "sec": 2.072,
+            "peak_vram_mb": 18.22
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.026703252301490198,
+            "vus_roc": 0.7214683516588394,
+            "auc_pr": 0.016660242565168598,
+            "auc_roc": 0.6359844744414153,
+            "standard_f1": 0.03554924726929376,
+            "r_based_f1": 0.035598984264366904,
+            "affiliation_f1": 0.6791796905366708,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.3655664323331316,
+          "vus_roc": 0.7159500847347536,
+          "auc_pr": 0.388403457498958,
+          "auc_roc": 0.6497476978611014,
+          "standard_f1": 0.5510164161055567,
+          "r_based_f1": 0.5856573705179283,
+          "affiliation_f1": 0.9982295959175459,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.3655664323331316,
+          "vus_roc": 0.7159500847347536,
+          "auc_pr": 0.388403457498958,
+          "auc_roc": 0.6497476978611014,
+          "standard_f1": 0.5510164161055567,
+          "r_based_f1": 0.5627530364372471,
+          "affiliation_f1": 0.9980608822167222,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.8693964012888674,
+          "vus_roc": 0.9335692644805783,
+          "auc_pr": 0.7633812155212061,
+          "auc_roc": 0.8217879906071788,
+          "standard_f1": 0.8639950925078745,
+          "r_based_f1": 0.6501901140684411,
+          "affiliation_f1": 0.998679221465339,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.8693964012888674,
+          "vus_roc": 0.9335692644805783,
+          "auc_pr": 0.7633812155212061,
+          "auc_roc": 0.8217879906071788,
+          "standard_f1": 0.8639950925078745,
+          "r_based_f1": 0.5968379446640316,
+          "affiliation_f1": 0.9983104177652843,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.026703252301490198,
+          "vus_roc": 0.7214683516588394,
+          "auc_pr": 0.016660242565168598,
+          "auc_roc": 0.6359844744414153,
+          "standard_f1": 0.03554924726929376,
+          "r_based_f1": 0.035598984264366904,
+          "affiliation_f1": 0.6791796905366708,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.026703252301490198,
+          "vus_roc": 0.7214683516588394,
+          "auc_pr": 0.016660242565168598,
+          "auc_roc": 0.6359844744414153,
+          "standard_f1": 0.03554924726929376,
+          "r_based_f1": 0.035598984264366904,
+          "affiliation_f1": 0.6791796905366708,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.8437339889867176,
+        "vus_roc": 0.9271926977615931,
+        "auc_pr": 0.7430741916372217,
+        "auc_roc": 0.8215056862476433,
+        "standard_f1": 0.8196672655489039,
+        "r_based_f1": 0.035598984264366904,
+        "affiliation_f1": 0.6791796905366708,
+        "metric_backend": "TSB-AD",
+        "params": 27458,
+        "train_sec": 2.077
+      }
+    },
+    "Exathlon_5": {
+      "split_group": "unseen_10",
+      "family": "Exathlon",
+      "filename": "179_Exathlon_id_6_Facility_tr_11665_1st_13484.csv",
+      "num_channels": 31,
+      "sliding_window": 125,
+      "pca_full_ncomp": {
+        "vus_pr": 0.9898211657548653,
+        "vus_roc": 0.9984822837249678,
+        "auc_pr": 0.9878144645155604,
+        "auc_roc": 0.9979635789887327,
+        "standard_f1": 0.9779425617843531,
+        "r_based_f1": 0.8386672315943143,
+        "affiliation_f1": 0.9998737946533547,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.025,
+        "n_components_kept": 7,
+        "peak_vram_mb": 0.0
+      },
+      "pca_full_none": {
+        "vus_pr": 0.9898416621660512,
+        "vus_roc": 0.9984855120692674,
+        "auc_pr": 0.987853830602027,
+        "auc_roc": 0.9979760826929819,
+        "standard_f1": 0.9779578678901871,
+        "r_based_f1": 0.8386672315943143,
+        "affiliation_f1": 0.9998741297586292,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.048,
+        "n_components_kept": 31,
+        "peak_vram_mb": 0.0
+      },
+      "decoupling_pca_ncomp": {
+        "n_components_kept": 7,
+        "native": {
+          "vus_pr": 0.9888068856123241,
+          "vus_roc": 0.9981575812132316,
+          "auc_pr": 0.9865775236646612,
+          "auc_roc": 0.997528281802735,
+          "standard_f1": 0.9801228735547081,
+          "r_based_f1": 0.8486831883722097,
+          "affiliation_f1": 0.9999315776174214,
+          "metric_backend": "TSB-AD",
+          "sec": 0.029
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.9888068856123241,
+          "vus_roc": 0.9981575812132316,
+          "auc_pr": 0.9865775236646612,
+          "auc_roc": 0.9975282818027351,
+          "standard_f1": 0.9801228735547081,
+          "r_based_f1": 0.8484676146170186,
+          "affiliation_f1": 0.9999315047768365,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.984330419589754,
+          "vus_roc": 0.9961822630689249,
+          "auc_pr": 0.981829220334395,
+          "auc_roc": 0.9950992295673284,
+          "standard_f1": 0.9711135048212479,
+          "r_based_f1": 0.8222240606780171,
+          "affiliation_f1": 0.9998731035978914,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_pca_none": {
+        "n_components_kept": 31,
+        "native": {
+          "vus_pr": 0.9888330634876727,
+          "vus_roc": 0.9981678216030575,
+          "auc_pr": 0.9866221455850442,
+          "auc_roc": 0.9975498810465315,
+          "standard_f1": 0.9801160033715594,
+          "r_based_f1": 0.8486831883722097,
+          "affiliation_f1": 0.9999315776174214,
+          "metric_backend": "TSB-AD",
+          "sec": 0.057
+        },
+        "plus_1d_student_t": {
+          "vus_pr": 0.9888330634876727,
+          "vus_roc": 0.9981678216030575,
+          "auc_pr": 0.9866221455850442,
+          "auc_roc": 0.9975498810465315,
+          "standard_f1": 0.9801160033715594,
+          "r_based_f1": 0.8484891756252525,
+          "affiliation_f1": 0.9999315047768365,
+          "metric_backend": "TSB-AD"
+        },
+        "plus_2d_student_t": {
+          "vus_pr": 0.9859385059120339,
+          "vus_roc": 0.9970673317588615,
+          "auc_pr": 0.9832703214008748,
+          "auc_roc": 0.9959882812812859,
+          "standard_f1": 0.9766587864312866,
+          "r_based_f1": 0.846190345417347,
+          "affiliation_f1": 0.9999344531047258,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "decoupling_temporal": {
+        "CNN": {
+          "native": {
+            "vus_pr": 0.42795555911011784,
+            "vus_roc": 0.9147890089739091,
+            "auc_pr": 0.4060872211055891,
+            "auc_roc": 0.9032996103956522,
+            "standard_f1": 0.5458502138127967,
+            "r_based_f1": 0.6884443960775894,
+            "affiliation_f1": 0.9887143777947129,
+            "metric_backend": "TSB-AD",
+            "sec": 5.214,
+            "peak_vram_mb": 21.61
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.42795555911011784,
+            "vus_roc": 0.9147890089739091,
+            "auc_pr": 0.40608722110558915,
+            "auc_roc": 0.9032996103956522,
+            "standard_f1": 0.5458502138127967,
+            "r_based_f1": 0.6868394199278113,
+            "affiliation_f1": 0.9887104568461431,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "LSTMAD": {
+          "native": {
+            "vus_pr": 0.8546309547292665,
+            "vus_roc": 0.9773355668758514,
+            "auc_pr": 0.8258189000816146,
+            "auc_roc": 0.9657351801070198,
+            "standard_f1": 0.7452393542964274,
+            "r_based_f1": 0.503770081231415,
+            "affiliation_f1": 0.9961575100467203,
+            "metric_backend": "TSB-AD",
+            "sec": 25.187,
+            "peak_vram_mb": 74.08
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.8544490156796788,
+            "vus_roc": 0.977205683696409,
+            "auc_pr": 0.8254257204357563,
+            "auc_roc": 0.9669267064382447,
+            "standard_f1": 0.7452393542964274,
+            "r_based_f1": 0.5064246950098732,
+            "affiliation_f1": 0.9961441994098823,
+            "metric_backend": "TSB-AD"
+          }
+        },
+        "AutoEncoder": {
+          "native": {
+            "vus_pr": 0.9881895629212427,
+            "vus_roc": 0.9979252299999919,
+            "auc_pr": 0.985647739107405,
+            "auc_roc": 0.9972529766484484,
+            "standard_f1": 0.977687577950461,
+            "r_based_f1": 0.8565296923684992,
+            "affiliation_f1": 0.9999398505315032,
+            "metric_backend": "TSB-AD",
+            "sec": 12.156,
+            "peak_vram_mb": 18.25
+          },
+          "plus_1d_student_t": {
+            "vus_pr": 0.9881895629212427,
+            "vus_roc": 0.9979252299999919,
+            "auc_pr": 0.985647739107405,
+            "auc_roc": 0.9972529766484484,
+            "standard_f1": 0.977687577950461,
+            "r_based_f1": 0.8618987402101256,
+            "affiliation_f1": 0.9999423797586928,
+            "metric_backend": "TSB-AD"
+          }
+        }
+      },
+      "naive_fusions_ncomp": {
+        "NaiveFusion_PCA2D_CNN": {
+          "vus_pr": 0.9737141782214558,
+          "vus_roc": 0.9941358280367799,
+          "auc_pr": 0.9689880656062315,
+          "auc_roc": 0.9899049735517899,
+          "standard_f1": 0.961540219123005,
+          "r_based_f1": 0.7983232343798219,
+          "affiliation_f1": 0.999843036915119,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_CNN": {
+          "vus_pr": 0.9791765398276624,
+          "vus_roc": 0.9959764706349399,
+          "auc_pr": 0.9744106152183256,
+          "auc_roc": 0.9924991407164747,
+          "standard_f1": 0.9644691515231125,
+          "r_based_f1": 0.8325976717824344,
+          "affiliation_f1": 0.9998866546892898,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_LSTMAD": {
+          "vus_pr": 0.9946330737927934,
+          "vus_roc": 0.9993470581243323,
+          "auc_pr": 0.9888380665990265,
+          "auc_roc": 0.997754094015246,
+          "standard_f1": 0.9674433755323512,
+          "r_based_f1": 0.8107740909992783,
+          "affiliation_f1": 0.9998415476153636,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_LSTMAD": {
+          "vus_pr": 0.9951289113183636,
+          "vus_roc": 0.9994845716833537,
+          "auc_pr": 0.9906769919745979,
+          "auc_roc": 0.9983312454064329,
+          "standard_f1": 0.9695114715021187,
+          "r_based_f1": 0.8439958181065578,
+          "affiliation_f1": 0.9999167253625478,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA2D_AutoEncoder": {
+          "vus_pr": 0.9868810379390539,
+          "vus_roc": 0.9972085088773331,
+          "auc_pr": 0.9842809007270987,
+          "auc_roc": 0.99630264187295,
+          "standard_f1": 0.978304909361634,
+          "r_based_f1": 0.8395825372016572,
+          "affiliation_f1": 0.9999355765920638,
+          "metric_backend": "TSB-AD"
+        },
+        "NaiveFusion_PCA1D_AutoEncoder": {
+          "vus_pr": 0.9887909015106582,
+          "vus_roc": 0.9980725888680443,
+          "auc_pr": 0.9863276984403321,
+          "auc_roc": 0.997409059941267,
+          "standard_f1": 0.979480398043926,
+          "r_based_f1": 0.8609443751511353,
+          "affiliation_f1": 0.9999464523769216,
+          "metric_backend": "TSB-AD"
+        }
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.9893451509804836,
+        "vus_roc": 0.999247752420429,
+        "auc_pr": 0.989936993783146,
+        "auc_roc": 0.9991760655328725,
+        "standard_f1": 0.9593002954876709,
+        "r_based_f1": 0.37076114939567967,
+        "affiliation_f1": 0.9997340200631581,
+        "metric_backend": "TSB-AD",
+        "params": 27543,
+        "train_sec": 10.185
+      }
+    }
+  },
+  "cross11": {
+    "CATSv2": {
+      "filename": "138_CATSv2_id_1_Sensor_tr_16568_1st_16668.csv",
+      "num_channels": 17,
+      "sliding_window": 260,
+      "pca_ncomp": {
+        "vus_pr": 0.04296827843821913,
+        "vus_roc": 0.7139126074135168,
+        "auc_pr": 0.0522073214163057,
+        "auc_roc": 0.6716787872089597,
+        "standard_f1": 0.1145732699330125,
+        "r_based_f1": 0.40296239110589427,
+        "affiliation_f1": 0.7967300682034915,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.026,
+        "n_components_kept": 4,
+        "peak_vram_mb": 0.0
+      },
+      "pca_none": {
+        "vus_pr": 0.0429759265394772,
+        "vus_roc": 0.7161224294122666,
+        "auc_pr": 0.05236547671042839,
+        "auc_roc": 0.6741024965615482,
+        "standard_f1": 0.11378359578305765,
+        "r_based_f1": 0.39228110095331925,
+        "affiliation_f1": 0.7967300682034915,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.046,
+        "n_components_kept": 17,
+        "peak_vram_mb": 0.0
+      }
+    },
+    "CreditCard": {
+      "filename": "137_CreditCard_id_1_Finance_tr_500_1st_541.csv",
+      "num_channels": 29,
+      "sliding_window": 30,
+      "pca_ncomp": {
+        "vus_pr": 0.09757600498133095,
+        "vus_roc": 0.9708994785191338,
+        "auc_pr": 0.13590047174004433,
+        "auc_roc": 0.9491401633005813,
+        "standard_f1": 0.28201348387336694,
+        "r_based_f1": 0.25,
+        "affiliation_f1": 0.7595011766953423,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.143,
+        "n_components_kept": 7,
+        "peak_vram_mb": 0.0
+      },
+      "pca_none": {
+        "vus_pr": 0.09788576210129092,
+        "vus_roc": 0.9702310656955947,
+        "auc_pr": 0.13622681609038056,
+        "auc_roc": 0.9490234678521405,
+        "standard_f1": 0.28201348387336694,
+        "r_based_f1": 0.25,
+        "affiliation_f1": 0.7596815415895282,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.282,
+        "n_components_kept": 29,
+        "peak_vram_mb": 0.0
+      }
+    },
+    "GECCO": {
+      "filename": "173_GECCO_id_1_Sensor_tr_16165_1st_16265.csv",
+      "num_channels": 9,
+      "sliding_window": 125,
+      "pca_ncomp": {
+        "vus_pr": 0.040341636372375686,
+        "vus_roc": 0.5757104569046125,
+        "auc_pr": 0.20412030400366077,
+        "auc_roc": 0.6655295527949106,
+        "standard_f1": 0.30924575154474954,
+        "r_based_f1": 0.12471086924766103,
+        "affiliation_f1": 0.8467126933507525,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.022,
+        "n_components_kept": 2,
+        "peak_vram_mb": 0.0
+      },
+      "pca_none": {
+        "vus_pr": 0.04042237629504233,
+        "vus_roc": 0.5729345740268377,
+        "auc_pr": 0.20316346327633403,
+        "auc_roc": 0.6627183556125629,
+        "standard_f1": 0.3085796566454676,
+        "r_based_f1": 0.12128456494271575,
+        "affiliation_f1": 0.8455270870128418,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.041,
+        "n_components_kept": 9,
+        "peak_vram_mb": 0.0
+      }
+    },
+    "GHL": {
+      "filename": "032_GHL_id_1_Sensor_tr_50000_1st_65001.csv",
+      "num_channels": 19,
+      "sliding_window": 125,
+      "pca_ncomp": {
+        "vus_pr": 0.007083199025976708,
+        "vus_roc": 0.059786347954884286,
+        "auc_pr": 0.006361347485453394,
+        "auc_roc": 0.049902832883980494,
+        "standard_f1": 0.02436574965678104,
+        "r_based_f1": 0.3791513702100652,
+        "affiliation_f1": 0.6676293549365063,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.058,
+        "n_components_kept": 4,
+        "peak_vram_mb": 0.0
+      },
+      "pca_none": {
+        "vus_pr": 0.006953122889789986,
+        "vus_roc": 0.05239155709980288,
+        "auc_pr": 0.006340328317323374,
+        "auc_roc": 0.041867313243409254,
+        "standard_f1": 0.024381484724670704,
+        "r_based_f1": 0.38314252978151836,
+        "affiliation_f1": 0.6676293806619121,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.09,
+        "n_components_kept": 19,
+        "peak_vram_mb": 0.0
+      }
+    },
+    "Genesis": {
+      "filename": "001_Genesis_id_1_Sensor_tr_4055_1st_15538.csv",
+      "num_channels": 18,
+      "sliding_window": 125,
+      "pca_ncomp": {
+        "vus_pr": 0.02195793249066798,
+        "vus_roc": 0.8472155708530721,
+        "auc_pr": 0.01581074909411791,
+        "auc_roc": 0.7731886091621956,
+        "standard_f1": 0.06451318727202603,
+        "r_based_f1": 0.10426682692307693,
+        "affiliation_f1": 0.8443925571411104,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.007,
+        "n_components_kept": 4,
+        "peak_vram_mb": 0.0
+      },
+      "pca_none": {
+        "vus_pr": 0.020688330785398612,
+        "vus_roc": 0.8326431368867796,
+        "auc_pr": 0.016151306593144725,
+        "auc_roc": 0.7594882377218324,
+        "standard_f1": 0.07048114670623154,
+        "r_based_f1": 0.10245238523281266,
+        "affiliation_f1": 0.8467825508116957,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.01,
+        "n_components_kept": 18,
+        "peak_vram_mb": 0.0
+      }
+    },
+    "LTDB": {
+      "filename": "079_LTDB_id_1_Medical_tr_3618_1st_3718.csv",
+      "num_channels": 2,
+      "sliding_window": 100,
+      "pca_ncomp": {
+        "vus_pr": 0.33994010200770114,
+        "vus_roc": 0.7094760289321542,
+        "auc_pr": 0.28763310605208087,
+        "auc_roc": 0.6265812032166652,
+        "standard_f1": 0.42960199419622264,
+        "r_based_f1": 0.4507435585568755,
+        "affiliation_f1": 0.8660322241296046,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.007,
+        "n_components_kept": 1,
+        "peak_vram_mb": 0.0
+      },
+      "pca_none": {
+        "vus_pr": 0.39829557904791807,
+        "vus_roc": 0.796741028391167,
+        "auc_pr": 0.31705729602795096,
+        "auc_roc": 0.6897289359423712,
+        "standard_f1": 0.41843397107681046,
+        "r_based_f1": 0.28759007119493474,
+        "affiliation_f1": 0.8598594905176706,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.01,
+        "n_components_kept": 2,
+        "peak_vram_mb": 0.0
+      }
+    },
+    "MITDB": {
+      "filename": "019_MITDB_id_1_Medical_tr_37500_1st_103211.csv",
+      "num_channels": 2,
+      "sliding_window": 48,
+      "pca_ncomp": {
+        "vus_pr": 0.20723177266013015,
+        "vus_roc": 0.5552718597007537,
+        "auc_pr": 0.2101143121641908,
+        "auc_roc": 0.5549736337851542,
+        "standard_f1": 0.2918873004518766,
+        "r_based_f1": 0.3334228861067828,
+        "affiliation_f1": 0.9582031664571324,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.011,
+        "n_components_kept": 1,
+        "peak_vram_mb": 0.0
+      },
+      "pca_none": {
+        "vus_pr": 0.20917256653465996,
+        "vus_roc": 0.5645467244083746,
+        "auc_pr": 0.2101940037719494,
+        "auc_roc": 0.5643050521180507,
+        "standard_f1": 0.29457728752792095,
+        "r_based_f1": 0.31445456955860396,
+        "affiliation_f1": 0.9074048026066394,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.016,
+        "n_components_kept": 2,
+        "peak_vram_mb": 0.0
+      }
+    },
+    "OPPORTUNITY": {
+      "filename": "129_OPPORTUNITY_id_1_HumanActivity_tr_1801_1st_1901.csv",
+      "num_channels": 248,
+      "sliding_window": 34,
+      "pca_ncomp": {
+        "vus_pr": 0.021851583011003473,
+        "vus_roc": 0.18831964622934402,
+        "auc_pr": 0.018807201019391626,
+        "auc_roc": 0.21646187110387916,
+        "standard_f1": 0.06279059581362366,
+        "r_based_f1": 0.03100875212351891,
+        "affiliation_f1": 0.6671127208247992,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 1.387,
+        "n_components_kept": 62,
+        "peak_vram_mb": 0.0
+      },
+      "pca_none": {
+        "vus_pr": 0.021846019285732425,
+        "vus_roc": 0.18828271981615444,
+        "auc_pr": 0.018806346275898646,
+        "auc_roc": 0.2164223973151318,
+        "standard_f1": 0.06279059581362366,
+        "r_based_f1": 0.03100875212351891,
+        "affiliation_f1": 0.6671127208247992,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.928,
+        "n_components_kept": 248,
+        "peak_vram_mb": 0.0
+      }
+    },
+    "PSM": {
+      "filename": "115_PSM_id_1_Facility_tr_50000_1st_129872.csv",
+      "num_channels": 25,
+      "sliding_window": 125,
+      "pca_ncomp": {
+        "vus_pr": 0.17877342823932946,
+        "vus_roc": 0.5594431859699994,
+        "auc_pr": 0.16324126749496995,
+        "auc_roc": 0.5796606810311121,
+        "standard_f1": 0.28570411320851163,
+        "r_based_f1": 0.3358389553351185,
+        "affiliation_f1": 0.7315215237558729,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.088,
+        "n_components_kept": 6,
+        "peak_vram_mb": 0.0
+      },
+      "pca_none": {
+        "vus_pr": 0.17871545994522534,
+        "vus_roc": 0.5602872496241813,
+        "auc_pr": 0.1630777364226312,
+        "auc_roc": 0.5793268477163309,
+        "standard_f1": 0.2848813563882057,
+        "r_based_f1": 0.3348263943670208,
+        "affiliation_f1": 0.7242670406783545,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.166,
+        "n_components_kept": 25,
+        "peak_vram_mb": 0.0
+      }
+    },
+    "SVDB": {
+      "filename": "084_SVDB_id_1_Medical_tr_12973_1st_13073.csv",
+      "num_channels": 2,
+      "sliding_window": 120,
+      "pca_ncomp": {
+        "vus_pr": 0.028697268547635758,
+        "vus_roc": 0.6103659580804387,
+        "auc_pr": 0.03395720406922666,
+        "auc_roc": 0.49417875202736794,
+        "standard_f1": 0.048208019257930626,
+        "r_based_f1": 0.13015994546675225,
+        "affiliation_f1": 0.6875421569671145,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.015,
+        "n_components_kept": 1,
+        "peak_vram_mb": 0.0
+      },
+      "pca_none": {
+        "vus_pr": 0.029742678163157055,
+        "vus_roc": 0.6194466471803591,
+        "auc_pr": 0.036879523153240765,
+        "auc_roc": 0.527988007676058,
+        "standard_f1": 0.05291775779537244,
+        "r_based_f1": 0.46231547704185594,
+        "affiliation_f1": 0.6842197924059445,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.019,
+        "n_components_kept": 2,
+        "peak_vram_mb": 0.0
+      }
+    },
+    "TAO": {
+      "filename": "116_TAO_id_1_Environment_tr_500_1st_3.csv",
+      "num_channels": 3,
+      "sliding_window": 125,
+      "pca_ncomp": {
+        "vus_pr": 0.9996007136197763,
+        "vus_roc": 0.9999890347244199,
+        "auc_pr": 1.0,
+        "auc_roc": 1.0,
+        "standard_f1": 0.9999950000249999,
+        "r_based_f1": 1.0000000000000002,
+        "affiliation_f1": 0.9999999999999996,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.003,
+        "n_components_kept": 1,
+        "peak_vram_mb": 0.0
+      },
+      "pca_none": {
+        "vus_pr": 0.9995835930642146,
+        "vus_roc": 0.9999885639277883,
+        "auc_pr": 0.9999954048763452,
+        "auc_roc": 0.9999997624615069,
+        "standard_f1": 0.9989231886695701,
+        "r_based_f1": 0.998859749144812,
+        "affiliation_f1": 0.9993182674177348,
+        "metric_backend": "TSB-AD",
+        "status": "ok",
+        "sec": 0.003,
+        "n_components_kept": 3,
+        "peak_vram_mb": 0.0
+      }
+    }
+  },
+  "summary": {
+    "all20": {
+      "PCA_Inductive_ncomp": {
+        "vus_pr": 0.5113793496981682,
+        "vus_roc": 0.8504743903316854,
+        "auc_pr": 0.47939531938945157,
+        "standard_f1": 0.5483143729276182,
+        "affiliation_f1": 0.8910360369422861
+      },
+      "PCA_Inductive_none": {
+        "vus_pr": 0.5112863389472925,
+        "vus_roc": 0.85117362015898
+      },
+      "ab_NoDilation": {
+        "vus_pr": 0.5854600165898314,
+        "vus_roc": 0.887396244270208
+      }
+    },
+    "cross11": {
+      "PCA_Inductive_ncomp": {
+        "vus_pr": 0.1805474472176497,
+        "vus_roc": 0.617308197752939,
+        "auc_pr": 0.19346848041267653,
+        "standard_f1": 0.26480895138482735,
+        "affiliation_f1": 0.8023070584056115
+      },
+      "PCA_Inductive_none": {
+        "vus_pr": 0.18602558315017334,
+        "vus_roc": 0.6248741542244823
+      }
+    },
+    "decoupling_all20": {
+      "PCA_Inductive_ncomp_native": 0.5117240971737176,
+      "PCA_Inductive_ncomp_1d": 0.5115265246435994,
+      "PCA_Inductive_ncomp_2d": 0.4958771018100965,
+      "PCA_Inductive_none_native": 0.5116417882449791,
+      "PCA_Inductive_none_1d": 0.5114850945133822,
+      "NaiveFusion_PCA2D_CNN": 0.514746016028257,
+      "NaiveFusion_PCA2D_LSTMAD": 0.549778314745675,
+      "NaiveFusion_PCA2D_AutoEncoder": 0.498964915158379,
+      "NaiveFusion_PCA1D_CNN": 0.5202897160723975,
+      "NaiveFusion_PCA1D_LSTMAD": 0.5430851350501179,
+      "NaiveFusion_PCA1D_AutoEncoder": 0.5055581637956488
+    }
+  },
+  "failures": []
+}
