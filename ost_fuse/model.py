@@ -231,7 +231,7 @@ class OSTFuse(nn.Module):
                 loss = 0.5 * (torch.exp(-s_par) * (e_par.pow(2) + 1e-4) + s_par).mean()
                 p_par = e_par.abs() * torch.exp(-0.5 * s_par)
             else:
-                loss = 0.5 * (e_par.pow(2) + 1e-4).mean()
+                loss = 0.5 * e_par.pow(2).mean()
                 p_par = e_par.abs()
             return loss, torch.zeros_like(p_par), p_par, (e_perp, e_par, e_raw)
 
@@ -248,7 +248,7 @@ class OSTFuse(nn.Module):
             p_perp = e_perp.abs() * torch.exp(-0.5 * s_perp)
             p_par = e_par.abs() * torch.exp(-0.5 * s_par)
         else:
-            loss = 0.5 * ((e_perp.pow(2) + 1e-4).mean() + (e_par.pow(2) + 1e-4).mean())
+            loss = 0.5 * (e_perp.pow(2).mean() + e_par.pow(2).mean())
             p_perp = e_perp.abs()
             p_par = e_par.abs()
 

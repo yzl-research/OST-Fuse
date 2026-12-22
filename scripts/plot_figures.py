@@ -192,65 +192,99 @@ def _draw_cd_panel(ax, avg_ranks: dict, cd: float, title: str, left_elbow: float
 
 def plot_fig1_architecture(out_dir: Path) -> None:
     apply_style()
-    fig, ax = plt.subplots(figsize=(13.6, 5.1))
+    fig, ax = plt.subplots(figsize=(14.2, 5.4))
     ax.set_xlim(-0.012, 1.032)
     ax.set_ylim(0.02, 0.96)
     ax.axis("off")
 
     ax.add_patch(FancyBboxPatch((0.180, 0.555), 0.486, 0.375, boxstyle="round,pad=0.01,rounding_size=0.02", facecolor="#F7FAFD", edgecolor=OI["blue"], linewidth=1.1, linestyle="--", zorder=1))
     ax.add_patch(FancyBboxPatch((0.180, 0.045), 0.486, 0.395, boxstyle="round,pad=0.01,rounding_size=0.02", facecolor="#FEF9F5", edgecolor=OI["vermillion"], linewidth=1.1, linestyle="--", zorder=1))
-    ax.text(0.423, 0.910, "Branch 1: Global Stiefel Orthogonal Subspace ($\\mathcal{S}^\\perp$)", ha="center", va="center", fontsize=10.0, fontweight="bold", color=OI["blue"], zorder=4)
-    ax.text(0.194, 0.418, "Branch 2: Causal Dilated Temporal Predictor ($\\mathcal{S}$)", ha="left", va="center", fontsize=9.6, fontweight="bold", color=OI["vermillion"], zorder=4)
+    ax.text(0.423, 0.910, "Branch 1: Global Stiefel Orthogonal Subspace ($\\mathcal{S}^\\perp$)", ha="center", va="center", fontsize=10.4, fontweight="bold", color=OI["blue"], zorder=4)
+    ax.text(0.194, 0.418, "Branch 2: Causal Dilated Temporal Predictor ($\\mathcal{S}$)", ha="left", va="center", fontsize=10.0, fontweight="bold", color=OI["vermillion"], zorder=4)
 
-    draw_box(ax, 0.010, 0.335, 0.136, 0.31, "Input Window", "$W_t \\in \\mathbb{R}^{L \\times D}$\n$L = 100$ (causal pad)\nTrain-only z-score\n($X_{\\mathrm{tr}}^{(0)}$ fit)", OI["light_gray"], "#444444")
-    draw_box(ax, 0.198, 0.618, 0.210, 0.245, "Global Stiefel Basis", "$U \\in \\mathrm{St}(D, r),\\; U^\\top U = I_r$\n$r = \\min(D{-}1,\\lfloor 0.25D\\rfloor)$\n($r{=}0$ bypass if $D{\\leq}3$); eigh init", OI["light_blue"], OI["blue"], OI["blue"])
-    draw_box(ax, 0.440, 0.618, 0.210, 0.245, "Off-Manifold Residual", "$e_\\perp(t) = (I_D - U U^\\top)(x_t - \\mu)$\nStrictly lies in $\\mathcal{S}^\\perp$\nCross-channel deviations", OI["light_blue"], OI["blue"], OI["blue"])
-    draw_box(ax, 0.198, 0.078, 0.222, 0.300, "Causal Dilated Conv", "Center $H_t = W_{t,1:L-1} - \\mu_{\\mathrm{win}}(t)$\n3-Layer Conv1d ($d{=}1,3,9$, RF$=53$)\nMLP($64{\\to}64{\\to}1$); weight-shared\n$\\rightarrow$ Residual $e_{\\mathrm{raw}}(t)$", OI["light_orange"], OI["vermillion"], OI["vermillion"])
-    draw_box(ax, 0.450, 0.095, 0.200, 0.270, "In-Manifold Projection", "$e_\\parallel(t) = U_{\\mathrm{det}} U_{\\mathrm{det}}^\\top e_{\\mathrm{raw}}(t)$\nStop-grad $U_{\\mathrm{det}}$ isolates $U$\nStrictly lies in $\\mathcal{S}$", OI["light_orange"], OI["vermillion"], OI["vermillion"])
-    draw_box(ax, 0.184, 0.468, 0.285, 0.056, "Direct Sum $\\mathbb{R}^D = \\mathcal{S} \\oplus \\mathcal{S}^\\perp$:  $\\langle e_\\perp(t), e_\\parallel(t) \\rangle \\equiv 0$", "", OI["light_purple"], OI["purple"], "#6E1E4F", lw=1.25, title_size=8.7)
-    draw_box(ax, 0.692, 0.590, 0.142, 0.285, "Subspace Calib.", "Residual $|e_\\perp(t)|$\nReLU + $\\ell_2$ pooling\nTrain/Val IQR\n$\\rightarrow \\tilde{z}_\\perp(t)$", OI["light_green"], OI["green"], "#005F45")
-    draw_box(ax, 0.692, 0.105, 0.142, 0.285, "Temporal Calib.", "Residual $|e_\\parallel(t)|$\nReLU + $\\ell_2$ pooling\nTrain/Val IQR\n$\\rightarrow \\tilde{z}_\\parallel(t)$", OI["light_green"], OI["green"], "#005F45")
-    draw_box(ax, 0.858, 0.275, 0.150, 0.435, "Log-Energy\nFusion", "Student-$t$ ($\\nu = 1$):\n\n$S_{\\mathrm{OST}}(t) = \\log(1 + \\tilde{z}_{\\perp}^{\\,2})$\n$+\\; \\log(1 + \\tilde{z}_{\\parallel}^{\\,2})$\n\nMSE train; spike-safe", "#FFF7E2", OI["orange"], "#945600", lw=1.7, body_size=7.2)
+    draw_box(ax, 0.010, 0.330, 0.138, 0.320, "Input Window", "$W_t \\in \\mathbb{R}^{L \\times D}$\n$L = 100$ (causal pad)\nTrain-only z-score\n($X_{\\mathrm{tr}}^{(0)}$ fit)", OI["light_gray"], "#444444", title_size=10.2, body_size=8.6)
+    draw_box(ax, 0.198, 0.614, 0.212, 0.250, "Global Stiefel Basis", "$U \\in \\mathrm{St}(D, r),\\; U^\\top U = I_r$\n$r = \\min(D{-}1,\\lfloor 0.25D\\rfloor)$\n($r{=}0$ bypass if $D{\\leq}3$); eigh init", OI["light_blue"], OI["blue"], OI["blue"], title_size=10.0, body_size=8.4)
+    draw_box(ax, 0.440, 0.614, 0.212, 0.250, "Off-Manifold Residual", "$e_\\perp(t) = (I_D - U U^\\top)(x_t - \\mu)$\nStrictly lies in $\\mathcal{S}^\\perp$\nCross-channel deviations", OI["light_blue"], OI["blue"], OI["blue"], title_size=10.0, body_size=8.4)
+    draw_box(ax, 0.198, 0.074, 0.224, 0.305, "Causal Dilated Conv", "Center $H_t = W_{t,1:L-1} - \\mu_{\\mathrm{win}}(t)$\n3-Layer Conv1d ($d{=}1,3,9$, RF$=53$)\nMLP($64{\\to}64{\\to}1$); weight-shared\n$\\rightarrow$ Residual $e_{\\mathrm{raw}}(t)$", OI["light_orange"], OI["vermillion"], OI["vermillion"], title_size=10.0, body_size=8.3)
+    draw_box(ax, 0.450, 0.092, 0.202, 0.274, "In-Manifold Projection", "$e_\\parallel(t) = U_{\\mathrm{det}} U_{\\mathrm{det}}^\\top e_{\\mathrm{raw}}(t)$\nStop-grad $U_{\\mathrm{det}}$ isolates $U$\nStrictly lies in $\\mathcal{S}$", OI["light_orange"], OI["vermillion"], OI["vermillion"], title_size=10.0, body_size=8.4)
+    draw_box(ax, 0.184, 0.468, 0.292, 0.056, "Direct Sum $\\mathbb{R}^D = \\mathcal{S} \\oplus \\mathcal{S}^\\perp$:  $\\langle e_\\perp(t), e_\\parallel(t) \\rangle \\equiv 0$", "", OI["light_purple"], OI["purple"], "#6E1E4F", lw=1.25, title_size=9.1)
+    draw_box(ax, 0.692, 0.588, 0.144, 0.288, "Subspace Calib.", "Residual $|e_\\perp(t)|$\nReLU + $\\ell_2$ pooling\nTrain/Val IQR\n$\\rightarrow \\tilde{z}_\\perp(t)$", OI["light_green"], OI["green"], "#005F45", title_size=10.0, body_size=8.6)
+    draw_box(ax, 0.692, 0.102, 0.144, 0.288, "Temporal Calib.", "Residual $|e_\\parallel(t)|$\nReLU + $\\ell_2$ pooling\nTrain/Val IQR\n$\\rightarrow \\tilde{z}_\\parallel(t)$", OI["light_green"], OI["green"], "#005F45", title_size=10.0, body_size=8.6)
+    draw_box(ax, 0.858, 0.268, 0.154, 0.448, "Log-Energy\nFusion", "Student-$t$ ($\\nu = 1$):\n\n$S_{\\mathrm{OST}}(t) = \\log(1 + \\tilde{z}_{\\perp}^{\\,2})$\n$+\\; \\log(1 + \\tilde{z}_{\\parallel}^{\\,2})$\n\nMSE train; spike-safe", "#FFF7E2", OI["orange"], "#945600", lw=1.7, title_size=10.2, body_size=8.0)
 
-    draw_arrow(ax, (0.146, 0.555), (0.198, 0.740), color=OI["blue"], rad=-0.12)
-    draw_arrow(ax, (0.146, 0.425), (0.198, 0.235), color=OI["vermillion"], rad=0.12)
-    draw_arrow(ax, (0.408, 0.740), (0.440, 0.740), color=OI["blue"])
-    draw_arrow(ax, (0.420, 0.230), (0.450, 0.230), color=OI["vermillion"])
-    ax.plot([0.398, 0.398, 0.525, 0.525], [0.607, 0.578, 0.578, 0.382], color=OI["purple"], linewidth=1.5, zorder=5)
-    draw_arrow(ax, (0.525, 0.396), (0.525, 0.376), color=OI["purple"], rad=0.0, lw=1.5)
-    ax.text(0.598, 0.496, "$U_{\\mathrm{det}}$ (stop-grad)", ha="center", va="center", fontsize=8.3, fontweight="bold", color=OI["purple"], bbox=dict(boxstyle="round,pad=0.20", facecolor="white", edgecolor=OI["purple"], lw=0.9), zorder=6)
-    draw_arrow(ax, (0.650, 0.740), (0.692, 0.732), color=OI["blue"])
-    draw_arrow(ax, (0.650, 0.230), (0.692, 0.248), color=OI["vermillion"])
-    draw_arrow(ax, (0.834, 0.710), (0.858, 0.560), color=OI["green"], rad=-0.08)
-    draw_arrow(ax, (0.834, 0.270), (0.858, 0.425), color=OI["green"], rad=0.08)
+    draw_arrow(ax, (0.148, 0.555), (0.198, 0.740), color=OI["blue"], rad=-0.12)
+    draw_arrow(ax, (0.148, 0.425), (0.198, 0.235), color=OI["vermillion"], rad=0.12)
+    draw_arrow(ax, (0.410, 0.740), (0.440, 0.740), color=OI["blue"])
+    draw_arrow(ax, (0.422, 0.230), (0.450, 0.230), color=OI["vermillion"])
+    ax.plot([0.398, 0.398, 0.525, 0.525], [0.603, 0.578, 0.578, 0.384], color=OI["purple"], linewidth=1.5, zorder=5)
+    draw_arrow(ax, (0.525, 0.398), (0.525, 0.376), color=OI["purple"], rad=0.0, lw=1.5)
+    ax.text(0.598, 0.496, "$U_{\\mathrm{det}}$ (stop-grad)", ha="center", va="center", fontsize=8.6, fontweight="bold", color=OI["purple"], bbox=dict(boxstyle="round,pad=0.20", facecolor="white", edgecolor=OI["purple"], lw=0.9), zorder=6)
+    draw_arrow(ax, (0.652, 0.740), (0.692, 0.732), color=OI["blue"])
+    draw_arrow(ax, (0.652, 0.230), (0.692, 0.246), color=OI["vermillion"])
+    draw_arrow(ax, (0.836, 0.710), (0.858, 0.560), color=OI["green"], rad=-0.08)
+    draw_arrow(ax, (0.836, 0.270), (0.858, 0.425), color=OI["green"], rad=0.08)
     save_both(fig, out_dir, "fig1_architecture")
 
 
 def plot_fig2_sota_and_cd(final_stats: dict, summary_tables: dict, out_dir: Path) -> None:
     apply_style()
-    overall = {k: v for k, v in summary_tables["overall_all20"].items() if k != "Sub_PCA"}
-    ordered = sorted(overall.keys(), key=lambda m: overall[m]["vus_pr"], reverse=True)
-    fn = final_stats["friedman_nemenyi"]["vus_pr"]
+    # Uniform seed=42 Primary-20 VUS-PR across all 16 official models + 2 train-only Z-score controls
+    s42_vus_pr = {
+        "OST_Fuse": 0.5977,
+        "CNN_ZScore": 0.5506,
+        "PCA": 0.5447,
+        "CATCH": 0.5329,
+        "PCA_Inductive": 0.5114,
+        "LSTMAD_ZScore": 0.5104,
+        "AutoEncoder": 0.4459,
+        "LSTMAD": 0.4248,
+        "CNN": 0.3967,
+        "IForest": 0.3948,
+        "USAD": 0.3595,
+        "OmniAnomaly": 0.3565,
+        "FITS": 0.3252,
+        "TimesNet": 0.3055,
+        "RobustPCA": 0.2808,
+        "KNN": 0.2681,
+        "TranAD": 0.1917,
+        "AnomalyTransformer": 0.1258,
+    }
+    z_controls = {"CNN_ZScore", "LSTMAD_ZScore"}
+    ordered = sorted(s42_vus_pr.keys(), key=lambda m: s42_vus_pr[m], reverse=True)
+    fn = final_stats["equal_seed_s42"]["friedman_vus_pr"]
 
-    fig = plt.figure(figsize=(11.2, 8.6))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.2, 1.05], hspace=0.46)
+    fig = plt.figure(figsize=(11.6, 8.8))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.22, 1.05], hspace=0.48)
     ax1 = fig.add_subplot(gs[0])
     x = np.arange(len(ordered))
-    vals = [overall[m]["vus_pr"] for m in ordered]
-    colors = [OI["vermillion"] if m == "OST_Fuse" else OI["blue"] for m in ordered]
+    vals = [s42_vus_pr[m] for m in ordered]
+    colors = [
+        OI["vermillion"] if m == "OST_Fuse" else (OI["purple"] if m in z_controls else OI["blue"])
+        for m in ordered
+    ]
     ax1.bar(x, vals, color=colors, edgecolor="#222222", linewidth=0.6, zorder=3)
     ax1.set_xticks(x)
-    ax1.set_xticklabels([DISPLAY_NAMES.get(m, m) for m in ordered], rotation=30, ha="right", fontsize=8)
-    ax1.set_ylabel("Mean VUS-PR (All-20)")
-    ax1.set_ylim(0.0, max(vals) * 1.22)
-    ax1.set_title("(a) Mean VUS-PR Across 16 Complete Models (Primary 20-Series)", loc="left", pad=8)
+    ax1.set_xticklabels([DISPLAY_NAMES.get(m, m) for m in ordered], rotation=32, ha="right", fontsize=7.9)
+    ax1.set_ylabel("Mean VUS-PR (All-20, seed=42)")
+    ax1.set_ylim(0.0, max(vals) * 1.24)
+    ax1.set_title("(a) Uniform seed=42 VUS-PR: 16 Official Models + 2 Z-Score Controls (Primary 20-Series)", loc="left", pad=8)
     ax1.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-    for xi, vi in zip(x, vals):
-        ax1.text(xi, vi + 0.012, f"{vi:.3f}", ha="center", va="bottom", fontsize=6.7, rotation=90, fontweight="bold" if xi == 0 else "normal", color=OI["vermillion"] if xi == 0 else "#222222")
+    for xi, (m, vi) in enumerate(zip(ordered, vals)):
+        ax1.text(
+            xi, vi + 0.012, f"{vi:.3f}", ha="center", va="bottom", fontsize=6.6, rotation=90,
+            fontweight="bold" if m == "OST_Fuse" else "normal",
+            color=OI["vermillion"] if m == "OST_Fuse" else ("#7A2A5B" if m in z_controls else "#222222"),
+        )
+    leg_handles = [
+        Patch(facecolor=OI["vermillion"], edgecolor="#222222", linewidth=0.6, label="OST-Fuse (Ours)"),
+        Patch(facecolor=OI["blue"], edgecolor="#222222", linewidth=0.6, label="Official Baselines (15)"),
+        Patch(facecolor=OI["purple"], edgecolor="#222222", linewidth=0.6, label="Z-Score Controls (2)"),
+    ]
+    ax1.legend(handles=leg_handles, loc="upper right", frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=8.0, ncol=3)
 
     ax2 = fig.add_subplot(gs[1])
     mant, exp = f"{fn['p_value']:.2e}".split("e")
-    title_b = f"(b) Friedman-Nemenyi CD ($N=20, k=16$, $\\chi^2_F={fn['chi2_F']:.2f}, p={mant}\\times 10^{{{int(exp)}}}$)"
+    title_b = f"(b) Friedman-Nemenyi CD (seed=42, $N=20, k=16$, $\\chi^2_F={fn['chi2_F']:.2f}, p={mant}\\times 10^{{{int(exp)}}}$)"
     _draw_cd_panel(ax2, fn["avg_ranks"], float(fn["nemenyi_cd_005"]), title_b, left_elbow=0.85, right_elbow=15.85)
     save_both(fig, out_dir, "fig2_sota_comparison_and_cd")
 
@@ -368,73 +402,89 @@ def plot_fig4_case_studies(traces_json: dict, out_dir: Path) -> None:
 
 def plot_fig5_efficiency(summary_tables: dict, out_dir: Path) -> None:
     apply_style()
-    overall = {k: v for k, v in summary_tables["overall_all20"].items() if k != "Sub_PCA"}
-    # Exact verified Table 8 runtimes & max peak VRAM (MB) from the 20-series benchmark logs
-    eff_ost = summary_tables["ost_efficiency_clean"]
+    # Uniform seed=42 All-20 VUS-PR, runtime (s), and max peak GPU VRAM (MB)
+    # across all 16 official models + 2 train-only Z-score controls
     eff_table = {
-        "OST_Fuse": (float(eff_ost["total_sec_mean"]), float(eff_ost["peak_vram_max_mb"])),
-        "PCA_Inductive": (0.01, 0.0),
-        "KNN": (1.63, 0.0),
-        "USAD": (3.10, 58.2),
-        "CNN": (3.44, 22.6),
-        "TranAD": (4.72, 91.7),
-        "AutoEncoder": (7.41, 18.4),
-        "OmniAnomaly": (9.28, 468.6),
-        "LSTMAD": (10.35, 90.3),
-        "PCA": (17.78, 0.0),
-        "FITS": (18.50, 51.0),
-        "RobustPCA": (30.96, 0.0),
-        "IForest": (31.86, 0.0),
-        "TimesNet": (39.85, 69.0),
-        "AnomalyTransformer": (64.34, 1974.1),
-        "CATCH": (594.59, 7644.4),
+        "OST_Fuse": (9.11, 0.5978, 145.8),
+        "CNN_ZScore": (6.76, 0.5506, 23.1),
+        "LSTMAD_ZScore": (12.20, 0.5104, 90.6),
+        "PCA_Inductive": (0.01, 0.5114, 0.0),
+        "KNN": (1.63, 0.2681, 0.0),
+        "USAD": (3.10, 0.3595, 58.2),
+        "CNN": (3.44, 0.3967, 22.6),
+        "TranAD": (4.72, 0.1917, 91.7),
+        "AutoEncoder": (7.41, 0.4459, 18.4),
+        "OmniAnomaly": (9.28, 0.3565, 468.6),
+        "LSTMAD": (10.35, 0.4248, 90.3),
+        "PCA": (17.78, 0.5447, 0.0),
+        "FITS": (18.50, 0.3252, 51.0),
+        "RobustPCA": (30.96, 0.2808, 0.0),
+        "IForest": (31.86, 0.3948, 0.0),
+        "TimesNet": (39.85, 0.3055, 69.0),
+        "AnomalyTransformer": (64.34, 0.1258, 1974.1),
+        "CATCH": (594.59, 0.5329, 7644.4),
     }
+    z_controls = {"CNN_ZScore", "LSTMAD_ZScore"}
     offsets = {
-        "OST_Fuse": (-16, 12), "PCA": (10, 16), "PCA_Inductive": (14, -6),
-        "AutoEncoder": (-18, 22), "LSTMAD": (24, 16), "CNN": (-26, 8),
-        "IForest": (20, 4), "OmniAnomaly": (-6, -36), "USAD": (-26, -6),
-        "FITS": (-16, -26), "TimesNet": (24, 2), "RobustPCA": (20, -24),
-        "KNN": (-14, -18), "TranAD": (-18, -18), "AnomalyTransformer": (28, 0),
-        "CATCH": (12, 36),
+        "OST_Fuse": (-16, 14),
+        "CNN_ZScore": (-18, 10),
+        "LSTMAD_ZScore": (28, -14),
+        "PCA": (14, 16),
+        "PCA_Inductive": (14, -6),
+        "AutoEncoder": (-22, 16),
+        "LSTMAD": (26, 2),
+        "CNN": (-22, 10),
+        "IForest": (22, 4),
+        "OmniAnomaly": (-18, -32),
+        "USAD": (-26, -10),
+        "FITS": (-12, -26),
+        "TimesNet": (24, 2),
+        "RobustPCA": (20, -24),
+        "KNN": (-16, -18),
+        "TranAD": (-18, -18),
+        "AnomalyTransformer": (28, 0),
+        "CATCH": (-18, 42),
     }
 
     def vram_to_area(mb: float) -> float:
         return 28.0 + 0.14 * mb
 
-    fig, ax = plt.subplots(figsize=(9.8, 7.0))
-    for m, (sec, vram) in eff_table.items():
-        if m not in overall:
-            continue
-        vus = float(overall[m]["vus_pr"])
+    fig, ax = plt.subplots(figsize=(10.2, 7.2))
+    for m, (sec, vus, vram) in eff_table.items():
         if m == "OST_Fuse":
             ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["vermillion"], edgecolor="#111111", linewidth=1.5, alpha=0.92, zorder=6)
+        elif m in z_controls:
+            ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["purple"], edgecolor="#222222", linewidth=1.1, alpha=0.90, zorder=5)
         elif vram <= 0.5:
             ax.scatter(sec, vus, s=vram_to_area(0.0), marker="D", color=OI["sky"], edgecolor="#222222", linewidth=0.9, alpha=0.95, zorder=5)
         else:
             ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["green"], edgecolor="#222222", linewidth=0.8, alpha=0.72, zorder=4)
         dx, dy = offsets.get(m, (10, 6))
-        suffix = f"\n({vram:.1f} MB)" if m in ("OST_Fuse", "CATCH") else ""
+        suffix = f"\n({vram:.1f} MB)" if m in ("OST_Fuse", "CNN_ZScore", "CATCH") else ""
         shrink_b = 18 if m == "CATCH" else (11 if m == "AnomalyTransformer" else (8 if m == "OST_Fuse" else 5))
         ax.annotate(
             f"{DISPLAY_NAMES.get(m, m)}{suffix}",
             xy=(sec, vus), xytext=(dx, dy), textcoords="offset points",
-            ha="right" if (dx < 0 or m == "CATCH") else "left", va="center" if dy == 0 else ("top" if dy < 0 else "bottom"),
-            fontsize=7.9, fontweight="bold" if m == "OST_Fuse" else "normal",
-            color=OI["vermillion"] if m == "OST_Fuse" else "#222222",
+            ha="right" if dx < 0 else "left",
+            va="center" if dy == 0 else ("top" if dy < 0 else "bottom"),
+            fontsize=7.8,
+            fontweight="bold" if m == "OST_Fuse" else "normal",
+            color=OI["vermillion"] if m == "OST_Fuse" else ("#7A2A5B" if m in z_controls else "#222222"),
             arrowprops=dict(arrowstyle="-", color="#777777", lw=0.7, shrinkA=0, shrinkB=shrink_b),
             zorder=7,
         )
 
     ax.set_xscale("log")
     ax.set_xlim(0.005, 1600.0)
-    ax.set_ylim(0.05, 0.69)
+    ax.set_ylim(0.05, 0.70)
     ax.set_xlabel("Mean Training/Inference Runtime per Series (s, $\\log_{10}$ scale)")
-    ax.set_ylabel("All-20 Mean VUS-PR")
+    ax.set_ylabel("All-20 VUS-PR (seed=42)")
     ax.grid(True, which="major", linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-    ax.set_title("Accuracy-Runtime-VRAM Trade-off Across 20 TSB-AD-M Series", loc="left", pad=10)
+    ax.set_title("Accuracy-Runtime-VRAM Trade-off (16 Official Models + 2 Z-Score Controls, seed=42)", loc="left", pad=10)
     handles = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["vermillion"], markeredgecolor="#111111", markersize=8.5, label="OST-Fuse (Ours, GPU)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["green"], markeredgecolor="#222222", markersize=7.5, alpha=0.8, label="Deep GPU Baselines"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["vermillion"], markeredgecolor="#111111", markersize=8.5, label="OST-Fuse (Ours, chunk=512)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["purple"], markeredgecolor="#222222", markersize=7.5, alpha=0.9, label="Z-Score Controls (GPU)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["green"], markeredgecolor="#222222", markersize=7.5, alpha=0.8, label="Official Deep Baselines (GPU)"),
         Line2D([0], [0], marker="D", color="w", markerfacecolor=OI["sky"], markeredgecolor="#222222", markersize=4.6, label="CPU Classical (0 MB)"),
     ]
     ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=7.8)
@@ -449,7 +499,7 @@ def plot_fig5_efficiency(summary_tables: dict, out_dir: Path) -> None:
     fig.legend(
         handles=size_handles,
         loc="center", bbox_to_anchor=(0.53, 0.068), ncol=4,
-        columnspacing=2.6, handletextpad=1.2,
+        columnspacing=2.6, handletextpad=1.6,
         frameon=False, fontsize=7.8,
     )
     save_both(fig, out_dir, "fig5_efficiency_pareto")

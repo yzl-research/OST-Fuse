@@ -68,25 +68,26 @@ python scripts/run_decoupling.py --work-dir ./data_cache --output-dir ./results 
 
 All evaluations use strictly causal zero-leakage preprocessing and official TSB-AD metrics (`VUS-PR`, `VUS-ROC`, `AUC-PR`, `Standard-F1`, `Affiliation-F1`).
 
-### 1. Primary 20-Series Benchmark (16 Official Models + Z-Score Controls)
+### 1. Primary 20-Series Benchmark (16 Official Models + Z-Score Controls, Uniform `seed=42` with 3-Seed Dispersion)
 
-| Model | All-20 VUS-PR | All-20 VUS-ROC | Avg Rank | Regime Note |
-| :--- | :---: | :---: | :---: | :--- |
-| **OST-Fuse (lean, 3-seed)** | **0.5969 ± 0.0013** | **0.8957** | **4.65** | Inductive |
-| PCA | 0.5447 | 0.8123 | 5.20 | Transductive (`fit(test)`) |
-| CATCH | 0.5329 | 0.8317 | 7.00 | Inductive |
-| Inductive PCA (integer rank `r`) | 0.5114 | 0.8506 | 5.20 | Inductive |
-| AutoEncoder | 0.4459 | 0.8152 | 6.55 | Inductive |
-| LSTMAD | 0.4248 | 0.7798 | 7.70 | Inductive (verbatim unscaled) |
-| CNN (3-seed mean) | 0.4038 | 0.8061 | 7.35 | Inductive (verbatim unscaled) |
-| IForest (3-seed mean) | 0.3948 | 0.7789 | 8.00 | Transductive |
-| CNN (Z-score control, 3-seed) | 0.5434 ± 0.0125 | 0.8684 | --- | Inductive (train-only Z-score; VUS-ROC `p=0.0400`) |
-| LSTMAD (Z-score control, 3-seed) | 0.5227 ± 0.0242 | 0.8592 | --- | Inductive (train-only Z-score; VUS-ROC `p=0.0094`) |
+| Model | VUS-PR (`s=42`) | VUS-ROC (`s=42`) | Avg Rank | 3-Seed VUS-PR | Regime Note |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **OST-Fuse (lean)** | **0.5977** | **0.8961** | **4.40** | **0.5969 ± 0.0013** | Inductive |
+| PCA | 0.5447 | 0.8123 | 5.20 | --- | Transductive (`fit(test)`) |
+| CATCH | 0.5329 | 0.8317 | 7.00 | --- | Inductive |
+| Inductive PCA (integer rank `r`) | 0.5114 | 0.8506 | 5.30 | --- | Inductive |
+| AutoEncoder | 0.4459 | 0.8152 | 6.60 | 0.4503 ± 0.0068 | Inductive |
+| LSTMAD | 0.4248 | 0.7798 | 7.70 | 0.4254 ± 0.0042 | Inductive (verbatim unscaled) |
+| CNN | 0.3967 | 0.8020 | 7.40 | 0.4038 ± 0.0077 | Inductive (verbatim unscaled) |
+| IForest | 0.3948 | 0.7789 | 8.00 | 0.3948 ± 0.0000 | Transductive |
+| USAD | 0.3595 | 0.6856 | 9.65 | 0.3468 ± 0.0112 | Inductive |
+| CNN (Z-score control) | 0.5506 | 0.8730 | --- | 0.5434 ± 0.0125 | Inductive (train-only Z-score; VUS-ROC `p=0.0362` s42 / `0.0400` 3-seed) |
+| LSTMAD (Z-score control) | 0.5104 | 0.8562 | --- | 0.5227 ± 0.0242 | Inductive (train-only Z-score; VUS-ROC `p=0.0192` s42 / `0.0094` 3-seed) |
 
 - **Balanced Six-Family Macro-Average (`FamMacro-6`)**: OST-Fuse **0.5388 VUS-PR / 0.8857 VUS-ROC** vs. CATCH (`0.4855 / 0.8200`), CNN (Z-score) (`0.4830 / 0.8531`), and PCA (`0.4641 / 0.7757`).
 - **Exathlon-Excluded 15-Series Subset (`NoEx-15`)**: OST-Fuse **0.4650 / 0.8612** vs. CATCH (`0.4658 / 0.8282`), IForest (`0.4153 / 0.8272`), and CNN (Z-score) (`0.3922 / 0.8247`).
-- **Equal-Seed Check (`seed=42`)**: OST-Fuse `0.5977` PR / `0.8961` ROC (rank `4.40` vs. `5.20` PCA, `7.00` CATCH; Friedman $\chi^2_F = 77.94, p = 1.66 \times 10^{-10}$).
-- **Compute Footprint**: `20,220` mean params; default chunked-channel mode (`channel_chunk_size=512`): `9.11 s` (`7.48 + 1.63 s`, `65x` faster than CATCH), **`90.7 MB` mean / `145.8 MB` max peak VRAM** (`seed=42` VUS-PR `0.5978` vs. `0.5977` unchunked); unchunked fast mode: `5.35 s` (`4.05 + 1.30 s`, `111x` faster than CATCH), `462.1 MB` mean / `934.6 MB` max peak VRAM.
+- **Uniform `seed=42` Friedman Test (`N=20, K=16`)**: VUS-PR $\chi^2_F = 77.94, p = 1.662 \times 10^{-10}$; VUS-ROC $\chi^2_F = 98.00, p = 3.121 \times 10^{-14}$; Standard-F1 $\chi^2_F = 91.06, p = 6.290 \times 10^{-13}$.
+- **Compute Footprint**: `20,220` mean params; default chunked-channel mode (`channel_chunk_size=512`): `9.11 s` (`7.48 + 1.63 s`, `65x` faster than CATCH), **`90.7 MB` mean / `145.8 MB` max peak VRAM** (`seed=42` VUS-PR `0.5978` vs. `0.5977` unchunked); unchunked fast mode: `5.35 s` (`4.05 + 1.30 s`, `111x` faster than CATCH), `462.1 MB` mean / `934.6 MB` max peak VRAM. Z-score controls: `CNN (Z-score)` `6.76 s` (`21.8 / 23.1 MB` VRAM; 3-seed `6.47 s`), `LSTMAD (Z-score)` `12.20 s` (`76.0 / 90.6 MB` VRAM; 3-seed `12.72 s`).
 
 ### 2. Deduplicated Balanced-69 Benchmark (All 17 / 17 TSB-AD-M Domain Families)
 
