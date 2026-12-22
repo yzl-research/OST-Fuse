@@ -1,0 +1,130 @@
+# OST-Fuse: Orthogonal Subspace–Temporal Feature Fusion with Heavy-Tailed Student-t Calibration for Multivariate Time Series Anomaly Detection
+
+Official reference PyTorch implementation, TSB-AD-M benchmark runners, statistical summary tools, and evaluation logs for **OST-Fuse**.
+
+## Method Overview
+
+OST-Fuse partitions the normalized channel space into an $r$-dimensional principal subspace $\mathcal{S} = \mathrm{col}(U)$ with Stiefel constraint $U^\top U = I_r$ and natural rank $r = \min(D-1, \lfloor 0.25 D \rfloor)$ (automatically bypassing subspace splitting with $r = 0$ when $D \le 3$) and its orthogonal complement $\mathcal{S}^\perp$:
+
+1. **Spatial Subspace Branch ($\mathcal{S}^\perp$, $r \ge 1$)**: Computes off-manifold projections $e_\perp(t) = (I_D - U U^\top)(x_t - \mu)$ initialized via training covariance eigendecomposition (`initialize_global_eigh`) and refined on the Stiefel manifold under homoscedastic MSE.
+2. **Causal Dilated Temporal Branch ($\mathcal{S}$)**: Applies weight-shared channel-independent left-padded 3-layer causal dilated convolutions ($d \in \{1, 3, 9\}$, receptive field $\mathrm{RF} = 53$) trained with homoscedastic MSE, projecting prediction residuals strictly into $\mathcal{S}$ via stop-gradient operator $e_\parallel(t) = U_{\mathrm{det}} U_{\mathrm{det}}^\top e_{\mathrm{raw}}(t)$ (or $e_\parallel = e_{\mathrm{raw}}$ when $r = 0$).
+3. **Two-Stage Robust Calibration & Heavy-Tailed Log-Energy Fusion**: Calibrates residual magnitudes $|e_b(t)|$ strictly on chronological training and held-out normal validation IQR statistics with $\ell_2$ pooling, then fuses branch energies via Student-$t$ ($\nu = 1$) logarithmic damping:
+   $$S_{\mathrm{OST}}(t) = \log(1 + \tilde{z}_\perp(t)^2) + \log(1 + \tilde{z}_\parallel(t)^2) \quad (\tilde{z}_\perp \equiv 0 \text{ when } r = 0).$$
+
+Optional off-by-default flags (`use_fft=False`, `heteroscedastic=False`, `force_min_rank1=False`) are retained in `ost_fuse/model.py` solely to reproduce the add-on and bypass ablation rows.
+
+## Repository Layout
+
+```text
+OST-Fuse/
+├── ost_fuse/
+│   ├── __init__.py          # Package exports
+│   ├── model.py             # OSTConfig, GlobalOrthonormalSubspace, CausalDilatedTemporal, OSTFuse, initialize_global_eigh
+│   ├── calibration.py       # Two-stage train/val robust IQR calibration, log_damped_single, log_damped_fusion
+│   ├── data.py              # TSB-AD-M loader, Primary-20, Cross-11, Balanced-69 manifest & causal padding
+│   └── metrics.py           # Official TSB-AD sliding-window & VUS-PR/VUS-ROC/AUC-PR/F1 wrapper
+├── scripts/
+│   ├── run_benchmark.py     # OST-Fuse 3-seed primary 20-series benchmark & single-axis/add-on ablations
+│   ├── run_baselines.py     # Official TSB-AD wrapper & integer-rank PyOD Inductive PCA runners
+│   ├── run_large69.py       # Deduplicated Balanced-69 (all 17 TSB-AD-M domains) benchmark runner
+│   ├── run_cross_domain.py  # 11 unseen TSB-AD-M domains evaluation
+│   ├── run_sensitivity.py   # 14-configuration x 20-series hyperparameter sweep
+│   ├── run_decoupling.py    # Orthogonality, 3-seed Stiefel/stop-grad controls, & calibration decoupling
+│   ├── analyze_results.py   # Reproduces all manuscript tables & cross-table checks from results/ JSON logs
+│   └── plot_figures.py      # Reproduces all 7 publication figures (PNG + PDF) from results/ JSON logs
+├── results/                 # Verbatim evaluation JSON logs (Primary-20, Balanced-69, Z-score controls, ablations)
+├── requirements.txt
+└── LICENSE
+```
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+To re-run official baselines end-to-end from scratch, install [TSB-AD](https://github.com/TheDatumOrg/TSB-AD) (`pyod`, `scikit-learn`, `torch`, `scipy`).
+
+## Reproducing Summary Tables & Figures
+
+One command reproduces every primary, Balanced-69, Z-score control, ablation, Stiefel, equal-seed, and decoupling table and verifies exact cross-table consistency directly from `results/`:
+
+```bash
+python scripts/analyze_results.py --results-dir ./results
+python scripts/plot_figures.py --results-dir ./results --out-dir ./figures
+```
+
+Re-run experiments on TSB-AD-M:
+
+```bash
+python scripts/run_benchmark.py --work-dir ./data_cache --output-dir ./results --seeds 42 1024 2025
+python scripts/run_baselines.py --work-dir ./data_cache --output-dir ./results
+python scripts/run_large69.py --work-dir ./data_cache --manifest ./results/balanced_69_manifest.json --output-dir ./results --seeds 42 1024 2025
+python scripts/run_sensitivity.py --work-dir ./data_cache --output-dir ./results
+python scripts/run_decoupling.py --work-dir ./data_cache --output-dir ./results --seeds 42 1024 2025
+```
+
+## Summary of Headline Results
+
+All evaluations use strictly causal zero-leakage preprocessing and official TSB-AD metrics (`VUS-PR`, `VUS-ROC`, `AUC-PR`, `Standard-F1`, `Affiliation-F1`).
+
+### 1. Primary 20-Series Benchmark (16 Official Models + Z-Score Controls)
+
+| Model | All-20 VUS-PR | All-20 VUS-ROC | Avg Rank | Regime Note |
+| :--- | :---: | :---: | :---: | :--- |
+| **OST-Fuse (lean, 3-seed)** | **0.5969 ± 0.0013** | **0.8957** | **4.65** | Inductive |
+| PCA | 0.5447 | 0.8123 | 5.20 | Transductive (`fit(test)`) |
+| CATCH | 0.5329 | 0.8317 | 7.00 | Inductive |
+| Inductive PCA (integer rank `r`) | 0.5114 | 0.8506 | 5.20 | Inductive |
+| AutoEncoder | 0.4459 | 0.8152 | 6.55 | Inductive |
+| LSTMAD | 0.4248 | 0.7798 | 7.70 | Inductive (verbatim unscaled) |
+| CNN (3-seed mean) | 0.4038 | 0.8061 | 7.35 | Inductive (verbatim unscaled) |
+| IForest (3-seed mean) | 0.3948 | 0.7789 | 8.00 | Transductive |
+| CNN (Z-score control, 3-seed) | 0.5434 ± 0.0125 | 0.8684 | --- | Inductive (train-only Z-score; VUS-ROC `p=0.0400`) |
+| LSTMAD (Z-score control, 3-seed) | 0.5227 ± 0.0242 | 0.8592 | --- | Inductive (train-only Z-score; VUS-ROC `p=0.0094`) |
+
+- **Balanced Six-Family Macro-Average (`FamMacro-6`)**: OST-Fuse **0.5388 VUS-PR / 0.8857 VUS-ROC** vs. CATCH (`0.4855 / 0.8200`), CNN (Z-score) (`0.4830 / 0.8531`), and PCA (`0.4641 / 0.7757`).
+- **Exathlon-Excluded 15-Series Subset (`NoEx-15`)**: OST-Fuse **0.4650 / 0.8612** vs. CATCH (`0.4658 / 0.8282`), IForest (`0.4153 / 0.8272`), and CNN (Z-score) (`0.3922 / 0.8247`).
+- **Equal-Seed Check (`seed=42`)**: OST-Fuse `0.5977` PR / `0.8961` ROC (rank `4.40` vs. `5.20` PCA, `7.00` CATCH; Friedman $\chi^2_F = 77.94, p = 1.66 \times 10^{-10}$).
+- **Compute Footprint**: `20,220` mean params; default chunked-channel mode (`channel_chunk_size=512`): `9.11 s` (`7.48 + 1.63 s`, `65x` faster than CATCH), **`90.7 MB` mean / `145.8 MB` max peak VRAM** (`seed=42` VUS-PR `0.5978` vs. `0.5977` unchunked); unchunked fast mode: `5.35 s` (`4.05 + 1.30 s`, `111x` faster than CATCH), `462.1 MB` mean / `934.6 MB` max peak VRAM.
+
+### 2. Deduplicated Balanced-69 Benchmark (All 17 / 17 TSB-AD-M Domain Families)
+
+- Official 9-inductive Friedman ($N=69, K=9, \mathrm{CD}_{0.05} = 1.446$): VUS-PR $\chi^2_F = 54.31$, $p = 6.01 \times 10^{-9}$; VUS-ROC $\chi^2_F = 55.30$, $p = 3.87 \times 10^{-9}$.
+- Z-score-substituted 9-inductive Friedman: VUS-PR $\chi^2_F = 62.13$, $p = 1.78 \times 10^{-10}$; VUS-ROC $\chi^2_F = 66.88$, $p = 2.05 \times 10^{-11}$.
+
+| Model | $N_{\mathrm{ok}}$ | VUS-PR | FamMacro-17 PR | VUS-ROC | FamMacro-17 ROC | Rank (PR / ROC) | $p$ (PR / ROC) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **OST-Fuse (lean, 3-seed)** | **69/69** | 0.3542 | **0.3294** | **0.7572** | **0.7864** | **3.84 / 3.45** | --- |
+| Inductive PCA | 69/69 | 0.3201 | 0.2769 | 0.7111 | 0.7284 | 4.46 / 4.62 | 0.4130 / **0.0045** |
+| CNN (verbatim) | 69/69 | 0.3142 | 0.2688 | 0.7370 | 0.7424 | 3.96 / 3.96 | 0.6388 / 0.6595 |
+| LSTMAD (verbatim) | 69/69 | 0.2994 | 0.2530 | 0.6917 | 0.6813 | 4.51 / 4.68 | 0.4130 / 0.0770 |
+| AutoEncoder | 69/69 | 0.2865 | 0.2548 | 0.6773 | 0.6971 | 5.70 / 5.78 | **1.02e-3** / **4.86e-5** |
+| OmniAnomaly | 69/69 | 0.2761 | 0.2347 | 0.6284 | 0.6038 | 5.30 / 5.72 | 0.3013 / **0.0055** |
+| USAD | 69/69 | 0.2589 | 0.2244 | 0.6198 | 0.6019 | 5.31 / 5.80 | 0.2348 / **0.0055** |
+| TranAD | 69/69 | 0.2120 | 0.1921 | 0.6448 | 0.6446 | 5.52 / 5.52 | **2.10e-3** / **2.90e-3** |
+| FITS | 69/69 | 0.2076 | 0.1935 | 0.6525 | 0.6834 | 6.41 / 5.48 | **1.12e-6** / **4.86e-5** |
+| CNN (Z-score control) | 69/69 | **0.3597** | 0.3056 | 0.7417 | 0.7560 | 3.72 / 3.48† | 0.5439* / 0.5127* |
+| LSTMAD (Z-score control) | 69/69 | 0.3350 | 0.2890 | 0.7250 | 0.7447 | 4.29 / 4.58† | 0.9642* / **0.0394*** |
+| PCA (transductive, 180 s cap) | 63/69 | 0.4133 | 0.3609 (15/17) | 0.7989 | 0.7868 | --- | 0.4130 / 0.6595 |
+| IForest (transductive, 180 s cap) | 54/69 | 0.3451 | 0.3019 (14/17) | 0.7922 | 0.7904 | --- | 0.3013 / 0.6595 |
+| KNN (transductive, 180 s cap) | 63/69 | 0.2286 | 0.2043 (16/17) | 0.6122 | 0.6367 | --- | **1.76e-6** / **8.31e-8** |
+
+*† Ranks from Z-score-substituted 9-inductive Friedman test (OST-Fuse: 3.88 / 3.55). \* Unadjusted two-sided Wilcoxon $p_{\mathrm{raw}}$ vs. OST-Fuse. Overall vs. CNN (Z-score): OST-Fuse wins `37/0/32` series. On $D \ge 3$ (53/69), OST-Fuse scores `0.3967 / 0.7644` vs. CNN (Z-score) `0.3865 / 0.7374`; on $D \ge 4$ (46/69), `0.3222 / 0.7372` vs. `0.3109 / 0.7065`. Compute footprint: `21,392` mean params; default chunked-channel mode (`channel_chunk_size=512`): `17.26 s` mean runtime, **`84.3 MB` mean / `247.7 MB` max peak VRAM**; unchunked fast mode: `11.47 s`, `268.6 MB` mean / `1,218.0 MB` max peak VRAM.*
+
+### 3. 3-Seed Ablations on Primary-20 & Balanced-69
+
+- **Primary-20 (`0.5969 ± 0.0013`)**:
+  - Optional add-ons confirm redundancy: `+ rFFT` (`0.5979 ± 0.0042`, `p = 0.8695`, `3.2x` higher s.d.), `+ Hetero. NLL` (`0.5967 ± 0.0012`, `p = 0.2024`).
+  - Core components: `Unproj. Temporal` (`0.4865 ± 0.0088`, `p = 0.0053`), `Temporal Only` (`0.5268 ± 0.0024`, `p = 0.0446`), `Unproj. Dual Fusion` (`0.5786 ± 0.0027`, `p = 0.0602`), `Gaussian RMS` (`0.5214 ± 0.0082`), `Frozen PCA` (`0.5498 ± 0.0032`, `Ex19 Med: 0.5335` vs. `0.5716`), `w/o Stop-Grad` (`0.5965 ± 0.0021`, `||sinTheta||_F: 0.4522` vs. `0.3507`).
+- **Balanced-69 (`0.3542 ± 0.0015`; `Ex68 = 0.3460`; `D >= 4 = 0.3222`)**:
+  - `Unproj. Temporal`: `0.3161 ± 0.0024` (`p = 0.0223`; `Ex68: p = 0.0223`).
+  - `Temporal Only`: `0.3160 ± 0.0018` (`p = 0.0057`; `Ex68: p = 0.0057`).
+  - `Subspace Only` (`D >= 4`): `0.2712 ± 0.0012` (`VUS-ROC: 0.6929` vs. `0.7372`, `p_ROC = 0.0313`).
+  - `Gaussian RMS`: `0.3224 ± 0.0004` (`Ex68: 0.3268`, preventing collapse on `SMAP_5` and `SMAP_23`).
+  - `Frozen PCA`: `0.3392 ± 0.0014` (`D >= 4: 0.2997`).
+  - `Forced r=1` (no $D \le 3$ bypass): `0.3525 ± 0.0023` (`MITDB: 0.1813` vs. `0.2240` with natural $r=0$ bypass).
+
+## License
+
+This project is released under the [MIT License](LICENSE).

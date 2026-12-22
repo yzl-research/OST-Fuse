@@ -1,0 +1,566 @@
+{
+  "device": "cuda",
+  "datasets": {
+    "SMD": {
+      "split_group": "dev_10",
+      "family": "SMD",
+      "filename": "057_SMD_id_1_Facility_tr_4529_1st_4629.csv",
+      "num_channels": 38,
+      "tr_len": 4529,
+      "te_len": 19165,
+      "anom_ratio": 0.028280720062614142,
+      "sliding_window": 30,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.40902728626837886,
+          "vus_roc": 0.9482815962692096,
+          "auc_pr": 0.3457631900389653,
+          "auc_roc": 0.9273437421051975,
+          "standard_f1": 0.4112779855235991,
+          "r_based_f1": 0.3369504763304088,
+          "affiliation_f1": 0.9498317813283284,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210880608,
+          "sec": 709.85,
+          "peak_vram_mb": 5768.75,
+          "seq_len": 192,
+          "raw_score_len": 19008
+        }
+      }
+    },
+    "MSL": {
+      "split_group": "dev_10",
+      "family": "MSL",
+      "filename": "006_MSL_id_5_Sensor_tr_1150_1st_1250.csv",
+      "num_channels": 55,
+      "tr_len": 1150,
+      "te_len": 3904,
+      "anom_ratio": 0.10835040983606557,
+      "sliding_window": 9,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.07727304597138464,
+          "vus_roc": 0.3482707011886808,
+          "auc_pr": 0.07614826176399882,
+          "auc_roc": 0.34491664646242387,
+          "standard_f1": 0.19943243368113098,
+          "r_based_f1": 0.251464337487516,
+          "affiliation_f1": 0.6800479898711858,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210881152,
+          "sec": 217.71,
+          "peak_vram_mb": 6821.6,
+          "seq_len": 192,
+          "raw_score_len": 3840
+        }
+      }
+    },
+    "SMAP": {
+      "split_group": "dev_10",
+      "family": "SMAP",
+      "filename": "144_SMAP_id_1_Sensor_tr_2052_1st_5300.csv",
+      "num_channels": 25,
+      "tr_len": 2052,
+      "te_len": 6157,
+      "anom_ratio": 0.18206918954036055,
+      "sliding_window": 37,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.9376248080323423,
+          "vus_roc": 0.985888364607788,
+          "auc_pr": 0.9317373812749938,
+          "auc_roc": 0.9840082715775588,
+          "standard_f1": 0.8736412101031882,
+          "r_based_f1": 0.3346364958481242,
+          "affiliation_f1": 0.9984055311489551,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210880192,
+          "sec": 195.65,
+          "peak_vram_mb": 5117.74,
+          "seq_len": 192,
+          "raw_score_len": 6144
+        }
+      }
+    },
+    "SWaT": {
+      "split_group": "dev_10",
+      "family": "SWaT",
+      "filename": "171_SWaT_id_1_Sensor_tr_3749_1st_9522.csv",
+      "num_channels": 66,
+      "tr_len": 3749,
+      "te_len": 11247,
+      "anom_ratio": 0.17658042144571887,
+      "sliding_window": 125,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.30284827093361405,
+          "vus_roc": 0.6906896348289464,
+          "auc_pr": 0.26120265914153556,
+          "auc_roc": 0.6275833980069753,
+          "standard_f1": 0.34630405700722444,
+          "r_based_f1": 0.07249903224022562,
+          "affiliation_f1": 0.7163128922007921,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210881504,
+          "sec": 936.53,
+          "peak_vram_mb": 7644.38,
+          "seq_len": 192,
+          "raw_score_len": 11136
+        }
+      }
+    },
+    "Daphnet": {
+      "split_group": "dev_10",
+      "family": "Daphnet",
+      "filename": "018_Daphnet_id_1_HumanActivity_tr_9693_1st_20732.csv",
+      "num_channels": 9,
+      "tr_len": 9693,
+      "te_len": 29081,
+      "anom_ratio": 0.07929576011829029,
+      "sliding_window": 59,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.3706672468940981,
+          "vus_roc": 0.9136314678722122,
+          "auc_pr": 0.35390446011478094,
+          "auc_roc": 0.9071056627334366,
+          "standard_f1": 0.4356782567154224,
+          "r_based_f1": 0.2822698962156867,
+          "affiliation_f1": 0.8745974641640435,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210879680,
+          "sec": 457.77,
+          "peak_vram_mb": 4846.75,
+          "seq_len": 192,
+          "raw_score_len": 28992
+        }
+      }
+    },
+    "Exathlon": {
+      "split_group": "dev_10",
+      "family": "Exathlon",
+      "filename": "174_Exathlon_id_1_Facility_tr_10766_1st_12590.csv",
+      "num_channels": 18,
+      "tr_len": 10766,
+      "te_len": 32300,
+      "anom_ratio": 0.168328173374613,
+      "sliding_window": 23,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.8932535941173896,
+          "vus_roc": 0.9912717381801137,
+          "auc_pr": 0.8808400050844891,
+          "auc_roc": 0.9904146155236102,
+          "standard_f1": 0.9507915940213186,
+          "r_based_f1": 0.3334179549240294,
+          "affiliation_f1": 0.986999951337903,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210879968,
+          "sec": 660.08,
+          "peak_vram_mb": 4849.08,
+          "seq_len": 192,
+          "raw_score_len": 32256
+        }
+      }
+    },
+    "SMD_2": {
+      "split_group": "dev_10",
+      "family": "SMD",
+      "filename": "058_SMD_id_2_Facility_tr_1087_1st_1187.csv",
+      "num_channels": 38,
+      "tr_len": 1087,
+      "te_len": 27639,
+      "anom_ratio": 0.04319982633235645,
+      "sliding_window": 125,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.7205596947752316,
+          "vus_roc": 0.9828257659603207,
+          "auc_pr": 0.5189873267625349,
+          "auc_roc": 0.9569602914680544,
+          "standard_f1": 0.5255798762579504,
+          "r_based_f1": 0.3588868190042296,
+          "affiliation_f1": 0.9078803248080614,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210880608,
+          "sec": 134.86,
+          "peak_vram_mb": 5769.31,
+          "seq_len": 192,
+          "raw_score_len": 27456
+        }
+      }
+    },
+    "MSL_2": {
+      "split_group": "dev_10",
+      "family": "MSL",
+      "filename": "011_MSL_id_10_Sensor_tr_1525_1st_4590.csv",
+      "num_channels": 55,
+      "tr_len": 1525,
+      "te_len": 4575,
+      "anom_ratio": 0.028633879781420766,
+      "sliding_window": 125,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.8425871637669784,
+          "vus_roc": 0.9937401143062352,
+          "auc_pr": 0.7169492486856318,
+          "auc_roc": 0.9724630860032568,
+          "standard_f1": 0.7572766691070256,
+          "r_based_f1": 0.38246699490218294,
+          "affiliation_f1": 0.9976646849229432,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210881152,
+          "sec": 310.69,
+          "peak_vram_mb": 6822.7,
+          "seq_len": 192,
+          "raw_score_len": 4416
+        }
+      }
+    },
+    "SMAP_2": {
+      "split_group": "dev_10",
+      "family": "SMAP",
+      "filename": "145_SMAP_id_2_Sensor_tr_2133_1st_5400.csv",
+      "num_channels": 25,
+      "tr_len": 2133,
+      "te_len": 6399,
+      "anom_ratio": 0.09735896233786528,
+      "sliding_window": 46,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.17064797447767943,
+          "vus_roc": 0.7038877263271145,
+          "auc_pr": 0.16770148992071468,
+          "auc_roc": 0.6953942366264567,
+          "standard_f1": 0.28275762480554106,
+          "r_based_f1": 0.23618043130238253,
+          "affiliation_f1": 0.7298425500089967,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210880192,
+          "sec": 204.29,
+          "peak_vram_mb": 5117.98,
+          "seq_len": 192,
+          "raw_score_len": 6336
+        }
+      }
+    },
+    "Exathlon_2": {
+      "split_group": "dev_10",
+      "family": "Exathlon",
+      "filename": "175_Exathlon_id_2_Facility_tr_10684_1st_10784.csv",
+      "num_channels": 8,
+      "tr_len": 10684,
+      "te_len": 35972,
+      "anom_ratio": 0.10527632603135773,
+      "sliding_window": 10,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.1452960343222648,
+          "vus_roc": 0.24356059035272482,
+          "auc_pr": 0.14395287008504118,
+          "auc_roc": 0.24063249338441828,
+          "standard_f1": 0.1916626105720924,
+          "r_based_f1": 0.6520645596564032,
+          "affiliation_f1": 0.902200608104036,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210879648,
+          "sec": 421.84,
+          "peak_vram_mb": 4845.77,
+          "seq_len": 192,
+          "raw_score_len": 35904
+        }
+      }
+    },
+    "SMD_3": {
+      "split_group": "unseen_10",
+      "family": "SMD",
+      "filename": "060_SMD_id_4_Facility_tr_7176_1st_10609.csv",
+      "num_channels": 38,
+      "tr_len": 7176,
+      "te_len": 21529,
+      "anom_ratio": 0.020158855497236287,
+      "sliding_window": 125,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.7641349479163708,
+          "vus_roc": 0.990760707185835,
+          "auc_pr": 0.620101035130507,
+          "auc_roc": 0.9722513798124133,
+          "standard_f1": 0.5849289282951646,
+          "r_based_f1": 0.3834680775149956,
+          "affiliation_f1": 0.9951647879932682,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210880608,
+          "sec": 1152.81,
+          "peak_vram_mb": 5768.7,
+          "seq_len": 192,
+          "raw_score_len": 21504
+        }
+      }
+    },
+    "MSL_3": {
+      "split_group": "unseen_10",
+      "family": "MSL",
+      "filename": "014_MSL_id_13_Sensor_tr_1525_1st_4575.csv",
+      "num_channels": 55,
+      "tr_len": 1525,
+      "te_len": 4575,
+      "anom_ratio": 0.03956284153005465,
+      "sliding_window": 125,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.9019045137140818,
+          "vus_roc": 0.9815925588877439,
+          "auc_pr": 0.7663989273808154,
+          "auc_roc": 0.9508634325561979,
+          "standard_f1": 0.8383511647511521,
+          "r_based_f1": 0.39553575831292437,
+          "affiliation_f1": 0.997935129030098,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210881152,
+          "sec": 310.41,
+          "peak_vram_mb": 6822.7,
+          "seq_len": 192,
+          "raw_score_len": 4416
+        }
+      }
+    },
+    "SMAP_3": {
+      "split_group": "unseen_10",
+      "family": "SMAP",
+      "filename": "146_SMAP_id_3_Sensor_tr_2128_1st_5000.csv",
+      "num_channels": 25,
+      "tr_len": 2128,
+      "te_len": 6386,
+      "anom_ratio": 0.04619480112746633,
+      "sliding_window": 98,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.06425581440114408,
+          "vus_roc": 0.647900025163457,
+          "auc_pr": 0.05360392397705315,
+          "auc_roc": 0.5995263920928071,
+          "standard_f1": 0.11978528663977968,
+          "r_based_f1": 0.12627291242362526,
+          "affiliation_f1": 0.8035104593971802,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210880192,
+          "sec": 203.28,
+          "peak_vram_mb": 5117.52,
+          "seq_len": 192,
+          "raw_score_len": 6336
+        }
+      }
+    },
+    "Exathlon_3": {
+      "split_group": "unseen_10",
+      "family": "Exathlon",
+      "filename": "176_Exathlon_id_3_Facility_tr_10766_1st_12590.csv",
+      "num_channels": 31,
+      "tr_len": 10766,
+      "te_len": 32300,
+      "anom_ratio": 0.168328173374613,
+      "sliding_window": 125,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.8694757597210195,
+          "vus_roc": 0.9880841748769547,
+          "auc_pr": 0.8223555466883709,
+          "auc_roc": 0.9842501270984249,
+          "standard_f1": 0.9364795056463194,
+          "r_based_f1": 0.4361065680533788,
+          "affiliation_f1": 0.9400395988180531,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210880384,
+          "sec": 842.21,
+          "peak_vram_mb": 5402.72,
+          "seq_len": 192,
+          "raw_score_len": 32256
+        }
+      }
+    },
+    "SMD_4": {
+      "split_group": "unseen_10",
+      "family": "SMD",
+      "filename": "061_SMD_id_5_Facility_tr_7176_1st_15144.csv",
+      "num_channels": 38,
+      "tr_len": 7176,
+      "te_len": 21528,
+      "anom_ratio": 0.0636845039018952,
+      "sliding_window": 125,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.17489362517855314,
+          "vus_roc": 0.8263786390684447,
+          "auc_pr": 0.14837349897193175,
+          "auc_roc": 0.7902125499366804,
+          "standard_f1": 0.2425309159264303,
+          "r_based_f1": 0.25681069593536454,
+          "affiliation_f1": 0.7942879269772091,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210880608,
+          "sec": 1154.92,
+          "peak_vram_mb": 5768.7,
+          "seq_len": 192,
+          "raw_score_len": 21504
+        }
+      }
+    },
+    "SMAP_4": {
+      "split_group": "unseen_10",
+      "family": "SMAP",
+      "filename": "147_SMAP_id_4_Sensor_tr_2160_1st_6449.csv",
+      "num_channels": 25,
+      "tr_len": 2160,
+      "te_len": 6480,
+      "anom_ratio": 0.01867283950617284,
+      "sliding_window": 98,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.01918308747886074,
+          "vus_roc": 0.4908167298464656,
+          "auc_pr": 0.016299625409674154,
+          "auc_roc": 0.4358461164562753,
+          "standard_f1": 0.03926057874098053,
+          "r_based_f1": 0.0759301442672741,
+          "affiliation_f1": 0.7572067470961452,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210880192,
+          "sec": 208.26,
+          "peak_vram_mb": 5118.62,
+          "seq_len": 192,
+          "raw_score_len": 6336
+        }
+      }
+    },
+    "Exathlon_4": {
+      "split_group": "unseen_10",
+      "family": "Exathlon",
+      "filename": "177_Exathlon_id_4_Facility_tr_11665_1st_13484.csv",
+      "num_channels": 18,
+      "tr_len": 11665,
+      "te_len": 34995,
+      "anom_ratio": 0.08366909558508358,
+      "sliding_window": 6,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.8709412996852292,
+          "vus_roc": 0.9942485448978807,
+          "auc_pr": 0.8648637427726629,
+          "auc_roc": 0.9940651923968615,
+          "standard_f1": 0.9293042468450082,
+          "r_based_f1": 0.3461842934558001,
+          "affiliation_f1": 0.9922213169161227,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210879968,
+          "sec": 1017.94,
+          "peak_vram_mb": 4849.08,
+          "seq_len": 192,
+          "raw_score_len": 34944
+        }
+      }
+    },
+    "SMD_5": {
+      "split_group": "unseen_10",
+      "family": "SMD",
+      "filename": "062_SMD_id_6_Facility_tr_7180_1st_15131.csv",
+      "num_channels": 38,
+      "tr_len": 7180,
+      "te_len": 21542,
+      "anom_ratio": 0.08146875870392721,
+      "sliding_window": 125,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.7228299694136445,
+          "vus_roc": 0.9722041810769154,
+          "auc_pr": 0.672990927167489,
+          "auc_roc": 0.9622249607896749,
+          "standard_f1": 0.6605336796731619,
+          "r_based_f1": 0.18516270679819583,
+          "affiliation_f1": 0.6912379906568076,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210880608,
+          "sec": 1153.0,
+          "peak_vram_mb": 5768.7,
+          "seq_len": 192,
+          "raw_score_len": 21504
+        }
+      }
+    },
+    "SMAP_5": {
+      "split_group": "unseen_10",
+      "family": "SMAP",
+      "filename": "148_SMAP_id_5_Sensor_tr_2011_1st_5060.csv",
+      "num_channels": 25,
+      "tr_len": 2011,
+      "te_len": 6033,
+      "anom_ratio": 0.01176860600033151,
+      "sliding_window": 125,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.509166588516899,
+          "vus_roc": 0.945777100195934,
+          "auc_pr": 0.3597248947797335,
+          "auc_roc": 0.8823712148773216,
+          "standard_f1": 0.47916281470110467,
+          "r_based_f1": 0.4893617021276596,
+          "affiliation_f1": 0.9971342881023785,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210880192,
+          "sec": 77.02,
+          "peak_vram_mb": 5117.65,
+          "seq_len": 192,
+          "raw_score_len": 5952
+        }
+      }
+    },
+    "Exathlon_5": {
+      "split_group": "unseen_10",
+      "family": "Exathlon",
+      "filename": "179_Exathlon_id_6_Facility_tr_11665_1st_13484.csv",
+      "num_channels": 31,
+      "tr_len": 11665,
+      "te_len": 34995,
+      "anom_ratio": 0.08366909558508358,
+      "sliding_window": 125,
+      "models": {
+        "CATCH": {
+          "vus_pr": 0.8912373979674542,
+          "vus_roc": 0.9945831288501631,
+          "auc_pr": 0.823823494315983,
+          "auc_roc": 0.9907075643874736,
+          "standard_f1": 0.8783084823400944,
+          "r_based_f1": 0.3364821916396293,
+          "affiliation_f1": 0.98896553499576,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "params": 210880384,
+          "sec": 1522.65,
+          "peak_vram_mb": 5403.29,
+          "seq_len": 192,
+          "raw_score_len": 34944
+        }
+      }
+    }
+  },
+  "failures": []
+}

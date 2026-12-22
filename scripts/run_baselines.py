@@ -1,0 +1,141 @@
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from ost_fuse.data import ensure_tsbad_m, prepare_chronological_splits, select_primary_20
+from ost_fuse.metrics import compute_official_sw, evaluate_metrics
+from ost_fuse.model import set_seed
+
+from TSB_AD.evaluation.metrics import get_metrics as tsbad_get_metrics
+from TSB_AD.HP_list import Optimal_Multi_algo_HP_dict
+from TSB_AD.model_wrapper import run_Semisupervise_AD, run_Unsupervise_AD
+
+try:
+    from pyod.models.pca import PCA as PyOD_PCA
+except Exception:
+    PyOD_PCA = None
+
+
+TRANSDUCTIVE_ALGOS = {"PCA", "IForest", "KNN", "RobustPCA"}
+
+
+def run_tsbad_detector(
+    name: str,
+    train_raw: np.ndarray,
+    eval_raw: np.ndarray,
+    tr_norm: np.ndarray,
+    eval_norm: np.ndarray,
+    seed: int = 42,
+):
+    n_ch = tr_norm.shape[1]
+    n_comp = max(1, min(n_ch - 1, int(n_ch * 0.25))) if n_ch > 1 else 1
+    set_seed(seed)
+
+    if name == "PCA_Inductive":
+        if PyOD_PCA is None:
+            raise ImportError("pyod is required for PCA_Inductive.")
+        clf = PyOD_PCA(n_components=n_comp)
+        clf.fit(tr_norm)
+        return np.nan_to_num(
+            np.asarray(clf.decision_function(eval_norm), dtype=np.float64), nan=0.0
+        )
+
+    hp = dict(Optimal_Multi_algo_HP_dict.get(name, {}))
+    if name in TRANSDUCTIVE_ALGOS:
+        score = run_Unsupervise_AD(name, eval_raw, **hp)
+    elif name in ("CNN", "LSTMAD"):
+        score = run_Semisupervise_AD(name, train_raw, eval_raw, **hp)
+    else:
+        score = run_Semisupervise_AD(name, tr_norm, eval_norm, **hp)
+    return np.nan_to_num(np.asarray(score, dtype=np.float64).reshape(-1), nan=0.0)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Run official TSB-AD baselines and integer-rank PyOD PCA_Inductive on primary 20 series."
+    )
+    parser.add_argument("--work-dir", default="./data_cache")
+    parser.add_argument("--output-dir", default="./results")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--models",
+        nargs="+",
+        default=[
+            "PCA",
+            "PCA_Inductive",
+            "RobustPCA",
+            "IForest",
+            "KNN",
+            "AutoEncoder",
+            "CNN",
+            "LSTMAD",
+            "USAD",
+            "OmniAnomaly",
+            "TranAD",
+            "FITS",
+            "TimesNet",
+            "AnomalyTransformer",
+        ],
+    )
+    args = parser.parse_args()
+
+    extract_dir = ensure_tsbad_m(args.work_dir)
+    datasets = select_primary_20(extract_dir)
+    os.makedirs(args.output_dir, exist_ok=True)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    records = []
+    for split_group, fam, tag, fname, train_raw, eval_raw, eval_y in datasets:
+        _, _, tr_norm, _, eval_norm = prepare_chronological_splits(train_raw, eval_raw)
+        sw = compute_official_sw(train_raw)
+        for model_name in args.models:
+            if device.type == "cuda":
+                torch.cuda.reset_peak_memory_stats(device)
+            t0 = time.perf_counter()
+            score = run_tsbad_detector(
+                model_name, train_raw, eval_raw, tr_norm, eval_norm, seed=args.seed
+            )
+            runtime = float(time.perf_counter() - t0)
+            vram = (
+                float(torch.cuda.max_memory_allocated(device) / (1024 * 1024))
+                if device.type == "cuda" and model_name not in TRANSDUCTIVE_ALGOS and model_name != "PCA_Inductive"
+                else 0.0
+            )
+            metrics = evaluate_metrics(score, eval_y, tsbad_fn=tsbad_get_metrics, sw=sw)
+            records.append(
+                {
+                    "model": model_name,
+                    "seed": args.seed,
+                    "split": split_group,
+                    "family": fam,
+                    "tag": tag,
+                    "filename": fname,
+                    "sliding_window": sw,
+                    "runtime_sec": runtime,
+                    "peak_vram_mb": vram,
+                    "metrics": metrics,
+                }
+            )
+            print(
+                f"[{model_name:18s}] {tag:14s} VUS-PR={metrics['vus_pr']:.4f} "
+                f"VUS-ROC={metrics['vus_roc']:.4f} ({runtime:.2f}s)"
+            )
+
+    out_path = os.path.join(args.output_dir, "primary_20_baselines_run.json")
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump({"records": records}, f, indent=2)
+    print(f"Saved {len(records)} records to {out_path}")
+
+
+if __name__ == "__main__":
+    main()

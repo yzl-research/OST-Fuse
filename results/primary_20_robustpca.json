@@ -1,0 +1,1611 @@
+{
+  "seeds": [
+    42,
+    1024,
+    2025
+  ],
+  "datasets": {
+    "SMD": {
+      "split_group": "dev_10",
+      "family": "SMD",
+      "filename": "057_SMD_id_1_Facility_tr_4529_1st_4629.csv",
+      "num_channels": 38,
+      "tr_len": 4529,
+      "te_len": 19165,
+      "anom_ratio": 0.028280720062614142,
+      "sliding_window": 30,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.35957510402612314,
+          "vus_roc": 0.8976690152536988,
+          "auc_pr": 0.33404753060151965,
+          "auc_roc": 0.8571820189017548,
+          "standard_f1": 0.43270371768694843,
+          "r_based_f1": 0.36594791577437125,
+          "affiliation_f1": 0.9024294070591669,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.033,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "SMD/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMD/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.06778553667147395,
+          "vus_roc": 0.667486222644537,
+          "auc_pr": 0.05847503155265918,
+          "auc_roc": 0.5938862054678646,
+          "standard_f1": 0.12772904676288657,
+          "r_based_f1": 0.4982603019023788,
+          "affiliation_f1": 0.7594987308601564,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 49.319,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "SMD/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "SMD/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "SMD/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "SMD/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "MSL": {
+      "split_group": "dev_10",
+      "family": "MSL",
+      "filename": "006_MSL_id_5_Sensor_tr_1150_1st_1250.csv",
+      "num_channels": 55,
+      "tr_len": 1150,
+      "te_len": 3904,
+      "anom_ratio": 0.10835040983606557,
+      "sliding_window": 9,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.14160554392060182,
+          "vus_roc": 0.525239838730769,
+          "auc_pr": 0.1375165690527672,
+          "auc_roc": 0.5195203546710512,
+          "standard_f1": 0.25480684454863256,
+          "r_based_f1": 0.33280956863968764,
+          "affiliation_f1": 0.7298728217021374,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.007,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "MSL/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "MSL/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.1900610014264183,
+          "vus_roc": 0.511747904604241,
+          "auc_pr": 0.1883796030206859,
+          "auc_roc": 0.5033202871651106,
+          "standard_f1": 0.321959648233557,
+          "r_based_f1": 0.2950048569932377,
+          "affiliation_f1": 0.6765432871081408,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 3.175,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "MSL/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "MSL/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "MSL/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "MSL/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "SMAP": {
+      "split_group": "dev_10",
+      "family": "SMAP",
+      "filename": "144_SMAP_id_1_Sensor_tr_2052_1st_5300.csv",
+      "num_channels": 25,
+      "tr_len": 2052,
+      "te_len": 6157,
+      "anom_ratio": 0.18206918954036055,
+      "sliding_window": 37,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.7076898792970564,
+          "vus_roc": 0.870440712728188,
+          "auc_pr": 0.7048719304607607,
+          "auc_roc": 0.8654525950179227,
+          "standard_f1": 0.6324318751705398,
+          "r_based_f1": 0.3376873323868118,
+          "affiliation_f1": 0.999434300318939,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.005,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "SMAP/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMAP/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.1068793749754865,
+          "vus_roc": 0.1238401977769503,
+          "auc_pr": 0.105491073443308,
+          "auc_roc": 0.11710510373482205,
+          "standard_f1": 0.30804905652920983,
+          "r_based_f1": 0.45740952026589354,
+          "affiliation_f1": 0.6811703171138519,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 2.7,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "SMAP/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "SMAP/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "SMAP/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "SMAP/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "SWaT": {
+      "split_group": "dev_10",
+      "family": "SWaT",
+      "filename": "171_SWaT_id_1_Sensor_tr_3749_1st_9522.csv",
+      "num_channels": 66,
+      "tr_len": 3749,
+      "te_len": 11247,
+      "anom_ratio": 0.17658042144571887,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.4241035231269927,
+          "vus_roc": 0.8137819350699484,
+          "auc_pr": 0.3652603550995971,
+          "auc_roc": 0.8036639262875982,
+          "standard_f1": 0.5155569714929882,
+          "r_based_f1": 0.15141423560232672,
+          "affiliation_f1": 0.7163249489376029,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.02,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "SWaT/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SWaT/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.21349823470557147,
+          "vus_roc": 0.5147799439650558,
+          "auc_pr": 0.17569472594827307,
+          "auc_roc": 0.5338161863636102,
+          "standard_f1": 0.35369070813458214,
+          "r_based_f1": 0.5747806595631519,
+          "affiliation_f1": 0.7607565850464236,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 75.611,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "SWaT/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "SWaT/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "SWaT/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "SWaT/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "Daphnet": {
+      "split_group": "dev_10",
+      "family": "Daphnet",
+      "filename": "018_Daphnet_id_1_HumanActivity_tr_9693_1st_20732.csv",
+      "num_channels": 9,
+      "tr_len": 9693,
+      "te_len": 29081,
+      "anom_ratio": 0.07929576011829029,
+      "sliding_window": 59,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.37904866665885545,
+          "vus_roc": 0.9107381532328993,
+          "auc_pr": 0.35612539775097807,
+          "auc_roc": 0.9027054661124352,
+          "standard_f1": 0.43283134951859586,
+          "r_based_f1": 0.29019939458614896,
+          "affiliation_f1": 0.8949419099115895,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.007,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "Daphnet/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "Daphnet/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.09229597052179252,
+          "vus_roc": 0.33235688145881087,
+          "auc_pr": 0.08954140513930012,
+          "auc_roc": 0.3218693571675562,
+          "standard_f1": 0.16663483756210126,
+          "r_based_f1": 0.29430684390162654,
+          "affiliation_f1": 0.9175442205176468,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 14.436,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "Daphnet/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "Daphnet/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "Daphnet/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "Daphnet/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "Exathlon": {
+      "split_group": "dev_10",
+      "family": "Exathlon",
+      "filename": "174_Exathlon_id_1_Facility_tr_10766_1st_12590.csv",
+      "num_channels": 18,
+      "tr_len": 10766,
+      "te_len": 32300,
+      "anom_ratio": 0.168328173374613,
+      "sliding_window": 23,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.9993256393362998,
+          "vus_roc": 0.9998921823657407,
+          "auc_pr": 0.9993379232910233,
+          "auc_roc": 0.9998553413049303,
+          "standard_f1": 0.9922215410338511,
+          "r_based_f1": 0.8332361169905895,
+          "affiliation_f1": 0.9999645771960899,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.012,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "Exathlon/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "Exathlon/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.9772025091118423,
+          "vus_roc": 0.9955804355242498,
+          "auc_pr": 0.9764345075386602,
+          "auc_roc": 0.9949732678221885,
+          "standard_f1": 0.943295335348067,
+          "r_based_f1": 0.6907522121691686,
+          "affiliation_f1": 0.9967185114023448,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 37.029,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "Exathlon/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "Exathlon/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "Exathlon/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "Exathlon/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "SMD_2": {
+      "split_group": "dev_10",
+      "family": "SMD",
+      "filename": "058_SMD_id_2_Facility_tr_1087_1st_1187.csv",
+      "num_channels": 38,
+      "tr_len": 1087,
+      "te_len": 27639,
+      "anom_ratio": 0.04319982633235645,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.517063864018301,
+          "vus_roc": 0.9382234127203329,
+          "auc_pr": 0.4394113568030174,
+          "auc_roc": 0.8922705795948925,
+          "standard_f1": 0.4541876466873139,
+          "r_based_f1": 0.5196447897276336,
+          "affiliation_f1": 0.9753383082731606,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.012,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "SMD_2/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMD_2/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.05645085390449183,
+          "vus_roc": 0.36408752332065303,
+          "auc_pr": 0.0617533210134255,
+          "auc_roc": 0.27455025806539474,
+          "standard_f1": 0.08833963972367025,
+          "r_based_f1": 0.7405087277977047,
+          "affiliation_f1": 0.6703816894810597,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 63.513,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "SMD_2/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "SMD_2/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "SMD_2/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "SMD_2/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "MSL_2": {
+      "split_group": "dev_10",
+      "family": "MSL",
+      "filename": "011_MSL_id_10_Sensor_tr_1525_1st_4590.csv",
+      "num_channels": 55,
+      "tr_len": 1525,
+      "te_len": 4575,
+      "anom_ratio": 0.028633879781420766,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.2903813944729903,
+          "vus_roc": 0.7974036459895384,
+          "auc_pr": 0.11065361064139292,
+          "auc_roc": 0.6956897025580421,
+          "standard_f1": 0.290904273220282,
+          "r_based_f1": 0.5241292131377346,
+          "affiliation_f1": 0.9909920375369644,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.007,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "MSL_2/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "MSL_2/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.028048740901528764,
+          "vus_roc": 0.4103184357659506,
+          "auc_pr": 0.018640490406780695,
+          "auc_roc": 0.272992661861606,
+          "standard_f1": 0.055673066926729305,
+          "r_based_f1": 0.40301898742424813,
+          "affiliation_f1": 0.6669337392326147,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 6.959,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "MSL_2/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "MSL_2/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "MSL_2/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "MSL_2/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "SMAP_2": {
+      "split_group": "dev_10",
+      "family": "SMAP",
+      "filename": "145_SMAP_id_2_Sensor_tr_2133_1st_5400.csv",
+      "num_channels": 25,
+      "tr_len": 2133,
+      "te_len": 6399,
+      "anom_ratio": 0.09735896233786528,
+      "sliding_window": 46,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.24674471227755232,
+          "vus_roc": 0.6888570542544109,
+          "auc_pr": 0.2436764553755434,
+          "auc_roc": 0.6803991609716189,
+          "standard_f1": 0.41212708720656366,
+          "r_based_f1": 0.23662183767516223,
+          "affiliation_f1": 0.8137837818194447,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.005,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "SMAP_2/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMAP_2/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.2539674602689699,
+          "vus_roc": 0.611790631564543,
+          "auc_pr": 0.2505727509765941,
+          "auc_roc": 0.6004412179917565,
+          "standard_f1": 0.31887820991240234,
+          "r_based_f1": 0.2597962382445141,
+          "affiliation_f1": 0.8767429996348195,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 8.522,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "SMAP_2/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "SMAP_2/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "SMAP_2/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "SMAP_2/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "Exathlon_2": {
+      "split_group": "dev_10",
+      "family": "Exathlon",
+      "filename": "175_Exathlon_id_2_Facility_tr_10684_1st_10784.csv",
+      "num_channels": 8,
+      "tr_len": 10684,
+      "te_len": 35972,
+      "anom_ratio": 0.10527632603135773,
+      "sliding_window": 10,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.9981869738119756,
+          "vus_roc": 0.9996201210038655,
+          "auc_pr": 0.9980405304380449,
+          "auc_roc": 0.999226842407771,
+          "standard_f1": 0.9891964403068562,
+          "r_based_f1": 0.984039046148986,
+          "affiliation_f1": 0.9999870328452419,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.007,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "Exathlon_2/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "Exathlon_2/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.062358864182834046,
+          "vus_roc": 0.03376234903539167,
+          "auc_pr": 0.07016801410826977,
+          "auc_roc": 0.036994904893436285,
+          "standard_f1": 0.1904960254224134,
+          "r_based_f1": 0.26247075323119207,
+          "affiliation_f1": 0.7556978419848368,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 15.419,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "Exathlon_2/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "Exathlon_2/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "Exathlon_2/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "Exathlon_2/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "SMD_3": {
+      "split_group": "unseen_10",
+      "family": "SMD",
+      "filename": "060_SMD_id_4_Facility_tr_7176_1st_10609.csv",
+      "num_channels": 38,
+      "tr_len": 7176,
+      "te_len": 21529,
+      "anom_ratio": 0.020158855497236287,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.3554162270024143,
+          "vus_roc": 0.8247666913631677,
+          "auc_pr": 0.355559855784179,
+          "auc_roc": 0.7204784587607302,
+          "standard_f1": 0.4394803035513606,
+          "r_based_f1": 0.396926103963429,
+          "affiliation_f1": 0.9949964667185972,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.014,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "SMD_3/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMD_3/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.03279242763232885,
+          "vus_roc": 0.42489731046473583,
+          "auc_pr": 0.023894837308105786,
+          "auc_roc": 0.6001879799852107,
+          "standard_f1": 0.05547241113974977,
+          "r_based_f1": 0.1753300987268883,
+          "affiliation_f1": 0.6670820100997985,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 52.06,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "SMD_3/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "SMD_3/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "SMD_3/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "SMD_3/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "MSL_3": {
+      "split_group": "unseen_10",
+      "family": "MSL",
+      "filename": "014_MSL_id_13_Sensor_tr_1525_1st_4575.csv",
+      "num_channels": 55,
+      "tr_len": 1525,
+      "te_len": 4575,
+      "anom_ratio": 0.03956284153005465,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.4531337276545387,
+          "vus_roc": 0.8073507573822921,
+          "auc_pr": 0.26865605782693236,
+          "auc_roc": 0.7306082880472367,
+          "standard_f1": 0.496291876856913,
+          "r_based_f1": 0.5980953517038451,
+          "affiliation_f1": 0.9894925283523563,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.007,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "MSL_3/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "MSL_3/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.03612014839906057,
+          "vus_roc": 0.40685161692868477,
+          "auc_pr": 0.027454023727467622,
+          "auc_roc": 0.3198673731381567,
+          "standard_f1": 0.07611364966369384,
+          "r_based_f1": 0.4495254079323584,
+          "affiliation_f1": 0.6672649007499346,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 6.829,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "MSL_3/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "MSL_3/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "MSL_3/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "MSL_3/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "SMAP_3": {
+      "split_group": "unseen_10",
+      "family": "SMAP",
+      "filename": "146_SMAP_id_3_Sensor_tr_2128_1st_5000.csv",
+      "num_channels": 25,
+      "tr_len": 2128,
+      "te_len": 6386,
+      "anom_ratio": 0.04619480112746633,
+      "sliding_window": 98,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.17591239011171614,
+          "vus_roc": 0.8436984310958299,
+          "auc_pr": 0.17139564012247194,
+          "auc_roc": 0.8390105991334813,
+          "standard_f1": 0.3641385056028394,
+          "r_based_f1": 0.12627291242362526,
+          "affiliation_f1": 0.7949024818243097,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.005,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "SMAP_3/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMAP_3/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.1592704582112427,
+          "vus_roc": 0.4233188870483477,
+          "auc_pr": 0.2596834014429486,
+          "auc_roc": 0.3677952188419146,
+          "standard_f1": 0.3770460532075772,
+          "r_based_f1": 0.21115140639631214,
+          "affiliation_f1": 0.6679622354887212,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 2.613,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "SMAP_3/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "SMAP_3/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "SMAP_3/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "SMAP_3/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "Exathlon_3": {
+      "split_group": "unseen_10",
+      "family": "Exathlon",
+      "filename": "176_Exathlon_id_3_Facility_tr_10766_1st_12590.csv",
+      "num_channels": 31,
+      "tr_len": 10766,
+      "te_len": 32300,
+      "anom_ratio": 0.168328173374613,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.9993803515174745,
+          "vus_roc": 0.9999009873752539,
+          "auc_pr": 0.9991065201414069,
+          "auc_roc": 0.9997946514775402,
+          "standard_f1": 0.9927847949456309,
+          "r_based_f1": 0.8898801977822609,
+          "affiliation_f1": 0.999963932144068,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.017,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "Exathlon_3/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "Exathlon_3/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.9717127806931696,
+          "vus_roc": 0.9936748415997628,
+          "auc_pr": 0.9643800139732556,
+          "auc_roc": 0.9912631639292695,
+          "standard_f1": 0.9055364630343307,
+          "r_based_f1": 0.740722016154802,
+          "affiliation_f1": 0.9960848452542522,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 69.779,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "Exathlon_3/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "Exathlon_3/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "Exathlon_3/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "Exathlon_3/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "SMD_4": {
+      "split_group": "unseen_10",
+      "family": "SMD",
+      "filename": "061_SMD_id_5_Facility_tr_7176_1st_15144.csv",
+      "num_channels": 38,
+      "tr_len": 7176,
+      "te_len": 21528,
+      "anom_ratio": 0.0636845039018952,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.26684324890641853,
+          "vus_roc": 0.8391545190298728,
+          "auc_pr": 0.2582866276729835,
+          "auc_roc": 0.8096078895187728,
+          "standard_f1": 0.38723313699662965,
+          "r_based_f1": 0.28374221259104127,
+          "affiliation_f1": 0.8398604744746412,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.013,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "SMD_4/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMD_4/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.4180498305804695,
+          "vus_roc": 0.8623573533467801,
+          "auc_pr": 0.5055999128420762,
+          "auc_roc": 0.8994534407454365,
+          "standard_f1": 0.45457096296186833,
+          "r_based_f1": 0.3317541370606095,
+          "affiliation_f1": 0.8128183463887582,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 46.586,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "SMD_4/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "SMD_4/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "SMD_4/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "SMD_4/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "SMAP_4": {
+      "split_group": "unseen_10",
+      "family": "SMAP",
+      "filename": "147_SMAP_id_4_Sensor_tr_2160_1st_6449.csv",
+      "num_channels": 25,
+      "tr_len": 2160,
+      "te_len": 6480,
+      "anom_ratio": 0.01867283950617284,
+      "sliding_window": 98,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.027153460473566118,
+          "vus_roc": 0.5577948184925885,
+          "auc_pr": 0.019144387431504793,
+          "auc_roc": 0.44152557902575773,
+          "standard_f1": 0.05142404790811592,
+          "r_based_f1": 0.05824111822947001,
+          "affiliation_f1": 0.688397748130952,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.005,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "SMAP_4/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMAP_4/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.022891913893078267,
+          "vus_roc": 0.5218539499398918,
+          "auc_pr": 0.01602156425163532,
+          "auc_roc": 0.41136984218372086,
+          "standard_f1": 0.03768703769817275,
+          "r_based_f1": 0.07158376829758485,
+          "affiliation_f1": 0.6927990613403182,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 3.791,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "SMAP_4/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "SMAP_4/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "SMAP_4/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "SMAP_4/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "Exathlon_4": {
+      "split_group": "unseen_10",
+      "family": "Exathlon",
+      "filename": "177_Exathlon_id_4_Facility_tr_11665_1st_13484.csv",
+      "num_channels": 18,
+      "tr_len": 11665,
+      "te_len": 34995,
+      "anom_ratio": 0.08366909558508358,
+      "sliding_window": 6,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.9868904581665464,
+          "vus_roc": 0.9975581710696468,
+          "auc_pr": 0.9872250002754772,
+          "auc_roc": 0.9975044246498239,
+          "standard_f1": 0.9780895774598175,
+          "r_based_f1": 0.8034104982033795,
+          "affiliation_f1": 0.99966824729976,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.014,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "Exathlon_4/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "Exathlon_4/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.8944046226700352,
+          "vus_roc": 0.9824119667586825,
+          "auc_pr": 0.8959286001042595,
+          "auc_roc": 0.9817791314155931,
+          "standard_f1": 0.8566967135536862,
+          "r_based_f1": 0.7503636774192901,
+          "affiliation_f1": 0.9976639503307765,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 38.247,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "Exathlon_4/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "Exathlon_4/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "Exathlon_4/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "Exathlon_4/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "SMD_5": {
+      "split_group": "unseen_10",
+      "family": "SMD",
+      "filename": "062_SMD_id_6_Facility_tr_7180_1st_15131.csv",
+      "num_channels": 38,
+      "tr_len": 7180,
+      "te_len": 21542,
+      "anom_ratio": 0.08146875870392721,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.8831521119533144,
+          "vus_roc": 0.980689535868816,
+          "auc_pr": 0.8374457087554482,
+          "auc_roc": 0.9525586527860748,
+          "standard_f1": 0.8206455633611458,
+          "r_based_f1": 0.186365121288202,
+          "affiliation_f1": 0.7762435214727645,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.013,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "SMD_5/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMD_5/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.15100606304574282,
+          "vus_roc": 0.5241120806542691,
+          "auc_pr": 0.24585196569306525,
+          "auc_roc": 0.4952926732377887,
+          "standard_f1": 0.29238889913883126,
+          "r_based_f1": 0.4205174406419267,
+          "affiliation_f1": 0.6948026580336,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 44.477,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "SMD_5/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "SMD_5/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "SMD_5/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "SMD_5/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "SMAP_5": {
+      "split_group": "unseen_10",
+      "family": "SMAP",
+      "filename": "148_SMAP_id_5_Sensor_tr_2011_1st_5060.csv",
+      "num_channels": 25,
+      "tr_len": 2011,
+      "te_len": 6033,
+      "anom_ratio": 0.01176860600033151,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.026703252301490198,
+          "vus_roc": 0.7214683516588394,
+          "auc_pr": 0.016660242565168598,
+          "auc_roc": 0.6359844744414153,
+          "standard_f1": 0.03554924726929376,
+          "r_based_f1": 0.035598984264366904,
+          "affiliation_f1": 0.6791796905366708,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.005,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "SMAP_5/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMAP_5/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.026703252301490198,
+          "vus_roc": 0.7214683516588394,
+          "auc_pr": 0.016660242565168598,
+          "auc_roc": 0.6359844744414153,
+          "standard_f1": 0.03554924726929376,
+          "r_based_f1": 0.035598984264366904,
+          "affiliation_f1": 0.6791796905366708,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.002,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "SMAP_5/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "SMAP_5/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "SMAP_5/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "SMAP_5/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    },
+    "Exathlon_5": {
+      "split_group": "unseen_10",
+      "family": "Exathlon",
+      "filename": "179_Exathlon_id_6_Facility_tr_11665_1st_13484.csv",
+      "num_channels": 31,
+      "tr_len": 11665,
+      "te_len": 34995,
+      "anom_ratio": 0.08366909558508358,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.9898434853425434,
+          "vus_roc": 0.9984788809831711,
+          "auc_pr": 0.9878708360331312,
+          "auc_roc": 0.9979764874125401,
+          "standard_f1": 0.978304909361634,
+          "r_based_f1": 0.8386672315943143,
+          "affiliation_f1": 0.9998741297586292,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.018,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "status": "error",
+          "error": "Exathlon_5/PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "Exathlon_5/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "RobustPCA": {
+          "vus_pr": 0.8546802294458663,
+          "vus_roc": 0.9607603384479061,
+          "auc_pr": 0.8302919371679703,
+          "auc_roc": 0.9465605313056117,
+          "standard_f1": 0.798416684818636,
+          "r_based_f1": 0.5006918913761967,
+          "affiliation_f1": 0.9978667187371276,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 78.04,
+          "peak_vram_mb": 0.0
+        },
+        "KNN": {
+          "status": "error",
+          "error": "Exathlon_5/KNN: ModuleNotFoundError: No module named 'hurst'",
+          "vus_pr": null
+        },
+        "IForest": {
+          "status": "error",
+          "seed_runs": {
+            "42": {
+              "status": "error",
+              "error": "Exathlon_5/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "1024": {
+              "status": "error",
+              "error": "Exathlon_5/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            },
+            "2025": {
+              "status": "error",
+              "error": "Exathlon_5/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+              "vus_pr": null
+            }
+          },
+          "vus_pr": null
+        }
+      }
+    }
+  },
+  "failures": [
+    "SMD/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMD/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMD/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "SMD/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "SMD/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "SMD/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "MSL/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "MSL/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "MSL/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "MSL/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "MSL/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "MSL/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "SWaT/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SWaT/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SWaT/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "SWaT/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "SWaT/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "SWaT/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "Daphnet/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "Daphnet/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "Daphnet/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "Daphnet/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "Daphnet/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "Daphnet/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_2/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_2/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_2/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_2/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_2/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_2/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "MSL_2/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "MSL_2/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "MSL_2/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "MSL_2/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "MSL_2/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "MSL_2/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_2/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_2/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_2/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_2/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_2/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_2/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_2/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_2/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_2/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_2/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_2/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_2/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_3/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_3/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_3/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_3/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_3/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_3/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "MSL_3/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "MSL_3/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "MSL_3/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "MSL_3/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "MSL_3/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "MSL_3/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_3/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_3/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_3/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_3/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_3/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_3/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_3/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_3/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_3/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_3/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_3/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_3/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_4/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_4/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_4/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_4/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_4/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_4/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_4/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_4/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_4/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_4/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_4/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_4/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_4/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_4/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_4/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_4/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_4/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_4/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_5/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_5/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_5/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_5/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_5/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "SMD_5/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_5/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_5/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_5/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_5/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_5/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "SMAP_5/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_5/PCA: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_5/Sub_PCA: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_5/KNN: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_5/IForest/seed42: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_5/IForest/seed1024: ModuleNotFoundError: No module named 'hurst'",
+    "Exathlon_5/IForest/seed2025: ModuleNotFoundError: No module named 'hurst'"
+  ]
+}

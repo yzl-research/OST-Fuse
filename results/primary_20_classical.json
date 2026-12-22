@@ -1,0 +1,2751 @@
+{
+  "seeds": [
+    42,
+    1024,
+    2025
+  ],
+  "datasets": {
+    "SMD": {
+      "split_group": "dev_10",
+      "family": "SMD",
+      "filename": "057_SMD_id_1_Facility_tr_4529_1st_4629.csv",
+      "num_channels": 38,
+      "tr_len": 4529,
+      "te_len": 19165,
+      "anom_ratio": 0.028280720062614142,
+      "sliding_window": 30,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.35957510402612314,
+          "vus_roc": 0.8976690152536988,
+          "auc_pr": 0.33404753060151965,
+          "auc_roc": 0.8571820189017548,
+          "standard_f1": 0.43270371768694843,
+          "r_based_f1": 0.36594791577437125,
+          "affiliation_f1": 0.9024294070591669,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.035,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.5351159705100463,
+          "vus_roc": 0.9583979085942249,
+          "auc_pr": 0.5764242244496893,
+          "auc_roc": 0.9785308925419169,
+          "standard_f1": 0.5645438729162214,
+          "r_based_f1": 0.6184823994140879,
+          "affiliation_f1": 0.9271626851723904,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 31.641,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMD/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(19166, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.1563300650935853,
+          "vus_roc": 0.8723283187337999,
+          "auc_pr": 0.16646861118061074,
+          "auc_roc": 0.8419150187850479,
+          "standard_f1": 0.21289909618369848,
+          "r_based_f1": 0.23320691575699268,
+          "affiliation_f1": 0.8553142660396577,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 1.58,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.10890408289088688,
+          "vus_roc": 0.7796289199453741,
+          "auc_pr": 0.12118873538701946,
+          "auc_roc": 0.7612716727500197,
+          "standard_f1": 0.1642811362953744,
+          "r_based_f1": 0.1530701584526528,
+          "affiliation_f1": 0.794674054141798,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 46.647,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.10890408289088688,
+              "vus_roc": 0.7796289199453741,
+              "auc_pr": 0.12118873538701946,
+              "auc_roc": 0.7612716727500197,
+              "standard_f1": 0.1642811362953744,
+              "r_based_f1": 0.1530701584526528,
+              "affiliation_f1": 0.794674054141798,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 46.647,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.10890408289088688,
+              "vus_roc": 0.7796289199453741,
+              "auc_pr": 0.12118873538701946,
+              "auc_roc": 0.7612716727500197,
+              "standard_f1": 0.1642811362953744,
+              "r_based_f1": 0.1530701584526528,
+              "affiliation_f1": 0.794674054141798,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 46.68,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.10890408289088688,
+              "vus_roc": 0.7796289199453741,
+              "auc_pr": 0.12118873538701946,
+              "auc_roc": 0.7612716727500197,
+              "standard_f1": 0.1642811362953744,
+              "r_based_f1": 0.1530701584526528,
+              "affiliation_f1": 0.794674054141798,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 46.77,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.10890408289088688,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.7796289199453742,
+              "std": 1.1102230246251565e-16
+            },
+            "auc_pr": {
+              "mean": 0.12118873538701946,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.1642811362953744,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.7946740541417979,
+              "std": 1.1102230246251565e-16
+            },
+            "r_based_f1": {
+              "mean": 0.1530701584526528,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "MSL": {
+      "split_group": "dev_10",
+      "family": "MSL",
+      "filename": "006_MSL_id_5_Sensor_tr_1150_1st_1250.csv",
+      "num_channels": 55,
+      "tr_len": 1150,
+      "te_len": 3904,
+      "anom_ratio": 0.10835040983606557,
+      "sliding_window": 9,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.14160554392060182,
+          "vus_roc": 0.525239838730769,
+          "auc_pr": 0.1375165690527672,
+          "auc_roc": 0.5195203546710512,
+          "standard_f1": 0.25480684454863256,
+          "r_based_f1": 0.33280956863968764,
+          "affiliation_f1": 0.7298728217021374,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.007,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.07088455254571213,
+          "vus_roc": 0.21863156468903067,
+          "auc_pr": 0.07017934610352083,
+          "auc_roc": 0.23652207220147464,
+          "standard_f1": 0.2065411166369106,
+          "r_based_f1": 0.28864833308820786,
+          "affiliation_f1": 0.6913815473197891,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 2.73,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "MSL/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(3905, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.10959778780615159,
+          "vus_roc": 0.48243862358040523,
+          "auc_pr": 0.10797355892318894,
+          "auc_roc": 0.4811221062940121,
+          "standard_f1": 0.1974190806861479,
+          "r_based_f1": 0.2547658117835101,
+          "affiliation_f1": 0.8485132805687429,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.093,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.5494331236583467,
+          "vus_roc": 0.792799713116678,
+          "auc_pr": 0.5501915432828556,
+          "auc_roc": 0.7853783083174246,
+          "standard_f1": 0.591942800905109,
+          "r_based_f1": 0.5077397731983105,
+          "affiliation_f1": 0.9745142462959127,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 11.347,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.5494331236583467,
+              "vus_roc": 0.792799713116678,
+              "auc_pr": 0.5501915432828556,
+              "auc_roc": 0.7853783083174246,
+              "standard_f1": 0.591942800905109,
+              "r_based_f1": 0.5077397731983105,
+              "affiliation_f1": 0.9745142462959127,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 11.347,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.5494331236583467,
+              "vus_roc": 0.792799713116678,
+              "auc_pr": 0.5501915432828556,
+              "auc_roc": 0.7853783083174246,
+              "standard_f1": 0.591942800905109,
+              "r_based_f1": 0.5077397731983105,
+              "affiliation_f1": 0.9745142462959127,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 11.319,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.5494331236583467,
+              "vus_roc": 0.792799713116678,
+              "auc_pr": 0.5501915432828556,
+              "auc_roc": 0.7853783083174246,
+              "standard_f1": 0.591942800905109,
+              "r_based_f1": 0.5077397731983105,
+              "affiliation_f1": 0.9745142462959127,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 11.352,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.5494331236583467,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.7927997131166779,
+              "std": 1.1102230246251565e-16
+            },
+            "auc_pr": {
+              "mean": 0.5501915432828556,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.591942800905109,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.9745142462959127,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.5077397731983105,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "SMAP": {
+      "split_group": "dev_10",
+      "family": "SMAP",
+      "filename": "144_SMAP_id_1_Sensor_tr_2052_1st_5300.csv",
+      "num_channels": 25,
+      "tr_len": 2052,
+      "te_len": 6157,
+      "anom_ratio": 0.18206918954036055,
+      "sliding_window": 37,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.7076898792970564,
+          "vus_roc": 0.870440712728188,
+          "auc_pr": 0.7048719304607607,
+          "auc_roc": 0.8654525950179227,
+          "standard_f1": 0.6324318751705398,
+          "r_based_f1": 0.3376873323868118,
+          "affiliation_f1": 0.999434300318939,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.006,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.27369223710892493,
+          "vus_roc": 0.49310433536198595,
+          "auc_pr": 0.2696846176379428,
+          "auc_roc": 0.48891655371246734,
+          "standard_f1": 0.4081525861221436,
+          "r_based_f1": 0.4408901251738525,
+          "affiliation_f1": 0.9405071153912126,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 6.308,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMAP/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(6158, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.20171054446425565,
+          "vus_roc": 0.5383479471864207,
+          "auc_pr": 0.20245423890017097,
+          "auc_roc": 0.5340204408721081,
+          "standard_f1": 0.31291681966673174,
+          "r_based_f1": 0.33457138612390436,
+          "affiliation_f1": 0.931779455078052,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.162,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.4451830838911749,
+          "vus_roc": 0.6588573517893072,
+          "auc_pr": 0.43365846632974236,
+          "auc_roc": 0.6485955890115699,
+          "standard_f1": 0.3831485421041471,
+          "r_based_f1": 0.5175879396984925,
+          "affiliation_f1": 0.9703422756263546,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 7.706,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.4451830838911749,
+              "vus_roc": 0.6588573517893072,
+              "auc_pr": 0.43365846632974236,
+              "auc_roc": 0.6485955890115699,
+              "standard_f1": 0.3831485421041471,
+              "r_based_f1": 0.5175879396984925,
+              "affiliation_f1": 0.9703422756263546,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 7.706,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.4451830838911749,
+              "vus_roc": 0.6588573517893072,
+              "auc_pr": 0.43365846632974236,
+              "auc_roc": 0.6485955890115699,
+              "standard_f1": 0.3831485421041471,
+              "r_based_f1": 0.5175879396984925,
+              "affiliation_f1": 0.9703422756263546,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 7.644,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.4451830838911749,
+              "vus_roc": 0.6588573517893072,
+              "auc_pr": 0.43365846632974236,
+              "auc_roc": 0.6485955890115699,
+              "standard_f1": 0.3831485421041471,
+              "r_based_f1": 0.5175879396984925,
+              "affiliation_f1": 0.9703422756263546,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 7.51,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.44518308389117484,
+              "std": 5.551115123125783e-17
+            },
+            "vus_roc": {
+              "mean": 0.6588573517893072,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.4336584663297424,
+              "std": 5.551115123125783e-17
+            },
+            "standard_f1": {
+              "mean": 0.3831485421041471,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.9703422756263546,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.5175879396984925,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "SWaT": {
+      "split_group": "dev_10",
+      "family": "SWaT",
+      "filename": "171_SWaT_id_1_Sensor_tr_3749_1st_9522.csv",
+      "num_channels": 66,
+      "tr_len": 3749,
+      "te_len": 11247,
+      "anom_ratio": 0.17658042144571887,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.4241035231269927,
+          "vus_roc": 0.8137819350699484,
+          "auc_pr": 0.3652603550995971,
+          "auc_roc": 0.8036639262875982,
+          "standard_f1": 0.5155569714929882,
+          "r_based_f1": 0.15141423560232672,
+          "affiliation_f1": 0.7163249489376029,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.019,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.28719180315123527,
+          "vus_roc": 0.6103324556960109,
+          "auc_pr": 0.24217865388797566,
+          "auc_roc": 0.6049860632243433,
+          "standard_f1": 0.3682170165922083,
+          "r_based_f1": 0.3432628447518743,
+          "affiliation_f1": 0.7424643192191012,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 40.545,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SWaT/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(11248, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.23236745007996124,
+          "vus_roc": 0.4997210790366447,
+          "auc_pr": 0.19219307672939698,
+          "auc_roc": 0.44345435867724536,
+          "standard_f1": 0.3013174225839302,
+          "r_based_f1": 0.29691842273652846,
+          "affiliation_f1": 0.7163247058298353,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.732,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.3997780699100006,
+          "vus_roc": 0.7881661372452012,
+          "auc_pr": 0.3335923406722715,
+          "auc_roc": 0.7583148174789666,
+          "standard_f1": 0.5051310985025005,
+          "r_based_f1": 0.34065973996726395,
+          "affiliation_f1": 0.8210440396931473,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 47.454,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.3997780699100006,
+              "vus_roc": 0.7881661372452012,
+              "auc_pr": 0.3335923406722715,
+              "auc_roc": 0.7583148174789666,
+              "standard_f1": 0.5051310985025005,
+              "r_based_f1": 0.34065973996726395,
+              "affiliation_f1": 0.8210440396931473,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 47.454,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.3997780699100006,
+              "vus_roc": 0.7881661372452012,
+              "auc_pr": 0.3335923406722715,
+              "auc_roc": 0.7583148174789666,
+              "standard_f1": 0.5051310985025005,
+              "r_based_f1": 0.34065973996726395,
+              "affiliation_f1": 0.8210440396931473,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 47.421,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.3997780699100006,
+              "vus_roc": 0.7881661372452012,
+              "auc_pr": 0.3335923406722715,
+              "auc_roc": 0.7583148174789666,
+              "standard_f1": 0.5051310985025005,
+              "r_based_f1": 0.34065973996726395,
+              "affiliation_f1": 0.8210440396931473,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 47.275,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.3997780699100006,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.7881661372452012,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.33359234067227145,
+              "std": 5.551115123125783e-17
+            },
+            "standard_f1": {
+              "mean": 0.5051310985025005,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.8210440396931474,
+              "std": 1.1102230246251565e-16
+            },
+            "r_based_f1": {
+              "mean": 0.34065973996726395,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "Daphnet": {
+      "split_group": "dev_10",
+      "family": "Daphnet",
+      "filename": "018_Daphnet_id_1_HumanActivity_tr_9693_1st_20732.csv",
+      "num_channels": 9,
+      "tr_len": 9693,
+      "te_len": 29081,
+      "anom_ratio": 0.07929576011829029,
+      "sliding_window": 59,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.37904866665885545,
+          "vus_roc": 0.9107381532328993,
+          "auc_pr": 0.35612539775097807,
+          "auc_roc": 0.9027054661124352,
+          "standard_f1": 0.43283134951859586,
+          "r_based_f1": 0.29019939458614896,
+          "affiliation_f1": 0.8949419099115895,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.008,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.17766287788247578,
+          "vus_roc": 0.7804533771649247,
+          "auc_pr": 0.1658521667226549,
+          "auc_roc": 0.7901894380186303,
+          "standard_f1": 0.31695149400656714,
+          "r_based_f1": 0.484510202567193,
+          "affiliation_f1": 0.8623471465324167,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 1.187,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "Daphnet/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(29082, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.29391016522841296,
+          "vus_roc": 0.9022200937312231,
+          "auc_pr": 0.28222662222564954,
+          "auc_roc": 0.8975980817305238,
+          "standard_f1": 0.46431530082155226,
+          "r_based_f1": 0.32820831220266067,
+          "affiliation_f1": 0.853331985789657,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 2.222,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.19098392074192264,
+          "vus_roc": 0.8271622505724422,
+          "auc_pr": 0.1799555706403685,
+          "auc_roc": 0.819830102610573,
+          "standard_f1": 0.32101409067172904,
+          "r_based_f1": 0.29646411581550586,
+          "affiliation_f1": 0.8789560246707401,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 14.717,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.19098392074192264,
+              "vus_roc": 0.8271622505724422,
+              "auc_pr": 0.1799555706403685,
+              "auc_roc": 0.819830102610573,
+              "standard_f1": 0.32101409067172904,
+              "r_based_f1": 0.29646411581550586,
+              "affiliation_f1": 0.8789560246707401,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 14.717,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.19098392074192264,
+              "vus_roc": 0.8271622505724422,
+              "auc_pr": 0.1799555706403685,
+              "auc_roc": 0.819830102610573,
+              "standard_f1": 0.32101409067172904,
+              "r_based_f1": 0.29646411581550586,
+              "affiliation_f1": 0.8789560246707401,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 14.785,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.19098392074192264,
+              "vus_roc": 0.8271622505724422,
+              "auc_pr": 0.1799555706403685,
+              "auc_roc": 0.819830102610573,
+              "standard_f1": 0.32101409067172904,
+              "r_based_f1": 0.29646411581550586,
+              "affiliation_f1": 0.8789560246707401,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 14.704,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.19098392074192264,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.8271622505724422,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.1799555706403685,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.32101409067172904,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.8789560246707401,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.29646411581550586,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "Exathlon": {
+      "split_group": "dev_10",
+      "family": "Exathlon",
+      "filename": "174_Exathlon_id_1_Facility_tr_10766_1st_12590.csv",
+      "num_channels": 18,
+      "tr_len": 10766,
+      "te_len": 32300,
+      "anom_ratio": 0.168328173374613,
+      "sliding_window": 23,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.9993256393362998,
+          "vus_roc": 0.9998921823657407,
+          "auc_pr": 0.9993379232910233,
+          "auc_roc": 0.9998553413049303,
+          "standard_f1": 0.9922215410338511,
+          "r_based_f1": 0.8332361169905895,
+          "affiliation_f1": 0.9999645771960899,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.013,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.9996082215086518,
+          "vus_roc": 0.9999462456855666,
+          "auc_pr": 0.9996463586919876,
+          "auc_roc": 0.9999264176923554,
+          "standard_f1": 0.991124181438021,
+          "r_based_f1": 0.9925882958168224,
+          "affiliation_f1": 0.9999353096679499,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 13.877,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "Exathlon/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(32301, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.19373901869956864,
+          "vus_roc": 0.2620442106194551,
+          "auc_pr": 0.19261877878522354,
+          "auc_roc": 0.2595991687492906,
+          "standard_f1": 0.28837899965780384,
+          "r_based_f1": 0.37854392016140515,
+          "affiliation_f1": 0.9446658353305559,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 3.421,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.10855989899562639,
+          "vus_roc": 0.2059001124245292,
+          "auc_pr": 0.10641230949459707,
+          "auc_roc": 0.2032456753996229,
+          "standard_f1": 0.2881497450150346,
+          "r_based_f1": 0.39293279429426714,
+          "affiliation_f1": 0.8138960901139316,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 36.84,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.10855989899562639,
+              "vus_roc": 0.2059001124245292,
+              "auc_pr": 0.10641230949459707,
+              "auc_roc": 0.2032456753996229,
+              "standard_f1": 0.2881497450150346,
+              "r_based_f1": 0.39293279429426714,
+              "affiliation_f1": 0.8138960901139316,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 36.84,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.10855989899562639,
+              "vus_roc": 0.2059001124245292,
+              "auc_pr": 0.10641230949459707,
+              "auc_roc": 0.2032456753996229,
+              "standard_f1": 0.2881497450150346,
+              "r_based_f1": 0.39293279429426714,
+              "affiliation_f1": 0.8138960901139316,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 36.647,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.10855989899562639,
+              "vus_roc": 0.2059001124245292,
+              "auc_pr": 0.10641230949459707,
+              "auc_roc": 0.2032456753996229,
+              "standard_f1": 0.2881497450150346,
+              "r_based_f1": 0.39293279429426714,
+              "affiliation_f1": 0.8138960901139316,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 36.671,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.10855989899562639,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.2059001124245292,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.10641230949459707,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.2881497450150346,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.8138960901139316,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.39293279429426714,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "SMD_2": {
+      "split_group": "dev_10",
+      "family": "SMD",
+      "filename": "058_SMD_id_2_Facility_tr_1087_1st_1187.csv",
+      "num_channels": 38,
+      "tr_len": 1087,
+      "te_len": 27639,
+      "anom_ratio": 0.04319982633235645,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.517063864018301,
+          "vus_roc": 0.9382234127203329,
+          "auc_pr": 0.4394113568030174,
+          "auc_roc": 0.8922705795948925,
+          "standard_f1": 0.4541876466873139,
+          "r_based_f1": 0.5196447897276336,
+          "affiliation_f1": 0.9753383082731606,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.012,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.6498101509940847,
+          "vus_roc": 0.9732882430795413,
+          "auc_pr": 0.4338196623507953,
+          "auc_roc": 0.94324705395003,
+          "standard_f1": 0.5351186456479475,
+          "r_based_f1": 0.5508760312854806,
+          "affiliation_f1": 0.9430363503725996,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 35.649,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMD_2/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(27640, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.4433784871008778,
+          "vus_roc": 0.9465221935795608,
+          "auc_pr": 0.3579171930850208,
+          "auc_roc": 0.8989407236598952,
+          "standard_f1": 0.4113472142299255,
+          "r_based_f1": 0.41791450929289303,
+          "affiliation_f1": 0.9025233671709475,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 2.99,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.6046682353868894,
+          "vus_roc": 0.9662150414538944,
+          "auc_pr": 0.5655494462698393,
+          "auc_roc": 0.9360280161759197,
+          "standard_f1": 0.5582772442126306,
+          "r_based_f1": 0.30529062502838666,
+          "affiliation_f1": 0.9001988765359672,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 66.681,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.6046682353868894,
+              "vus_roc": 0.9662150414538944,
+              "auc_pr": 0.5655494462698393,
+              "auc_roc": 0.9360280161759197,
+              "standard_f1": 0.5582772442126306,
+              "r_based_f1": 0.30529062502838666,
+              "affiliation_f1": 0.9001988765359672,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 66.681,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.6046682353868894,
+              "vus_roc": 0.9662150414538944,
+              "auc_pr": 0.5655494462698393,
+              "auc_roc": 0.9360280161759197,
+              "standard_f1": 0.5582772442126306,
+              "r_based_f1": 0.30529062502838666,
+              "affiliation_f1": 0.9001988765359672,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 66.616,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.6046682353868894,
+              "vus_roc": 0.9662150414538944,
+              "auc_pr": 0.5655494462698393,
+              "auc_roc": 0.9360280161759197,
+              "standard_f1": 0.5582772442126306,
+              "r_based_f1": 0.30529062502838666,
+              "affiliation_f1": 0.9001988765359672,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 66.573,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.6046682353868894,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.9662150414538943,
+              "std": 1.1102230246251565e-16
+            },
+            "auc_pr": {
+              "mean": 0.5655494462698393,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.5582772442126306,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.9001988765359673,
+              "std": 1.1102230246251565e-16
+            },
+            "r_based_f1": {
+              "mean": 0.30529062502838666,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "MSL_2": {
+      "split_group": "dev_10",
+      "family": "MSL",
+      "filename": "011_MSL_id_10_Sensor_tr_1525_1st_4590.csv",
+      "num_channels": 55,
+      "tr_len": 1525,
+      "te_len": 4575,
+      "anom_ratio": 0.028633879781420766,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.2903813944729903,
+          "vus_roc": 0.7974036459895384,
+          "auc_pr": 0.11065361064139292,
+          "auc_roc": 0.6956897025580421,
+          "standard_f1": 0.290904273220282,
+          "r_based_f1": 0.5241292131377346,
+          "affiliation_f1": 0.9909920375369644,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.008,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.9189237124298992,
+          "vus_roc": 0.9971233070513075,
+          "auc_pr": 0.9266604350863703,
+          "auc_roc": 0.997165747109062,
+          "standard_f1": 0.8657959558757481,
+          "r_based_f1": 0.8954468802698146,
+          "affiliation_f1": 0.9991976214192494,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 8.14,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "MSL_2/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(4576, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.18380440863991448,
+          "vus_roc": 0.6604766607968228,
+          "auc_pr": 0.18751526512420136,
+          "auc_roc": 0.581003806487519,
+          "standard_f1": 0.28111951170922317,
+          "r_based_f1": 0.35012594458438284,
+          "affiliation_f1": 0.9979832600131657,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.128,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.7464145541726868,
+          "vus_roc": 0.9717265355843653,
+          "auc_pr": 0.7226880640675303,
+          "auc_roc": 0.9364732274754193,
+          "standard_f1": 0.7523762589861939,
+          "r_based_f1": 0.8112522686025408,
+          "affiliation_f1": 0.9978245020266742,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 13.911,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.7464145541726868,
+              "vus_roc": 0.9717265355843653,
+              "auc_pr": 0.7226880640675303,
+              "auc_roc": 0.9364732274754193,
+              "standard_f1": 0.7523762589861939,
+              "r_based_f1": 0.8112522686025408,
+              "affiliation_f1": 0.9978245020266742,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.911,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.7464145541726868,
+              "vus_roc": 0.9717265355843653,
+              "auc_pr": 0.7226880640675303,
+              "auc_roc": 0.9364732274754193,
+              "standard_f1": 0.7523762589861939,
+              "r_based_f1": 0.8112522686025408,
+              "affiliation_f1": 0.9978245020266742,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.845,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.7464145541726868,
+              "vus_roc": 0.9717265355843653,
+              "auc_pr": 0.7226880640675303,
+              "auc_roc": 0.9364732274754193,
+              "standard_f1": 0.7523762589861939,
+              "r_based_f1": 0.8112522686025408,
+              "affiliation_f1": 0.9978245020266742,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.933,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.7464145541726867,
+              "std": 1.1102230246251565e-16
+            },
+            "vus_roc": {
+              "mean": 0.9717265355843653,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.7226880640675303,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.7523762589861939,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.9978245020266742,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.8112522686025408,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "SMAP_2": {
+      "split_group": "dev_10",
+      "family": "SMAP",
+      "filename": "145_SMAP_id_2_Sensor_tr_2133_1st_5400.csv",
+      "num_channels": 25,
+      "tr_len": 2133,
+      "te_len": 6399,
+      "anom_ratio": 0.09735896233786528,
+      "sliding_window": 46,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.24674471227755232,
+          "vus_roc": 0.6888570542544109,
+          "auc_pr": 0.2436764553755434,
+          "auc_roc": 0.6803991609716189,
+          "standard_f1": 0.41212708720656366,
+          "r_based_f1": 0.23662183767516223,
+          "affiliation_f1": 0.8137837818194447,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.006,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.30766032270290294,
+          "vus_roc": 0.6752170222585251,
+          "auc_pr": 0.303522381646044,
+          "auc_roc": 0.6687180139882527,
+          "standard_f1": 0.3185790709040556,
+          "r_based_f1": 0.4944417593040116,
+          "affiliation_f1": 0.9801236031013973,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 6.486,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMAP_2/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(6400, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.17054721660713706,
+          "vus_roc": 0.6736094545264572,
+          "auc_pr": 0.17048116310197062,
+          "auc_roc": 0.6705439400541566,
+          "standard_f1": 0.33332915337536895,
+          "r_based_f1": 0.2678056593699947,
+          "affiliation_f1": 0.6935043577770287,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.163,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.32476060509571614,
+          "vus_roc": 0.8019034068111431,
+          "auc_pr": 0.3252815546532329,
+          "auc_roc": 0.7989658319364348,
+          "standard_f1": 0.4393392646228275,
+          "r_based_f1": 0.32434089515634584,
+          "affiliation_f1": 0.7995564276980527,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 7.957,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.32476060509571614,
+              "vus_roc": 0.8019034068111431,
+              "auc_pr": 0.3252815546532329,
+              "auc_roc": 0.7989658319364348,
+              "standard_f1": 0.4393392646228275,
+              "r_based_f1": 0.32434089515634584,
+              "affiliation_f1": 0.7995564276980527,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 7.957,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.32476060509571614,
+              "vus_roc": 0.8019034068111431,
+              "auc_pr": 0.3252815546532329,
+              "auc_roc": 0.7989658319364348,
+              "standard_f1": 0.4393392646228275,
+              "r_based_f1": 0.32434089515634584,
+              "affiliation_f1": 0.7995564276980527,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 7.975,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.32476060509571614,
+              "vus_roc": 0.8019034068111431,
+              "auc_pr": 0.3252815546532329,
+              "auc_roc": 0.7989658319364348,
+              "standard_f1": 0.4393392646228275,
+              "r_based_f1": 0.32434089515634584,
+              "affiliation_f1": 0.7995564276980527,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 7.986,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.32476060509571614,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.8019034068111431,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.3252815546532329,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.4393392646228275,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.7995564276980526,
+              "std": 1.1102230246251565e-16
+            },
+            "r_based_f1": {
+              "mean": 0.32434089515634584,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "Exathlon_2": {
+      "split_group": "dev_10",
+      "family": "Exathlon",
+      "filename": "175_Exathlon_id_2_Facility_tr_10684_1st_10784.csv",
+      "num_channels": 8,
+      "tr_len": 10684,
+      "te_len": 35972,
+      "anom_ratio": 0.10527632603135773,
+      "sliding_window": 10,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.9981869738119756,
+          "vus_roc": 0.9996201210038655,
+          "auc_pr": 0.9980405304380449,
+          "auc_roc": 0.999226842407771,
+          "standard_f1": 0.9891964403068562,
+          "r_based_f1": 0.984039046148986,
+          "affiliation_f1": 0.9999870328452419,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.008,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.9997950882154975,
+          "vus_roc": 0.9999875794221625,
+          "auc_pr": 0.9999864549293485,
+          "auc_roc": 0.9999984001259552,
+          "standard_f1": 0.9980127085003206,
+          "r_based_f1": 0.9981392789901467,
+          "affiliation_f1": 0.9999977858650416,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 1.264,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "Exathlon_2/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(35973, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.8945788618817545,
+          "vus_roc": 0.9846729174732206,
+          "auc_pr": 0.8975067059395809,
+          "auc_roc": 0.9838971610809389,
+          "standard_f1": 0.8359077035480685,
+          "r_based_f1": 0.5933107363309449,
+          "affiliation_f1": 0.9988051387082977,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.699,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.9430265592695075,
+          "vus_roc": 0.9954101086824789,
+          "auc_pr": 0.9394013495897098,
+          "auc_roc": 0.9946335712072555,
+          "standard_f1": 0.9772439544685714,
+          "r_based_f1": 0.9786364307762709,
+          "affiliation_f1": 0.9980774553159887,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 16.818,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.9430265592695075,
+              "vus_roc": 0.9954101086824789,
+              "auc_pr": 0.9394013495897098,
+              "auc_roc": 0.9946335712072555,
+              "standard_f1": 0.9772439544685714,
+              "r_based_f1": 0.9786364307762709,
+              "affiliation_f1": 0.9980774553159887,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 16.818,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.9430265592695075,
+              "vus_roc": 0.9954101086824789,
+              "auc_pr": 0.9394013495897098,
+              "auc_roc": 0.9946335712072555,
+              "standard_f1": 0.9772439544685714,
+              "r_based_f1": 0.9786364307762709,
+              "affiliation_f1": 0.9980774553159887,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 16.633,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.9430265592695075,
+              "vus_roc": 0.9954101086824789,
+              "auc_pr": 0.9394013495897098,
+              "auc_roc": 0.9946335712072555,
+              "standard_f1": 0.9772439544685714,
+              "r_based_f1": 0.9786364307762709,
+              "affiliation_f1": 0.9980774553159887,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 16.785,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.9430265592695074,
+              "std": 1.1102230246251565e-16
+            },
+            "vus_roc": {
+              "mean": 0.995410108682479,
+              "std": 1.1102230246251565e-16
+            },
+            "auc_pr": {
+              "mean": 0.9394013495897098,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.9772439544685714,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.9980774553159887,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.9786364307762709,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "SMD_3": {
+      "split_group": "unseen_10",
+      "family": "SMD",
+      "filename": "060_SMD_id_4_Facility_tr_7176_1st_10609.csv",
+      "num_channels": 38,
+      "tr_len": 7176,
+      "te_len": 21529,
+      "anom_ratio": 0.020158855497236287,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.3554162270024143,
+          "vus_roc": 0.8247666913631677,
+          "auc_pr": 0.355559855784179,
+          "auc_roc": 0.7204784587607302,
+          "standard_f1": 0.4394803035513606,
+          "r_based_f1": 0.396926103963429,
+          "affiliation_f1": 0.9949964667185972,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.014,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.57273028787884,
+          "vus_roc": 0.9793588826810159,
+          "auc_pr": 0.5261241450482296,
+          "auc_roc": 0.9532047802185198,
+          "standard_f1": 0.54605968191119,
+          "r_based_f1": 0.45495448516626097,
+          "affiliation_f1": 0.9598202321919461,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 33.802,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMD_3/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(21530, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.13167802701723957,
+          "vus_roc": 0.7650660959665838,
+          "auc_pr": 0.1641988326344494,
+          "auc_roc": 0.6827678824016437,
+          "standard_f1": 0.2103613759504573,
+          "r_based_f1": 0.375607876638839,
+          "affiliation_f1": 0.9296145404141969,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 2.04,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.05764299835657422,
+          "vus_roc": 0.7666556144117658,
+          "auc_pr": 0.038669974148738254,
+          "auc_roc": 0.6790305650431501,
+          "standard_f1": 0.09785110263997013,
+          "r_based_f1": 0.07853828302469015,
+          "affiliation_f1": 0.6969047342513869,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 52.776,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.05764299835657422,
+              "vus_roc": 0.7666556144117658,
+              "auc_pr": 0.038669974148738254,
+              "auc_roc": 0.6790305650431501,
+              "standard_f1": 0.09785110263997013,
+              "r_based_f1": 0.07853828302469015,
+              "affiliation_f1": 0.6969047342513869,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 52.776,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.05764299835657422,
+              "vus_roc": 0.7666556144117658,
+              "auc_pr": 0.038669974148738254,
+              "auc_roc": 0.6790305650431501,
+              "standard_f1": 0.09785110263997013,
+              "r_based_f1": 0.07853828302469015,
+              "affiliation_f1": 0.6969047342513869,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 52.616,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.05764299835657422,
+              "vus_roc": 0.7666556144117658,
+              "auc_pr": 0.038669974148738254,
+              "auc_roc": 0.6790305650431501,
+              "standard_f1": 0.09785110263997013,
+              "r_based_f1": 0.07853828302469015,
+              "affiliation_f1": 0.6969047342513869,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 52.585,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.05764299835657422,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.7666556144117657,
+              "std": 1.1102230246251565e-16
+            },
+            "auc_pr": {
+              "mean": 0.038669974148738254,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.09785110263997014,
+              "std": 1.3877787807814457e-17
+            },
+            "affiliation_f1": {
+              "mean": 0.6969047342513869,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.07853828302469015,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "MSL_3": {
+      "split_group": "unseen_10",
+      "family": "MSL",
+      "filename": "014_MSL_id_13_Sensor_tr_1525_1st_4575.csv",
+      "num_channels": 55,
+      "tr_len": 1525,
+      "te_len": 4575,
+      "anom_ratio": 0.03956284153005465,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.4531337276545387,
+          "vus_roc": 0.8073507573822921,
+          "auc_pr": 0.26865605782693236,
+          "auc_roc": 0.7306082880472367,
+          "standard_f1": 0.496291876856913,
+          "r_based_f1": 0.5980953517038451,
+          "affiliation_f1": 0.9894925283523563,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.008,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.7639717102426289,
+          "vus_roc": 0.9760145903866688,
+          "auc_pr": 0.7673130223899575,
+          "auc_roc": 0.9735639005474568,
+          "standard_f1": 0.7117391877297873,
+          "r_based_f1": 0.7819650067294752,
+          "affiliation_f1": 0.9979785928077587,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 8.064,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "MSL_3/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(4576, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.15870557231200222,
+          "vus_roc": 0.5785808807721884,
+          "auc_pr": 0.15805873332124704,
+          "auc_roc": 0.5081093756679752,
+          "standard_f1": 0.2541758240738861,
+          "r_based_f1": 0.34552102376599636,
+          "affiliation_f1": 0.9957538667705582,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.126,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.59569022489824,
+          "vus_roc": 0.919544086112049,
+          "auc_pr": 0.5910253683689489,
+          "auc_roc": 0.8938161531168821,
+          "standard_f1": 0.6076880772483854,
+          "r_based_f1": 0.7089871611982882,
+          "affiliation_f1": 0.9965755790070627,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 13.885,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.59569022489824,
+              "vus_roc": 0.919544086112049,
+              "auc_pr": 0.5910253683689489,
+              "auc_roc": 0.8938161531168821,
+              "standard_f1": 0.6076880772483854,
+              "r_based_f1": 0.7089871611982882,
+              "affiliation_f1": 0.9965755790070627,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.885,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.59569022489824,
+              "vus_roc": 0.919544086112049,
+              "auc_pr": 0.5910253683689489,
+              "auc_roc": 0.8938161531168821,
+              "standard_f1": 0.6076880772483854,
+              "r_based_f1": 0.7089871611982882,
+              "affiliation_f1": 0.9965755790070627,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.908,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.59569022489824,
+              "vus_roc": 0.919544086112049,
+              "auc_pr": 0.5910253683689489,
+              "auc_roc": 0.8938161531168821,
+              "standard_f1": 0.6076880772483854,
+              "r_based_f1": 0.7089871611982882,
+              "affiliation_f1": 0.9965755790070627,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.902,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.59569022489824,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.9195440861120489,
+              "std": 1.1102230246251565e-16
+            },
+            "auc_pr": {
+              "mean": 0.5910253683689489,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.6076880772483854,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.9965755790070627,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.7089871611982882,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "SMAP_3": {
+      "split_group": "unseen_10",
+      "family": "SMAP",
+      "filename": "146_SMAP_id_3_Sensor_tr_2128_1st_5000.csv",
+      "num_channels": 25,
+      "tr_len": 2128,
+      "te_len": 6386,
+      "anom_ratio": 0.04619480112746633,
+      "sliding_window": 98,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.17591239011171614,
+          "vus_roc": 0.8436984310958299,
+          "auc_pr": 0.17139564012247194,
+          "auc_roc": 0.8390105991334813,
+          "standard_f1": 0.3641385056028394,
+          "r_based_f1": 0.12627291242362526,
+          "affiliation_f1": 0.7949024818243097,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.006,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.1394545573777862,
+          "vus_roc": 0.6338470198164144,
+          "auc_pr": 0.09978868061558607,
+          "auc_roc": 0.5839223750518269,
+          "standard_f1": 0.25822406671135867,
+          "r_based_f1": 0.2700070905223351,
+          "affiliation_f1": 0.8847483776388961,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 6.714,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMAP_3/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(6387, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.24693793654746451,
+          "vus_roc": 0.8652093671603127,
+          "auc_pr": 0.23941090946843854,
+          "auc_roc": 0.8355378455014204,
+          "standard_f1": 0.4575123484164408,
+          "r_based_f1": 0.16893732970027248,
+          "affiliation_f1": 0.7938558211025151,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.153,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.5758881041104646,
+          "vus_roc": 0.9403238346031367,
+          "auc_pr": 0.7169226098075165,
+          "auc_roc": 0.9312186081715452,
+          "standard_f1": 0.7557202701940343,
+          "r_based_f1": 0.3168316831683169,
+          "affiliation_f1": 0.7870155610372527,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 8.024,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.5758881041104646,
+              "vus_roc": 0.9403238346031367,
+              "auc_pr": 0.7169226098075165,
+              "auc_roc": 0.9312186081715452,
+              "standard_f1": 0.7557202701940343,
+              "r_based_f1": 0.3168316831683169,
+              "affiliation_f1": 0.7870155610372527,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 8.024,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.5758881041104646,
+              "vus_roc": 0.9403238346031367,
+              "auc_pr": 0.7169226098075165,
+              "auc_roc": 0.9312186081715452,
+              "standard_f1": 0.7557202701940343,
+              "r_based_f1": 0.3168316831683169,
+              "affiliation_f1": 0.7870155610372527,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 8.068,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.5758881041104646,
+              "vus_roc": 0.9403238346031367,
+              "auc_pr": 0.7169226098075165,
+              "auc_roc": 0.9312186081715452,
+              "standard_f1": 0.7557202701940343,
+              "r_based_f1": 0.3168316831683169,
+              "affiliation_f1": 0.7870155610372527,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 8.065,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.5758881041104646,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.9403238346031367,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.7169226098075164,
+              "std": 1.1102230246251565e-16
+            },
+            "standard_f1": {
+              "mean": 0.7557202701940343,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.7870155610372528,
+              "std": 1.1102230246251565e-16
+            },
+            "r_based_f1": {
+              "mean": 0.3168316831683169,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "Exathlon_3": {
+      "split_group": "unseen_10",
+      "family": "Exathlon",
+      "filename": "176_Exathlon_id_3_Facility_tr_10766_1st_12590.csv",
+      "num_channels": 31,
+      "tr_len": 10766,
+      "te_len": 32300,
+      "anom_ratio": 0.168328173374613,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.9993803515174745,
+          "vus_roc": 0.9999009873752539,
+          "auc_pr": 0.9991065201414069,
+          "auc_roc": 0.9997946514775402,
+          "standard_f1": 0.9927847949456309,
+          "r_based_f1": 0.8898801977822609,
+          "affiliation_f1": 0.999963932144068,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.018,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.9978442601024105,
+          "vus_roc": 0.9998193016723771,
+          "auc_pr": 0.9884934129621668,
+          "auc_roc": 0.9990694819854155,
+          "standard_f1": 0.9894071945368234,
+          "r_based_f1": 0.9895153099153208,
+          "affiliation_f1": 0.9992381765880474,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 39.869,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "Exathlon_3/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(32301, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.31190438225071393,
+          "vus_roc": 0.4604536980195278,
+          "auc_pr": 0.2985823003705803,
+          "auc_roc": 0.44804146621501584,
+          "standard_f1": 0.3224927408010812,
+          "r_based_f1": 0.3401216429862174,
+          "affiliation_f1": 0.9403770441904427,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 4.278,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.164715886233605,
+          "vus_roc": 0.3944150231041527,
+          "auc_pr": 0.1561854750506624,
+          "auc_roc": 0.37821938771454533,
+          "standard_f1": 0.2881497450150346,
+          "r_based_f1": 0.531241831076814,
+          "affiliation_f1": 0.8927468903453876,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 62.443,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.164715886233605,
+              "vus_roc": 0.3944150231041527,
+              "auc_pr": 0.1561854750506624,
+              "auc_roc": 0.37821938771454533,
+              "standard_f1": 0.2881497450150346,
+              "r_based_f1": 0.531241831076814,
+              "affiliation_f1": 0.8927468903453876,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 62.443,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.164715886233605,
+              "vus_roc": 0.3944150231041527,
+              "auc_pr": 0.1561854750506624,
+              "auc_roc": 0.37821938771454533,
+              "standard_f1": 0.2881497450150346,
+              "r_based_f1": 0.531241831076814,
+              "affiliation_f1": 0.8927468903453876,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 62.455,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.164715886233605,
+              "vus_roc": 0.3944150231041527,
+              "auc_pr": 0.1561854750506624,
+              "auc_roc": 0.37821938771454533,
+              "standard_f1": 0.2881497450150346,
+              "r_based_f1": 0.531241831076814,
+              "affiliation_f1": 0.8927468903453876,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 62.072,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.164715886233605,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.3944150231041527,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.1561854750506624,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.2881497450150346,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.8927468903453876,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.531241831076814,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "SMD_4": {
+      "split_group": "unseen_10",
+      "family": "SMD",
+      "filename": "061_SMD_id_5_Facility_tr_7176_1st_15144.csv",
+      "num_channels": 38,
+      "tr_len": 7176,
+      "te_len": 21528,
+      "anom_ratio": 0.0636845039018952,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.26684324890641853,
+          "vus_roc": 0.8391545190298728,
+          "auc_pr": 0.2582866276729835,
+          "auc_roc": 0.8096078895187728,
+          "standard_f1": 0.38723313699662965,
+          "r_based_f1": 0.28374221259104127,
+          "affiliation_f1": 0.8398604744746412,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.014,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.4448681676827229,
+          "vus_roc": 0.875319513269851,
+          "auc_pr": 0.47160934631080237,
+          "auc_roc": 0.8581468441371267,
+          "standard_f1": 0.45357991174170437,
+          "r_based_f1": 0.506077964320049,
+          "affiliation_f1": 0.8003793770866895,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 29.645,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMD_4/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(21529, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.22265701145007682,
+          "vus_roc": 0.7939209685851814,
+          "auc_pr": 0.19105626500365058,
+          "auc_roc": 0.732846172860333,
+          "standard_f1": 0.26838216354749517,
+          "r_based_f1": 0.2518713751246017,
+          "affiliation_f1": 0.8055062321553035,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 2.214,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.37480271302327267,
+          "vus_roc": 0.7994759386006977,
+          "auc_pr": 0.45006057805205085,
+          "auc_roc": 0.805939585052379,
+          "standard_f1": 0.43634950926998783,
+          "r_based_f1": 0.39558938082132905,
+          "affiliation_f1": 0.7495772737892097,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 52.728,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.37480271302327267,
+              "vus_roc": 0.7994759386006977,
+              "auc_pr": 0.45006057805205085,
+              "auc_roc": 0.805939585052379,
+              "standard_f1": 0.43634950926998783,
+              "r_based_f1": 0.39558938082132905,
+              "affiliation_f1": 0.7495772737892097,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 52.728,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.37480271302327267,
+              "vus_roc": 0.7994759386006977,
+              "auc_pr": 0.45006057805205085,
+              "auc_roc": 0.805939585052379,
+              "standard_f1": 0.43634950926998783,
+              "r_based_f1": 0.39558938082132905,
+              "affiliation_f1": 0.7495772737892097,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 52.64,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.37480271302327267,
+              "vus_roc": 0.7994759386006977,
+              "auc_pr": 0.45006057805205085,
+              "auc_roc": 0.805939585052379,
+              "standard_f1": 0.43634950926998783,
+              "r_based_f1": 0.39558938082132905,
+              "affiliation_f1": 0.7495772737892097,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 52.646,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.37480271302327267,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.7994759386006977,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.45006057805205085,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.43634950926998783,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.7495772737892098,
+              "std": 1.1102230246251565e-16
+            },
+            "r_based_f1": {
+              "mean": 0.39558938082132905,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "SMAP_4": {
+      "split_group": "unseen_10",
+      "family": "SMAP",
+      "filename": "147_SMAP_id_4_Sensor_tr_2160_1st_6449.csv",
+      "num_channels": 25,
+      "tr_len": 2160,
+      "te_len": 6480,
+      "anom_ratio": 0.01867283950617284,
+      "sliding_window": 98,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.027153460473566118,
+          "vus_roc": 0.5577948184925885,
+          "auc_pr": 0.019144387431504793,
+          "auc_roc": 0.44152557902575773,
+          "standard_f1": 0.05142404790811592,
+          "r_based_f1": 0.05824111822947001,
+          "affiliation_f1": 0.688397748130952,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.005,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.027052876669024013,
+          "vus_roc": 0.6299510299609993,
+          "auc_pr": 0.022238266891793507,
+          "auc_roc": 0.5958133133360799,
+          "standard_f1": 0.07244278509517683,
+          "r_based_f1": 0.10831720008688343,
+          "affiliation_f1": 0.8151575834065156,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 5.045,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMAP_4/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(6481, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.0272549753514939,
+          "vus_roc": 0.5924639255597856,
+          "auc_pr": 0.019971048639744735,
+          "auc_roc": 0.5209821701265468,
+          "standard_f1": 0.0399011839479301,
+          "r_based_f1": 0.1445086705202312,
+          "affiliation_f1": 0.74869439947057,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.163,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.026198098646839252,
+          "vus_roc": 0.6508004049655561,
+          "auc_pr": 0.021207497184645777,
+          "auc_roc": 0.5814450528242004,
+          "standard_f1": 0.056316854059755866,
+          "r_based_f1": 0.08052225575033169,
+          "affiliation_f1": 0.711396253352091,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 8.323,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.026198098646839252,
+              "vus_roc": 0.6508004049655561,
+              "auc_pr": 0.021207497184645777,
+              "auc_roc": 0.5814450528242004,
+              "standard_f1": 0.056316854059755866,
+              "r_based_f1": 0.08052225575033169,
+              "affiliation_f1": 0.711396253352091,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 8.323,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.026198098646839252,
+              "vus_roc": 0.6508004049655561,
+              "auc_pr": 0.021207497184645777,
+              "auc_roc": 0.5814450528242004,
+              "standard_f1": 0.056316854059755866,
+              "r_based_f1": 0.08052225575033169,
+              "affiliation_f1": 0.711396253352091,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 8.303,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.026198098646839252,
+              "vus_roc": 0.6508004049655561,
+              "auc_pr": 0.021207497184645777,
+              "auc_roc": 0.5814450528242004,
+              "standard_f1": 0.056316854059755866,
+              "r_based_f1": 0.08052225575033169,
+              "affiliation_f1": 0.711396253352091,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 8.42,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.026198098646839252,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.6508004049655561,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.021207497184645777,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.056316854059755866,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.711396253352091,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.08052225575033169,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "Exathlon_4": {
+      "split_group": "unseen_10",
+      "family": "Exathlon",
+      "filename": "177_Exathlon_id_4_Facility_tr_11665_1st_13484.csv",
+      "num_channels": 18,
+      "tr_len": 11665,
+      "te_len": 34995,
+      "anom_ratio": 0.08366909558508358,
+      "sliding_window": 6,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.9868904581665464,
+          "vus_roc": 0.9975581710696468,
+          "auc_pr": 0.9872250002754772,
+          "auc_roc": 0.9975044246498239,
+          "standard_f1": 0.9780895774598175,
+          "r_based_f1": 0.8034104982033795,
+          "affiliation_f1": 0.99966824729976,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.016,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.9963056623317794,
+          "vus_roc": 0.999728850941188,
+          "auc_pr": 0.9972201992144734,
+          "auc_roc": 0.9997331620048938,
+          "standard_f1": 0.9698797017539411,
+          "r_based_f1": 0.9712931652216978,
+          "affiliation_f1": 0.9997128439304995,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 14.785,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "Exathlon_4/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(34996, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.38274530834285525,
+          "vus_roc": 0.6168121703853965,
+          "auc_pr": 0.3883930819638525,
+          "auc_roc": 0.6158984535623074,
+          "standard_f1": 0.41076544123717357,
+          "r_based_f1": 0.34141082360493,
+          "affiliation_f1": 0.9950138074959318,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 3.902,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.13384895679639905,
+          "vus_roc": 0.6742094567370176,
+          "auc_pr": 0.13143944095145785,
+          "auc_roc": 0.6743540058119433,
+          "standard_f1": 0.23135282318424677,
+          "r_based_f1": 0.4106697914905259,
+          "affiliation_f1": 0.9341231613864365,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 40.062,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.13384895679639905,
+              "vus_roc": 0.6742094567370176,
+              "auc_pr": 0.13143944095145785,
+              "auc_roc": 0.6743540058119433,
+              "standard_f1": 0.23135282318424677,
+              "r_based_f1": 0.4106697914905259,
+              "affiliation_f1": 0.9341231613864365,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 40.062,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.13384895679639905,
+              "vus_roc": 0.6742094567370176,
+              "auc_pr": 0.13143944095145785,
+              "auc_roc": 0.6743540058119433,
+              "standard_f1": 0.23135282318424677,
+              "r_based_f1": 0.4106697914905259,
+              "affiliation_f1": 0.9341231613864365,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 40.021,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.13384895679639905,
+              "vus_roc": 0.6742094567370176,
+              "auc_pr": 0.13143944095145785,
+              "auc_roc": 0.6743540058119433,
+              "standard_f1": 0.23135282318424677,
+              "r_based_f1": 0.4106697914905259,
+              "affiliation_f1": 0.9341231613864365,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 40.085,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.13384895679639905,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.6742094567370177,
+              "std": 1.1102230246251565e-16
+            },
+            "auc_pr": {
+              "mean": 0.13143944095145785,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.23135282318424677,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.9341231613864366,
+              "std": 1.1102230246251565e-16
+            },
+            "r_based_f1": {
+              "mean": 0.4106697914905259,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "SMD_5": {
+      "split_group": "unseen_10",
+      "family": "SMD",
+      "filename": "062_SMD_id_6_Facility_tr_7180_1st_15131.csv",
+      "num_channels": 38,
+      "tr_len": 7180,
+      "te_len": 21542,
+      "anom_ratio": 0.08146875870392721,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.8831521119533144,
+          "vus_roc": 0.980689535868816,
+          "auc_pr": 0.8374457087554482,
+          "auc_roc": 0.9525586527860748,
+          "standard_f1": 0.8206455633611458,
+          "r_based_f1": 0.186365121288202,
+          "affiliation_f1": 0.7762435214727645,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.014,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.7159122138388887,
+          "vus_roc": 0.9568806344318623,
+          "auc_pr": 0.7210056778710395,
+          "auc_roc": 0.9521746198149899,
+          "standard_f1": 0.6612666773825058,
+          "r_based_f1": 0.49757597935048364,
+          "affiliation_f1": 0.8328889999218049,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 27.336,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMD_5/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(21543, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.418039208689201,
+          "vus_roc": 0.8972562939947768,
+          "auc_pr": 0.37326417596518313,
+          "auc_roc": 0.8654942660704018,
+          "standard_f1": 0.4203261141851478,
+          "r_based_f1": 0.4497090261002834,
+          "affiliation_f1": 0.9069017384076203,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 2.473,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.2684236209910084,
+          "vus_roc": 0.7471529662241352,
+          "auc_pr": 0.3508877511074235,
+          "auc_roc": 0.7809698070778578,
+          "standard_f1": 0.33701933438927456,
+          "r_based_f1": 0.27694029018202204,
+          "affiliation_f1": 0.6956850235175982,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 52.675,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.2684236209910084,
+              "vus_roc": 0.7471529662241352,
+              "auc_pr": 0.3508877511074235,
+              "auc_roc": 0.7809698070778578,
+              "standard_f1": 0.33701933438927456,
+              "r_based_f1": 0.27694029018202204,
+              "affiliation_f1": 0.6956850235175982,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 52.675,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.2684236209910084,
+              "vus_roc": 0.7471529662241352,
+              "auc_pr": 0.3508877511074235,
+              "auc_roc": 0.7809698070778578,
+              "standard_f1": 0.33701933438927456,
+              "r_based_f1": 0.27694029018202204,
+              "affiliation_f1": 0.6956850235175982,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 52.861,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.2684236209910084,
+              "vus_roc": 0.7471529662241352,
+              "auc_pr": 0.3508877511074235,
+              "auc_roc": 0.7809698070778578,
+              "standard_f1": 0.33701933438927456,
+              "r_based_f1": 0.27694029018202204,
+              "affiliation_f1": 0.6956850235175982,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 52.797,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.2684236209910084,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.7471529662241352,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.3508877511074235,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.3370193343892745,
+              "std": 5.551115123125783e-17
+            },
+            "affiliation_f1": {
+              "mean": 0.6956850235175982,
+              "std": 0.0
+            },
+            "r_based_f1": {
+              "mean": 0.27694029018202204,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "SMAP_5": {
+      "split_group": "unseen_10",
+      "family": "SMAP",
+      "filename": "148_SMAP_id_5_Sensor_tr_2011_1st_5060.csv",
+      "num_channels": 25,
+      "tr_len": 2011,
+      "te_len": 6033,
+      "anom_ratio": 0.01176860600033151,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.026703252301490198,
+          "vus_roc": 0.7214683516588394,
+          "auc_pr": 0.016660242565168598,
+          "auc_roc": 0.6359844744414153,
+          "standard_f1": 0.03554924726929376,
+          "r_based_f1": 0.035598984264366904,
+          "affiliation_f1": 0.6791796905366708,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.005,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.01612764294058457,
+          "vus_roc": 0.48870848197431244,
+          "auc_pr": 0.011033206715313052,
+          "auc_roc": 0.47483120797917333,
+          "standard_f1": 0.04204537547823999,
+          "r_based_f1": 0.042056866482919786,
+          "affiliation_f1": 0.6617123357307424,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.266,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "SMAP_5/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(6034, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.020591612779298826,
+          "vus_roc": 0.5022455286586861,
+          "auc_pr": 0.01176860600033151,
+          "auc_roc": 0.5,
+          "standard_f1": 0.02326320388776367,
+          "r_based_f1": 0.0,
+          "affiliation_f1": NaN,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.137,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.9606936058057252,
+          "vus_roc": 0.9979532998457473,
+          "auc_pr": 0.8377806584945243,
+          "auc_roc": 0.9846433515551545,
+          "standard_f1": 0.7999950971833989,
+          "r_based_f1": 0.805574086427989,
+          "affiliation_f1": 0.9988856544203697,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 7.379,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.9606936058057252,
+              "vus_roc": 0.9979532998457473,
+              "auc_pr": 0.8377806584945243,
+              "auc_roc": 0.9846433515551545,
+              "standard_f1": 0.7999950971833989,
+              "r_based_f1": 0.805574086427989,
+              "affiliation_f1": 0.9988856544203697,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 7.379,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.9606936058057252,
+              "vus_roc": 0.9979532998457473,
+              "auc_pr": 0.8377806584945243,
+              "auc_roc": 0.9846433515551545,
+              "standard_f1": 0.7999950971833989,
+              "r_based_f1": 0.805574086427989,
+              "affiliation_f1": 0.9988856544203697,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 7.396,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.9606936058057252,
+              "vus_roc": 0.9979532998457473,
+              "auc_pr": 0.8377806584945243,
+              "auc_roc": 0.9846433515551545,
+              "standard_f1": 0.7999950971833989,
+              "r_based_f1": 0.805574086427989,
+              "affiliation_f1": 0.9988856544203697,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 7.551,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.9606936058057252,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.9979532998457473,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.8377806584945243,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.7999950971833988,
+              "std": 1.1102230246251565e-16
+            },
+            "affiliation_f1": {
+              "mean": 0.9988856544203696,
+              "std": 1.1102230246251565e-16
+            },
+            "r_based_f1": {
+              "mean": 0.8055740864279889,
+              "std": 1.1102230246251565e-16
+            }
+          }
+        }
+      }
+    },
+    "Exathlon_5": {
+      "split_group": "unseen_10",
+      "family": "Exathlon",
+      "filename": "179_Exathlon_id_6_Facility_tr_11665_1st_13484.csv",
+      "num_channels": 31,
+      "tr_len": 11665,
+      "te_len": 34995,
+      "anom_ratio": 0.08366909558508358,
+      "sliding_window": 125,
+      "models": {
+        "PCA_Inductive": {
+          "vus_pr": 0.9898434853425434,
+          "vus_roc": 0.9984788809831711,
+          "auc_pr": 0.9878708360331312,
+          "auc_roc": 0.9979764874125401,
+          "standard_f1": 0.978304909361634,
+          "r_based_f1": 0.8386672315943143,
+          "affiliation_f1": 0.9998741297586292,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 0.021,
+          "peak_vram_mb": 0.0
+        },
+        "PCA": {
+          "vus_pr": 0.9993487013015534,
+          "vus_roc": 0.9999619765195821,
+          "auc_pr": 0.9984329532563274,
+          "auc_roc": 0.9998544820177562,
+          "standard_f1": 0.9802863454201705,
+          "r_based_f1": 0.9818480730660669,
+          "affiliation_f1": 0.9997053650628115,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 42.191,
+          "peak_vram_mb": 0.0
+        },
+        "Sub_PCA": {
+          "status": "error",
+          "error": "Exathlon_5/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(34996, 0)) while a minimum of 1 is required.",
+          "vus_pr": null
+        },
+        "KNN": {
+          "vus_pr": 0.5615591007386517,
+          "vus_roc": 0.8012380176943703,
+          "auc_pr": 0.5486516634392484,
+          "auc_roc": 0.7804779495151971,
+          "standard_f1": 0.5469846148263257,
+          "r_based_f1": 0.34243464956003167,
+          "affiliation_f1": 0.997425302298833,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 4.957,
+          "peak_vram_mb": 0.0
+        },
+        "IForest": {
+          "vus_pr": 0.31727513417986525,
+          "vus_roc": 0.8995394118373262,
+          "auc_pr": 0.3054809715086836,
+          "auc_roc": 0.8933526207764106,
+          "standard_f1": 0.4678804880284159,
+          "r_based_f1": 0.32539748297533294,
+          "affiliation_f1": 0.9209374597665996,
+          "metric_backend": "TSB-AD",
+          "status": "ok",
+          "sec": 68.746,
+          "peak_vram_mb": 0.0,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.31727513417986525,
+              "vus_roc": 0.8995394118373262,
+              "auc_pr": 0.3054809715086836,
+              "auc_roc": 0.8933526207764106,
+              "standard_f1": 0.4678804880284159,
+              "r_based_f1": 0.32539748297533294,
+              "affiliation_f1": 0.9209374597665996,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 68.746,
+              "peak_vram_mb": 0.0
+            },
+            "1024": {
+              "vus_pr": 0.31727513417986525,
+              "vus_roc": 0.8995394118373262,
+              "auc_pr": 0.3054809715086836,
+              "auc_roc": 0.8933526207764106,
+              "standard_f1": 0.4678804880284159,
+              "r_based_f1": 0.32539748297533294,
+              "affiliation_f1": 0.9209374597665996,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 68.748,
+              "peak_vram_mb": 0.0
+            },
+            "2025": {
+              "vus_pr": 0.31727513417986525,
+              "vus_roc": 0.8995394118373262,
+              "auc_pr": 0.3054809715086836,
+              "auc_roc": 0.8933526207764106,
+              "standard_f1": 0.4678804880284159,
+              "r_based_f1": 0.32539748297533294,
+              "affiliation_f1": 0.9209374597665996,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 68.901,
+              "peak_vram_mb": 0.0
+            }
+          },
+          "seed_summary": {
+            "vus_pr": {
+              "mean": 0.31727513417986525,
+              "std": 0.0
+            },
+            "vus_roc": {
+              "mean": 0.8995394118373262,
+              "std": 0.0
+            },
+            "auc_pr": {
+              "mean": 0.3054809715086836,
+              "std": 0.0
+            },
+            "standard_f1": {
+              "mean": 0.4678804880284159,
+              "std": 0.0
+            },
+            "affiliation_f1": {
+              "mean": 0.9209374597665997,
+              "std": 1.1102230246251565e-16
+            },
+            "r_based_f1": {
+              "mean": 0.32539748297533294,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "failures": [
+    "SMD/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(19166, 0)) while a minimum of 1 is required.",
+    "MSL/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(3905, 0)) while a minimum of 1 is required.",
+    "SMAP/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(6158, 0)) while a minimum of 1 is required.",
+    "SWaT/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(11248, 0)) while a minimum of 1 is required.",
+    "Daphnet/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(29082, 0)) while a minimum of 1 is required.",
+    "Exathlon/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(32301, 0)) while a minimum of 1 is required.",
+    "SMD_2/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(27640, 0)) while a minimum of 1 is required.",
+    "MSL_2/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(4576, 0)) while a minimum of 1 is required.",
+    "SMAP_2/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(6400, 0)) while a minimum of 1 is required.",
+    "Exathlon_2/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(35973, 0)) while a minimum of 1 is required.",
+    "SMD_3/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(21530, 0)) while a minimum of 1 is required.",
+    "MSL_3/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(4576, 0)) while a minimum of 1 is required.",
+    "SMAP_3/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(6387, 0)) while a minimum of 1 is required.",
+    "Exathlon_3/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(32301, 0)) while a minimum of 1 is required.",
+    "SMD_4/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(21529, 0)) while a minimum of 1 is required.",
+    "SMAP_4/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(6481, 0)) while a minimum of 1 is required.",
+    "Exathlon_4/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(34996, 0)) while a minimum of 1 is required.",
+    "SMD_5/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(21543, 0)) while a minimum of 1 is required.",
+    "SMAP_5/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(6034, 0)) while a minimum of 1 is required.",
+    "Exathlon_5/Sub_PCA: ValueError: Found array with 0 feature(s) (shape=(34996, 0)) while a minimum of 1 is required."
+  ]
+}
