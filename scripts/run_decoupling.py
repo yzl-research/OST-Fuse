@@ -35,11 +35,14 @@ def verify_stiefel_orthogonality(tr_norm: np.ndarray, device: torch.device) -> f
 
 
 def pca_channel_residual_matrix(tr_norm: np.ndarray, target_norm: np.ndarray, n_comp: int):
-    mu = tr_norm.mean(axis=0, keepdims=True)
-    cov = np.cov((tr_norm - mu).T) + 1e-5 * np.eye(tr_norm.shape[1])
+    stride = max(1, len(tr_norm) // 10000)
+    x_sub = tr_norm[::stride].astype(np.float64)
+    mu = x_sub.mean(axis=0, keepdims=True)
+    xc = x_sub - mu
+    cov = (xc.T @ xc) / max(1, len(xc) - 1) + 1e-5 * np.eye(tr_norm.shape[1])
     vals, vecs = np.linalg.eigh(cov)
     u = vecs[:, np.argsort(vals)[::-1][:n_comp]]
-    diff = target_norm - mu
+    diff = target_norm.astype(np.float64) - mu
     return np.abs(diff - (diff @ u) @ u.T)
 
 

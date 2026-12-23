@@ -55,7 +55,6 @@ def infer_branch_streams(
     ds = LazyWindowDataset(arr, cfg.window_size, stride=stride)
     loader = DataLoader(ds, batch_size=256, shuffle=False)
     perp_chunks, par_chunks, raw_chunks = [], [], []
-    use_amp = device.type == "cuda" and cfg.use_amp
     with torch.no_grad():
         for xb in loader:
             xb = xb.to(device, non_blocking=False)
@@ -151,7 +150,7 @@ def score_ost_fuse(
     for _ in range(cfg.epochs):
         model.train()
         for xb in loader_tr:
-            xb = xb.to(device, non_blocking=use_amp)
+            xb = xb.to(device, non_blocking=False)
             opt.zero_grad(set_to_none=True)
             with torch.amp.autocast(device_type=device.type, enabled=use_amp):
                 loss, _, _, _ = model(xb)

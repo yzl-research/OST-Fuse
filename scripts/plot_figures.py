@@ -237,23 +237,23 @@ def plot_fig1_architecture(out_dir: Path) -> None:
              "#F1F5F9", "#475569", "#0F172A", lw=1.2, title_size=9.8, body_size=8.6)
 
     draw_box(ax, 0.198, 0.602, 0.206, 0.228, "Householder Stiefel Basis",
-             "$U(V) = Q_0 H(V)_{:,1:r}(-I_r)$\n$r = \\min(D{-}1,\\lfloor 0.25D\\rfloor)$\neigh init; bypass if $D{\\leq}3$",
-             OI["light_blue"], OI["blue"], "#004F7C", lw=1.25, title_size=9.4, body_size=8.3)
+             "$U(V) = Q_0 H(V)_{:,1:r}(-I_r)$\n$r = \\min(D{-}1,\\lfloor 0.25D\\rfloor)$\neigh init; $r{=}0$ for $D{\\leq}3$",
+             OI["light_blue"], OI["blue"], "#004F7C", lw=1.25, title_size=9.5, body_size=8.6)
 
     draw_box(ax, 0.434, 0.602, 0.196, 0.228, "Off-Manifold Residual",
              "$e_\\perp(t) = (I_D - U U^\\top)(x_t - \\mu)$\nLies strictly in $\\mathcal{S}^\\perp$\n$O(Dr)$ projection",
-             OI["light_blue"], OI["blue"], "#004F7C", lw=1.25, title_size=9.4, body_size=8.3)
+             OI["light_blue"], OI["blue"], "#004F7C", lw=1.25, title_size=9.5, body_size=8.6)
 
     draw_box(ax, 0.198, 0.100, 0.214, 0.262, "Causal Dilated Conv",
              "Window mean centering\n3x Conv1d ($k{=}5, d{=}1,3,9$)\nMLP($64{\\to}64{\\to}1$) $\\to e_{\\mathrm{raw}}(t)$",
-             OI["light_orange"], OI["vermillion"], "#9A3F00", lw=1.25, title_size=9.4, body_size=8.3)
+             OI["light_orange"], OI["vermillion"], "#9A3F00", lw=1.25, title_size=9.5, body_size=8.6)
 
     draw_box(ax, 0.438, 0.114, 0.192, 0.234, "In-Manifold Projection",
              "$e_\\parallel(t) = U_{\\mathrm{det}} U_{\\mathrm{det}}^\\top e_{\\mathrm{raw}}(t)$\nStop-grad $U_{\\mathrm{det}}$ isolates $U$\nLies strictly in $\\mathcal{S}$",
-             OI["light_orange"], OI["vermillion"], "#9A3F00", lw=1.25, title_size=9.4, body_size=8.3)
+             OI["light_orange"], OI["vermillion"], "#9A3F00", lw=1.25, title_size=9.5, body_size=8.6)
 
-    # Central orthogonality pill
-    draw_box(ax, 0.202, 0.472, 0.278, 0.058,
+    # Central orthogonality pill placed clearly on the right away from the U_det tap
+    draw_box(ax, 0.188, 0.470, 0.276, 0.056,
              "Direct Sum $\\mathbb{R}^D = \\mathcal{S} \\oplus \\mathcal{S}^\\perp$:  $\\langle e_\\perp, e_\\parallel \\rangle = 0$ (FP32)",
              "", "#F5ECF2", OI["purple"], "#6E1E4F", lw=1.15, title_size=8.6)
 
@@ -277,10 +277,11 @@ def plot_fig1_architecture(out_dir: Path) -> None:
     draw_arrow(ax, (0.404, 0.716), (0.434, 0.716), color=OI["blue"], lw=1.45)
     draw_arrow(ax, (0.412, 0.231), (0.438, 0.231), color=OI["vermillion"], lw=1.45)
 
-    # Stop-grad tap from U(V) to In-Manifold Projection
-    ax.plot([0.374, 0.374, 0.534, 0.534], [0.592, 0.550, 0.550, 0.362], color=OI["purple"], linewidth=1.4, zorder=5)
-    draw_arrow(ax, (0.534, 0.382), (0.534, 0.354), color=OI["purple"], lw=1.4)
-    ax.text(0.562, 0.498, "$U_{\\mathrm{det}}$ (stop-grad)", ha="center", va="center", fontsize=8.2, fontweight="bold",
+    # Route U_det (stop-grad) directly from bottom-center of Householder Stiefel Basis (x=0.301, y=0.592)
+    ax.plot([0.301, 0.301, 0.534, 0.534], [0.592, 0.548, 0.548, 0.362], color=OI["purple"], linewidth=1.6, zorder=5)
+    ax.scatter([0.301], [0.592], color=OI["purple"], s=22, zorder=6)
+    draw_arrow(ax, (0.534, 0.382), (0.534, 0.354), color=OI["purple"], lw=1.6)
+    ax.text(0.534, 0.498, "$U_{\\mathrm{det}}$ (stop-grad)\nfrom basis $U(V)$", ha="center", va="center", fontsize=8.0, fontweight="bold",
             color="#6E1E4F", bbox=dict(boxstyle="round,pad=0.20", facecolor="white", edgecolor=OI["purple"], lw=0.85), zorder=6)
 
     draw_arrow(ax, (0.630, 0.716), (0.698, 0.716), color=OI["blue"], lw=1.45)
@@ -297,7 +298,7 @@ def plot_fig2_sota_and_cd(final_stats: dict, summary_tables: dict, out_dir: Path
     s42_vus_pr = {m: float(v["vus_pr"]) for m, v in tbl.items()}
     z_controls = {m for m, v in tbl.items() if v.get("is_zscore_control")}
     ordered = sorted(s42_vus_pr.keys(), key=lambda m: s42_vus_pr[m], reverse=True)
-    fn = final_stats["equal_seed_s42"]["friedman_vus_pr"]
+    fn = final_stats["equal_seed_s42"]["friedman_vus_pr_zscore_sub16"]
 
     fig = plt.figure(figsize=(12.0, 9.9))
     gs = fig.add_gridspec(2, 1, height_ratios=[1.10, 1.28], hspace=0.44)
@@ -330,12 +331,12 @@ def plot_fig2_sota_and_cd(final_stats: dict, summary_tables: dict, out_dir: Path
 
     ax2 = fig.add_subplot(gs[1])
     mant, exp = f"{fn['p_value']:.2e}".split("e")
-    title_b = f"(b) Friedman-Nemenyi CD (seed=42, $N=20, k=16$, $\\chi^2_F={fn['chi2_F']:.2f}, p={mant}\\times 10^{{{int(exp)}}}$)"
+    title_b = f"(b) Friedman-Nemenyi CD (seed=42, $N=20, k=16$, Z-score controls, $\\chi^2_F={fn['chi2_F']:.2f}, p={mant}\\times 10^{{{int(exp)}}}$)"
     _draw_cd_panel(ax2, fn["avg_ranks"], float(fn["nemenyi_cd_005"]), title_b, left_elbow=0.70, right_elbow=16.05)
     save_both(fig, out_dir, "fig2_sota_comparison_and_cd")
 
 
-def plot_fig4_ablation(summary_tables: dict, pca_fix: dict, stiefel_ablation: dict, out_dir: Path) -> None:
+def plot_fig4_ablation(summary_tables: dict, stiefel_ablation: dict, out_dir: Path) -> None:
     apply_style()
     ab = summary_tables["ablation_summary"]
     ost_pr = ab["OST_Fuse"]["all_20"]["vus_pr"]
@@ -348,7 +349,7 @@ def plot_fig4_ablation(summary_tables: dict, pca_fix: dict, stiefel_ablation: di
         rows.append((k, ABLATION_LABELS.get(k, k), mv, mv - ost_pr, float(pv) if pv is not None else 1.0))
     rows.sort(key=lambda r: r[3])
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 5.2), gridspec_kw={"width_ratios": [1.22, 1.12], "wspace": 0.30})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.6, 5.4), gridspec_kw={"width_ratios": [1.18, 1.18], "wspace": 0.28})
     y = np.arange(len(rows))
     deltas = [r[3] for r in rows]
     pvals = [r[4] for r in rows]
@@ -378,24 +379,24 @@ def plot_fig4_ablation(summary_tables: dict, pca_fix: dict, stiefel_ablation: di
 
     oc = stiefel_ablation["summary_variants"]
     spec = [
-        ("OST_Lean", "Lean\nOST-Fuse", OI["blue"]),
+        ("OST_Lean", "OST-Fuse\n(Core)", OI["blue"]),
         ("ab_NoStopGrad", "w/o\nStop-Grad", OI["orange"]),
         ("ab_PlusHeteroNLL", "+ Hetero.\nNLL", OI["green"]),
         ("ab_PlusFFT", "+ rFFT\nAdd-on", OI["green"]),
-        ("OST_FrozenU0", "Frozen PCA\n(MSE)", OI["vermillion"]),
-        ("OST_FrozenU0_Hetero", "Frozen PCA\n(Hetero.)", OI["vermillion"]),
-        ("OST_FrozenU0_Narrow2L", "Frozen PCA\n(2-Layer)", OI["sky"]),
+        ("OST_FrozenU0", "Frozen\nPCA (MSE)", OI["vermillion"]),
+        ("OST_FrozenU0_Hetero", "Frozen\nPCA (NLL)", OI["vermillion"]),
+        ("OST_FrozenU0_Narrow2L", "Frozen\nPCA (2L)", OI["sky"]),
     ]
     xb = np.arange(len(spec))
     means = [oc[k]["all20_vus_pr_mean"] for k, _, _ in spec]
     stds = [oc[k]["all20_vus_pr_std_ddof1"] for k, _, _ in spec]
-    ax2.bar(xb, means, yerr=stds, width=0.60, color=[c for _, _, c in spec], edgecolor="#222222", linewidth=0.6, capsize=3.5, zorder=3)
+    ax2.bar(xb, means, yerr=stds, width=0.58, color=[c for _, _, c in spec], edgecolor="#222222", linewidth=0.6, capsize=3.5, zorder=3)
     ax2.axhline(means[0], color=OI["blue"], linestyle="--", linewidth=0.9, alpha=0.55, zorder=2)
     for xi, mv, sv in zip(xb, means, stds):
-        ax2.text(xi, mv + sv + 0.0035, f"{mv:.4f}\n±{sv:.4f}", ha="center", va="bottom", fontsize=6.4, fontweight="bold" if xi == 0 else "normal", color=OI["blue"] if xi == 0 else "#222222")
+        ax2.text(xi, mv + sv + 0.0085, f"{mv:.4f}\n±{sv:.4f}", ha="center", va="bottom", fontsize=6.5, fontweight="bold" if xi == 0 else "normal", color=OI["blue"] if xi == 0 else "#222222")
     ax2.set_xticks(xb)
-    ax2.set_xticklabels([lbl for _, lbl, _ in spec], rotation=0, ha="center", fontsize=7.0)
-    ax2.set_ylim(0.50, 0.638)
+    ax2.set_xticklabels([lbl for _, lbl, _ in spec], rotation=0, ha="center", fontsize=7.2)
+    ax2.set_ylim(0.44, 0.652)
     ax2.set_ylabel("All-20 Mean VUS-PR (3-seed ± s.d.)")
     ax2.set_title("(b) 3-Seed Stiefel Adaptation & Stop-Gradient", loc="left", pad=10)
     ax2.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
@@ -445,10 +446,10 @@ def plot_fig7_case_studies(traces_json: dict, out_dir: Path) -> None:
             ax_full.axvspan(t[st_i], t[en_idx], color=OI["vermillion"], alpha=0.14, zorder=1)
             ax_zoom.axvspan(t[st_i], t[en_idx], color=OI["vermillion"], alpha=0.14, zorder=1)
 
-        # Full timeline (semi-transparent fused curve so branch curves remain visible)
-        ax_full.plot(t, ep, color=OI["blue"], linewidth=1.0, alpha=0.88, label="Spatial $\\log(1+\\tilde{z}_{\\perp}^2)$", zorder=3)
-        ax_full.plot(t, et, color=OI["green"], linewidth=0.95, linestyle="--", alpha=0.88, label="Temporal $\\log(1+\\tilde{z}_{\\parallel}^2)$", zorder=4)
-        ax_full.plot(t, so, color=OI["vermillion"], linewidth=0.95, alpha=0.55, label="Fused $S_{\\mathrm{OST}}(t)$", zorder=2)
+        # Full timeline (thin semi-transparent curves so macroscopic regimes stay legible)
+        ax_full.plot(t, ep, color=OI["blue"], linewidth=0.65, alpha=0.78, label="Spatial $\\log(1+\\tilde{z}_{\\perp}^2)$", zorder=3)
+        ax_full.plot(t, et, color=OI["green"], linewidth=0.65, linestyle="--", alpha=0.78, label="Temporal $\\log(1+\\tilde{z}_{\\parallel}^2)$", zorder=4)
+        ax_full.plot(t, so, color=OI["vermillion"], linewidth=0.65, alpha=0.40, label="Fused $S_{\\mathrm{OST}}(t)$", zorder=2)
         ax_full.axvspan(z0, z1, facecolor="none", edgecolor="#333333", linewidth=1.1, linestyle=":", zorder=5)
         ax_full.set_xlim(int(t[0]), int(t[-1]))
         ax_full.set_ylim(0.0, ymax)
@@ -491,8 +492,8 @@ def plot_fig6_efficiency(summary_tables: dict, out_dir: Path) -> None:
         for k, v in eff_raw.items()
     }
     labels_override = {
-        "OST_Fuse_Chunked": "OST-Fuse\n(chunk=512, 0.5978)",
-        "OST_Fuse": "OST-Fuse\n(unchunked, 0.5977)",
+        "OST_Fuse_Chunked": f"OST-Fuse\n(chunk=512, {eff_raw['OST_Fuse_Chunked']['vus_pr_s42']:.4f})",
+        "OST_Fuse": f"OST-Fuse\n(unchunked, {eff_raw['OST_Fuse']['vus_pr_s42']:.4f})",
     }
     offsets = {
         "OST_Fuse_Chunked": (20, 18),
@@ -661,28 +662,24 @@ def plot_fig5_sensitivity(sens: dict, out_dir: Path) -> None:
         for xi, (yi, (_, _, is_def)) in enumerate(zip(y_all, pts)):
             if is_def:
                 ax.scatter([xi], [yi], marker="*", s=160, color=OI["vermillion"], edgecolor="#111111", linewidth=0.6, zorder=5)
-            arrow_kw = None
-            if idx_p == 0 and xi == 3:
-                dx_off, dy_off, ha_off, va_off = 0, 8, "center", "bottom"
-            elif idx_p == 1 and xi == 0:
-                dx_off, dy_off, ha_off, va_off = 0, -34, "center", "top"
-                arrow_kw = dict(arrowstyle="-", color=OI["blue"], lw=0.6, shrinkA=1, shrinkB=4)
-            elif idx_p == 1 and xi == 1:
-                dx_off, dy_off, ha_off, va_off = 0, -34, "center", "top"
-                arrow_kw = dict(arrowstyle="-", color=OI["vermillion"], lw=0.6, shrinkA=1, shrinkB=5)
-            elif idx_p == 2 and xi == 0:
-                dx_off, dy_off, ha_off, va_off = 5, 5, "left", "bottom"
-            elif idx_p == 3 and xi == 3:
-                dx_off, dy_off, ha_off, va_off = -5, -7, "right", "top"
-            elif idx_p == 3 and xi == 4:
-                dx_off, dy_off, ha_off, va_off = 0, 6, "center", "bottom"
-            else:
-                dx_off, dy_off, ha_off, va_off = 0, 7, "center", "bottom"
-            ax.annotate(f"{yi:.3f}", xy=(xi, yi), xytext=(dx_off, dy_off), textcoords="offset points", ha=ha_off, va=va_off, fontsize=7.5, fontweight="bold" if is_def else "normal", color=OI["vermillion"] if is_def else OI["blue"], bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.95), arrowprops=arrow_kw, zorder=6)
+            # Align All-20 numeric labels in a clean band above Unseen-10 (max 0.6533) to prevent any curve/marker overlap.
+            ax.annotate(
+                f"{yi:.3f}",
+                xy=(xi, yi),
+                xytext=(xi, 0.676),
+                textcoords="data",
+                ha="center",
+                va="bottom",
+                fontsize=7.6,
+                fontweight="bold" if is_def else "normal",
+                color=OI["vermillion"] if is_def else OI["blue"],
+                bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=OI["vermillion"] if is_def else "#D5DEEE", lw=0.6 if is_def else 0.4, alpha=0.96),
+                zorder=6,
+            )
         ax.set_xticks(xs)
         ax.set_xticklabels([lbl for lbl, _, _ in pts])
         ax.set_xlim(-0.42, len(pts) - 0.35 if idx_p == 3 else len(pts) - 0.58)
-        ax.set_ylim(0.38, 0.70)
+        ax.set_ylim(0.35, 0.72)
         ax.set_xlabel(xlabel)
         if idx_p % 2 == 0:
             ax.set_ylabel("Mean VUS-PR")
@@ -690,7 +687,7 @@ def plot_fig5_sensitivity(sens: dict, out_dir: Path) -> None:
         ax.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
         span_all = float(max(y_all) - min(y_all))
         box_x, box_ha = (0.97, "right") if idx_p == 0 else (0.03, "left")
-        ax.text(box_x, 0.05, f"All-20 span: $\\Delta={span_all:.3f}$", transform=ax.transAxes, ha=box_ha, fontsize=7.0, color="#444444", bbox=dict(boxstyle="round,pad=0.16", fc="white", ec="#CCCCCC", alpha=0.92), zorder=7)
+        ax.text(box_x, 0.05, f"All-20 span: $\\Delta={span_all:.3f}$", transform=ax.transAxes, ha=box_ha, fontsize=8.0, color="#333333", bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="#CCCCCC", alpha=0.94), zorder=7)
     handles, labels = axes.ravel()[0].get_legend_handles_labels()
     handles.append(Line2D([0], [0], marker="*", color="w", markerfacecolor=OI["vermillion"], markeredgecolor="#111111", markersize=11, label="Default (*)"))
     labels.append("Default (*)")
@@ -720,8 +717,8 @@ def plot_fig3_balanced69(b69: dict, out_dir: Path) -> None:
     ax1.bar(x - w / 2, v_all, width=w, color=c_all, edgecolor="#222222", linewidth=0.6, label="Overall VUS-PR ($N=69$)", zorder=3)
     ax1.bar(x + w / 2, v_fam, width=w, color=c_fam, edgecolor="#222222", linewidth=0.6, label="FamMacro-17 VUS-PR (17 domains)", zorder=3)
     for xi, m, va, vf in zip(x, ordered, v_all, v_fam):
-        ax1.text(xi - w / 2, va + 0.0055, f"{va + 1e-9:.3f}", ha="center", va="bottom", fontsize=6.0, rotation=90, fontweight="bold" if m == "OST_Fuse" else "normal", color=OI["vermillion"] if m == "OST_Fuse" else "#222222")
-        ax1.text(xi + w / 2, vf + 0.0055, f"{vf + 1e-9:.3f}", ha="center", va="bottom", fontsize=6.0, rotation=90, fontweight="bold" if m == "OST_Fuse" else "normal", color="#945600" if m == "OST_Fuse" else "#333333")
+        ax1.text(xi - w / 2, va + 0.0055, f"{va:.3f}", ha="center", va="bottom", fontsize=6.0, rotation=90, fontweight="bold" if m == "OST_Fuse" else "normal", color=OI["vermillion"] if m == "OST_Fuse" else "#222222")
+        ax1.text(xi + w / 2, vf + 0.0055, f"{vf:.3f}", ha="center", va="bottom", fontsize=6.0, rotation=90, fontweight="bold" if m == "OST_Fuse" else "normal", color="#945600" if m == "OST_Fuse" else "#333333")
     sep_x = (len(official_9) - 1 + len(official_9) + gap) / 2.0
     ax1.axvline(sep_x, color="#666666", linestyle="--", linewidth=0.9, alpha=0.8, zorder=2)
     ax1.text(len(official_9) / 2.0 - 0.5, 0.422, "Official Inductive (9)", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#333333")
@@ -767,7 +764,6 @@ def main():
     res_dir = Path(args.results_dir)
     final_stats = json.loads((res_dir / "final_stats.json").read_text(encoding="utf-8"))
     summary_tables = json.loads((res_dir / "summary_tables.json").read_text(encoding="utf-8"))
-    pca_fix = json.loads((res_dir / "pca_integer_rank_and_nodilation.json").read_text(encoding="utf-8"))
     stiefel_ablation = json.loads((res_dir / "stiefel_ablation_20.json").read_text(encoding="utf-8"))
     traces = json.loads((res_dir / "primary_20_case_traces.json").read_text(encoding="utf-8"))
     sens = json.loads((res_dir / "sensitivity_280.json").read_text(encoding="utf-8"))
@@ -775,7 +771,7 @@ def main():
 
     plot_fig2_sota_and_cd(final_stats, summary_tables, out_dir)
     plot_fig3_balanced69(b69, out_dir)
-    plot_fig4_ablation(summary_tables, pca_fix, stiefel_ablation, out_dir)
+    plot_fig4_ablation(summary_tables, stiefel_ablation, out_dir)
     plot_fig5_sensitivity(sens, out_dir)
     plot_fig6_efficiency(summary_tables, out_dir)
     plot_fig7_case_studies(traces, out_dir)

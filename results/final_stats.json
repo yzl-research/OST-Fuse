@@ -1748,6 +1748,31 @@
           "diff_mean": 0.08726566301100455
         }
       }
+    },
+    "friedman_vus_pr_zscore_sub16": {
+      "chi2_F": 92.29988228369618,
+      "p_value": 3.685934705396319e-13,
+      "nemenyi_cd_005": 5.174559214722223,
+      "avg_ranks": {
+        "OST_Fuse": 4.9,
+        "PCA": 5.5,
+        "CATCH": 7.2,
+        "PCA_Inductive": 5.7,
+        "AutoEncoder": 7.1,
+        "LSTMAD_ZScore": 6.0,
+        "CNN_ZScore": 4.7,
+        "IForest": 8.25,
+        "USAD": 10.15,
+        "OmniAnomaly": 10.0,
+        "FITS": 10.35,
+        "TimesNet": 9.65,
+        "RobustPCA": 11.5,
+        "KNN": 10.75,
+        "TranAD": 11.75,
+        "AnomalyTransformer": 12.5
+      },
+      "n_series": 20,
+      "k_models": 16
     }
   }
 }

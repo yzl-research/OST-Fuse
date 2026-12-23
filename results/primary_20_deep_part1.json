@@ -52,7 +52,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 14.11,
-          "peak_vram_mb": 18.28
+          "peak_vram_mb": 18.28,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.21385442181357145,
+              "vus_roc": 0.7790157991780604,
+              "auc_pr": 0.19586530211858907,
+              "auc_roc": 0.7265441515500909,
+              "standard_f1": 0.390583347561357,
+              "r_based_f1": 0.08408728046833422,
+              "affiliation_f1": 0.6699083634132265,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 14.11,
+              "peak_vram_mb": 18.28
+            },
+            "1024": {
+              "vus_pr": 0.22484155082230603,
+              "vus_roc": 0.7831014712986338,
+              "auc_pr": 0.20715567668578147,
+              "auc_roc": 0.7309318536991417,
+              "standard_f1": 0.39112732535418027,
+              "r_based_f1": 0.08408728046833422,
+              "affiliation_f1": 0.6699083634132265,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 5.809,
+              "peak_vram_mb": 18.31
+            },
+            "2025": {
+              "vus_pr": 0.17571616271108578,
+              "vus_roc": 0.7844571657764889,
+              "auc_pr": 0.16826376284729153,
+              "auc_roc": 0.7330917230667233,
+              "standard_f1": 0.3526045863515723,
+              "r_based_f1": 0.08408728046833422,
+              "affiliation_f1": 0.6699083634132265,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 5.827,
+              "peak_vram_mb": 18.31
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.20480404511565442,
+            "vus_pr_std_ddof1": 0.02578289991545083,
+            "vus_roc_mean": 0.7821914787510611,
+            "vus_roc_std_ddof1": 0.002832522275658554
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.3960533953958324,
@@ -65,7 +112,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 6.8,
-          "peak_vram_mb": 78.24
+          "peak_vram_mb": 78.24,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.3960533953958324,
+              "vus_roc": 0.898159517629062,
+              "auc_pr": 0.40312195203421,
+              "auc_roc": 0.8550926888208903,
+              "standard_f1": 0.49429158262360096,
+              "r_based_f1": 0.38647601222051525,
+              "affiliation_f1": 0.9165120799518917,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 6.8,
+              "peak_vram_mb": 78.24
+            },
+            "1024": {
+              "vus_pr": 0.35660951828284737,
+              "vus_roc": 0.9078149166957216,
+              "auc_pr": 0.3386860018197376,
+              "auc_roc": 0.86873649276685,
+              "standard_f1": 0.46959275594880523,
+              "r_based_f1": 0.38708616819758557,
+              "affiliation_f1": 0.9109224653855676,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 6.556,
+              "peak_vram_mb": 77.87
+            },
+            "2025": {
+              "vus_pr": 0.39803101044064515,
+              "vus_roc": 0.8955349686223573,
+              "auc_pr": 0.40966799795837333,
+              "auc_roc": 0.8521953272478007,
+              "standard_f1": 0.5014584312499997,
+              "r_based_f1": 0.39745305995784097,
+              "affiliation_f1": 0.919105274196013,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.938,
+              "peak_vram_mb": 77.87
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.38356464137310836,
+            "vus_pr_std_ddof1": 0.023364754137904085,
+            "vus_roc_mean": 0.9005031343157137,
+            "vus_roc_std_ddof1": 0.006466736854982953
+          }
         },
         "IForest": {
           "status": "error",
@@ -296,7 +390,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 1.37,
-          "peak_vram_mb": 18.38
+          "peak_vram_mb": 18.38,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.17709676042202155,
+              "vus_roc": 0.618709845622935,
+              "auc_pr": 0.17570226321710772,
+              "auc_roc": 0.6145312310054649,
+              "standard_f1": 0.3215851605778509,
+              "r_based_f1": 0.2436845572738318,
+              "affiliation_f1": 0.7425585239367569,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.37,
+              "peak_vram_mb": 18.38
+            },
+            "1024": {
+              "vus_pr": 0.17709676042202155,
+              "vus_roc": 0.6187118830255725,
+              "auc_pr": 0.17570226321710772,
+              "auc_roc": 0.6145312310054649,
+              "standard_f1": 0.3215851605778509,
+              "r_based_f1": 0.2436845572738318,
+              "affiliation_f1": 0.7425603778721382,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.386,
+              "peak_vram_mb": 18.47
+            },
+            "2025": {
+              "vus_pr": 0.17706687377336297,
+              "vus_roc": 0.6186887924623462,
+              "auc_pr": 0.1756904615720764,
+              "auc_roc": 0.6145217231264893,
+              "standard_f1": 0.3215851605778509,
+              "r_based_f1": 0.2436845572738318,
+              "affiliation_f1": 0.7423021625271209,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.439,
+              "peak_vram_mb": 18.47
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.177086798205802,
+            "vus_pr_std_ddof1": 1.7255064648205802e-05,
+            "vus_roc_mean": 0.6187035070369512,
+            "vus_roc_std_ddof1": 1.2783848471075824e-05
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.1526013830464568,
@@ -309,7 +450,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 1.72,
-          "peak_vram_mb": 85.38
+          "peak_vram_mb": 85.38,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.1526013830464568,
+              "vus_roc": 0.6264535634582666,
+              "auc_pr": 0.1493323846470368,
+              "auc_roc": 0.6191537580231218,
+              "standard_f1": 0.2840304065231888,
+              "r_based_f1": 0.35280077877740834,
+              "affiliation_f1": 0.7474230614189459,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.72,
+              "peak_vram_mb": 85.38
+            },
+            "1024": {
+              "vus_pr": 0.16131492562984046,
+              "vus_roc": 0.5919595954937948,
+              "auc_pr": 0.15791038313187225,
+              "auc_roc": 0.5836493005257177,
+              "standard_f1": 0.2911464747974758,
+              "r_based_f1": 0.21793684849119305,
+              "affiliation_f1": 0.7520061006558031,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.543,
+              "peak_vram_mb": 85.8
+            },
+            "2025": {
+              "vus_pr": 0.14977932925812953,
+              "vus_roc": 0.593882042448225,
+              "auc_pr": 0.14677182186535997,
+              "auc_roc": 0.5861899416148316,
+              "standard_f1": 0.2865563994366056,
+              "r_based_f1": 0.21686052056559832,
+              "affiliation_f1": 0.7485864477294564,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.657,
+              "peak_vram_mb": 85.77
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.15456521264480894,
+            "vus_pr_std_ddof1": 0.006013315718576605,
+            "vus_roc_mean": 0.6040984004667621,
+            "vus_roc_std_ddof1": 0.01938398655735446
+          }
         },
         "IForest": {
           "status": "error",
@@ -540,7 +728,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 2.65,
-          "peak_vram_mb": 18.19
+          "peak_vram_mb": 18.19,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.5270667053531387,
+              "vus_roc": 0.6737448674245292,
+              "auc_pr": 0.5244500756686339,
+              "auc_roc": 0.6685562433972279,
+              "standard_f1": 0.5615344171971102,
+              "r_based_f1": 0.3379180678498647,
+              "affiliation_f1": 0.9994565286722072,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.65,
+              "peak_vram_mb": 18.19
+            },
+            "1024": {
+              "vus_pr": 0.5270667053531387,
+              "vus_roc": 0.6737448674245292,
+              "auc_pr": 0.524431165242697,
+              "auc_roc": 0.6685537634827636,
+              "standard_f1": 0.5615344171971102,
+              "r_based_f1": 0.3379180678498647,
+              "affiliation_f1": 0.9994565286722072,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.826,
+              "peak_vram_mb": 18.22
+            },
+            "2025": {
+              "vus_pr": 0.5409920010295319,
+              "vus_roc": 0.6964158571191973,
+              "auc_pr": 0.5380702715368297,
+              "auc_roc": 0.6929949147582543,
+              "standard_f1": 0.5615344171971102,
+              "r_based_f1": 0.3379180678498647,
+              "affiliation_f1": 0.9994565286722072,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.65,
+              "peak_vram_mb": 18.22
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.5317084705786032,
+            "vus_pr_std_ddof1": 0.008039773207310759,
+            "vus_roc_mean": 0.6813018639894186,
+            "vus_roc_std_ddof1": 0.013089102003011846
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.3561481585877779,
@@ -553,7 +788,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 1.4,
-          "peak_vram_mb": 72.1
+          "peak_vram_mb": 72.1,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.3561481585877779,
+              "vus_roc": 0.6062963614603515,
+              "auc_pr": 0.35004277069712597,
+              "auc_roc": 0.5995324298414485,
+              "standard_f1": 0.4728680374003805,
+              "r_based_f1": 0.3353133353133353,
+              "affiliation_f1": 0.9319106682625592,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.4,
+              "peak_vram_mb": 72.1
+            },
+            "1024": {
+              "vus_pr": 0.41186991671735296,
+              "vus_roc": 0.7361581746320363,
+              "auc_pr": 0.40727412118772827,
+              "auc_roc": 0.7297476013913029,
+              "standard_f1": 0.5080806940973112,
+              "r_based_f1": 0.33498366174868804,
+              "affiliation_f1": 0.9319127756758576,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.476,
+              "peak_vram_mb": 72.62
+            },
+            "2025": {
+              "vus_pr": 0.4118844820118702,
+              "vus_roc": 0.7596900816526145,
+              "auc_pr": 0.40434520356187653,
+              "auc_roc": 0.7536288234081252,
+              "standard_f1": 0.5030765602737589,
+              "r_based_f1": 0.33481877599524656,
+              "affiliation_f1": 0.931880337118644,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.45,
+              "peak_vram_mb": 72.62
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.3933008524390004,
+            "vus_pr_std_ddof1": 0.032175177518375085,
+            "vus_roc_mean": 0.7007148725816674,
+            "vus_roc_std_ddof1": 0.08261101072968925
+          }
         },
         "IForest": {
           "status": "error",
@@ -784,7 +1066,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 4.84,
-          "peak_vram_mb": 18.45
+          "peak_vram_mb": 18.45,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.6114578737933695,
+              "vus_roc": 0.8972567900074353,
+              "auc_pr": 0.5448773464290089,
+              "auc_roc": 0.8855751463135806,
+              "standard_f1": 0.6897088039406862,
+              "r_based_f1": 0.5216987657942114,
+              "affiliation_f1": 0.7163204210403159,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 4.84,
+              "peak_vram_mb": 18.45
+            },
+            "1024": {
+              "vus_pr": 0.6103662674551736,
+              "vus_roc": 0.897013447218232,
+              "auc_pr": 0.5418455105224014,
+              "auc_roc": 0.8836582619748453,
+              "standard_f1": 0.68371605867351,
+              "r_based_f1": 0.5216987657942114,
+              "affiliation_f1": 0.7163204210403159,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 4.899,
+              "peak_vram_mb": 18.53
+            },
+            "2025": {
+              "vus_pr": 0.6089831381696983,
+              "vus_roc": 0.8959613586467244,
+              "auc_pr": 0.5468615228408256,
+              "auc_roc": 0.8835410392997173,
+              "standard_f1": 0.684049407768047,
+              "r_based_f1": 0.5216987657942114,
+              "affiliation_f1": 0.7163188142368716,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 4.963,
+              "peak_vram_mb": 18.53
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.6102690931394138,
+            "vus_pr_std_ddof1": 0.0012402262847961802,
+            "vus_roc_mean": 0.8967438652907972,
+            "vus_roc_std_ddof1": 0.0006885066552168284
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.2735067812069085,
@@ -797,7 +1126,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 11.29,
-          "peak_vram_mb": 90.26
+          "peak_vram_mb": 90.26,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.2735067812069085,
+              "vus_roc": 0.6520831303508857,
+              "auc_pr": 0.24356949169287836,
+              "auc_roc": 0.6546383479301662,
+              "standard_f1": 0.4159053333787594,
+              "r_based_f1": 0.4998841841052841,
+              "affiliation_f1": 0.7865659487553013,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 11.29,
+              "peak_vram_mb": 90.26
+            },
+            "1024": {
+              "vus_pr": 0.2736060552867897,
+              "vus_roc": 0.6522740935163701,
+              "auc_pr": 0.24369613278455382,
+              "auc_roc": 0.6548752127651362,
+              "standard_f1": 0.41567560156095434,
+              "r_based_f1": 0.3976772981014656,
+              "affiliation_f1": 0.7862679784195192,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 11.388,
+              "peak_vram_mb": 90.34
+            },
+            "2025": {
+              "vus_pr": 0.2736001020442792,
+              "vus_roc": 0.6522269911723917,
+              "auc_pr": 0.2436766471653256,
+              "auc_roc": 0.6548331028570253,
+              "standard_f1": 0.41567560156095434,
+              "r_based_f1": 0.4109679499247205,
+              "affiliation_f1": 0.7861977072763999,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 11.302,
+              "peak_vram_mb": 90.34
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.27357097951265913,
+            "vus_pr_std_ddof1": 5.567698914305019e-05,
+            "vus_roc_mean": 0.6521947383465492,
+            "vus_roc_std_ddof1": 9.94832459466196e-05
+          }
         },
         "IForest": {
           "status": "error",
@@ -1028,7 +1404,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 12.26,
-          "peak_vram_mb": 18.09
+          "peak_vram_mb": 18.09,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.15916932777633572,
+              "vus_roc": 0.7512812318730865,
+              "auc_pr": 0.14993829538095887,
+              "auc_roc": 0.7380283318878289,
+              "standard_f1": 0.2834223426753965,
+              "r_based_f1": 0.31778227327986486,
+              "affiliation_f1": 0.8615169374570916,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 12.26,
+              "peak_vram_mb": 18.09
+            },
+            "1024": {
+              "vus_pr": 0.15875106846820378,
+              "vus_roc": 0.7517429162480981,
+              "auc_pr": 0.14948456329185325,
+              "auc_roc": 0.7382923611769079,
+              "standard_f1": 0.2844076321153047,
+              "r_based_f1": 0.31831995787565126,
+              "affiliation_f1": 0.8555217913617053,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 12.828,
+              "peak_vram_mb": 18.09
+            },
+            "2025": {
+              "vus_pr": 0.15871737234506697,
+              "vus_roc": 0.7516432770925074,
+              "auc_pr": 0.14892399853405144,
+              "auc_roc": 0.7340928993742625,
+              "standard_f1": 0.2837340380682975,
+              "r_based_f1": 0.3178005293980941,
+              "affiliation_f1": 0.8564630296557585,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 12.856,
+              "peak_vram_mb": 18.09
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.1588792561965355,
+            "vus_pr_std_ddof1": 0.0002517737044142284,
+            "vus_roc_mean": 0.751555808404564,
+            "vus_roc_std_ddof1": 0.00024295306966649356
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.3334608341721394,
@@ -1041,7 +1464,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 21.44,
-          "peak_vram_mb": 66.18
+          "peak_vram_mb": 66.18,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.3334608341721394,
+              "vus_roc": 0.7966464519512174,
+              "auc_pr": 0.3150363135597894,
+              "auc_roc": 0.7695240605638034,
+              "standard_f1": 0.4493385994523525,
+              "r_based_f1": 0.2589921419645903,
+              "affiliation_f1": 0.9040112435365396,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 21.44,
+              "peak_vram_mb": 66.18
+            },
+            "1024": {
+              "vus_pr": 0.3333526859188482,
+              "vus_roc": 0.7962796323417473,
+              "auc_pr": 0.3147744458033267,
+              "auc_roc": 0.7691028559443436,
+              "standard_f1": 0.4491887397580398,
+              "r_based_f1": 0.2589921419645903,
+              "affiliation_f1": 0.9040112435365396,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 21.588,
+              "peak_vram_mb": 65.76
+            },
+            "2025": {
+              "vus_pr": 0.33306922717555204,
+              "vus_roc": 0.7960694686819452,
+              "auc_pr": 0.3146832243120632,
+              "auc_roc": 0.7689698857282143,
+              "standard_f1": 0.4493090001928387,
+              "r_based_f1": 0.2589921419645903,
+              "affiliation_f1": 0.9040112435365396,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 21.353,
+              "peak_vram_mb": 65.76
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.3332942490888466,
+            "vus_pr_std_ddof1": 0.0002022378729850675,
+            "vus_roc_mean": 0.7963318509916366,
+            "vus_roc_std_ddof1": 0.0002920145780645598
+          }
         },
         "IForest": {
           "status": "error",
@@ -1272,7 +1742,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 13.65,
-          "peak_vram_mb": 18.15
+          "peak_vram_mb": 18.15,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.9998627588780377,
+              "vus_roc": 0.9999814713915195,
+              "auc_pr": 0.9998562534840209,
+              "auc_roc": 0.9999697440944002,
+              "standard_f1": 0.9968607817647148,
+              "r_based_f1": 0.9947511608054357,
+              "affiliation_f1": 0.9999834631955921,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.65,
+              "peak_vram_mb": 18.15
+            },
+            "1024": {
+              "vus_pr": 0.9997942479844789,
+              "vus_roc": 0.9999727562182422,
+              "auc_pr": 0.999825231322526,
+              "auc_roc": 0.9999626439871119,
+              "standard_f1": 0.9959337115571684,
+              "r_based_f1": 0.9923012287380444,
+              "affiliation_f1": 0.9999866316172319,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.915,
+              "peak_vram_mb": 18.16
+            },
+            "2025": {
+              "vus_pr": 0.9998444726497296,
+              "vus_roc": 0.999980239344214,
+              "auc_pr": 0.9998686647559061,
+              "auc_roc": 0.9999725649663411,
+              "standard_f1": 0.996493986590802,
+              "r_based_f1": 0.9934248770163501,
+              "affiliation_f1": 0.9999775313652792,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.725,
+              "peak_vram_mb": 18.16
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.9998338265040821,
+            "vus_pr_std_ddof1": 3.547451122871912e-05,
+            "vus_roc_mean": 0.9999781556513252,
+            "vus_roc_std_ddof1": 4.716449231593689e-06
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.9695201064250983,
@@ -1285,7 +1802,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 25.09,
-          "peak_vram_mb": 69.66
+          "peak_vram_mb": 69.66,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.9695201064250983,
+              "vus_roc": 0.9929212887723847,
+              "auc_pr": 0.9693948070164488,
+              "auc_roc": 0.9922158244192354,
+              "standard_f1": 0.8960943648287847,
+              "r_based_f1": 0.8626339789339448,
+              "affiliation_f1": 0.9968790155295573,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 25.09,
+              "peak_vram_mb": 69.66
+            },
+            "1024": {
+              "vus_pr": 0.9695201064250983,
+              "vus_roc": 0.9929212887723847,
+              "auc_pr": 0.9693948070164488,
+              "auc_roc": 0.9922158244192354,
+              "standard_f1": 0.8960943648287847,
+              "r_based_f1": 0.8626339789339448,
+              "affiliation_f1": 0.9968790155295573,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 25.665,
+              "peak_vram_mb": 69.25
+            },
+            "2025": {
+              "vus_pr": 0.9695201064250983,
+              "vus_roc": 0.9929212887723847,
+              "auc_pr": 0.9693948070164488,
+              "auc_roc": 0.9922158244192354,
+              "standard_f1": 0.8960943648287847,
+              "r_based_f1": 0.8626339789339448,
+              "affiliation_f1": 0.9968790155295573,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 25.373,
+              "peak_vram_mb": 69.25
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.9695201064250983,
+            "vus_pr_std_ddof1": 0.0,
+            "vus_roc_mean": 0.9929212887723847,
+            "vus_roc_std_ddof1": 0.0
+          }
         },
         "IForest": {
           "status": "error",
@@ -1516,7 +2080,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 1.67,
-          "peak_vram_mb": 18.28
+          "peak_vram_mb": 18.28,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.5652731352777594,
+              "vus_roc": 0.9529599940544227,
+              "auc_pr": 0.4973380418481721,
+              "auc_roc": 0.9298409866183505,
+              "standard_f1": 0.46898956654717994,
+              "r_based_f1": 0.13373253493013973,
+              "affiliation_f1": 0.6696632069040543,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.67,
+              "peak_vram_mb": 18.28
+            },
+            "1024": {
+              "vus_pr": 0.5736086211437518,
+              "vus_roc": 0.9523172224461202,
+              "auc_pr": 0.5030867688828305,
+              "auc_roc": 0.9286759948352084,
+              "standard_f1": 0.47040642896470924,
+              "r_based_f1": 0.13373253493013973,
+              "affiliation_f1": 0.6696509512751421,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.66,
+              "peak_vram_mb": 18.31
+            },
+            "2025": {
+              "vus_pr": 0.5733361649974634,
+              "vus_roc": 0.9553047458249042,
+              "auc_pr": 0.5019570358294361,
+              "auc_roc": 0.9325287178312942,
+              "standard_f1": 0.46948334249609014,
+              "r_based_f1": 0.13373253493013973,
+              "affiliation_f1": 0.6696453678736778,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.692,
+              "peak_vram_mb": 18.31
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.5707393071396583,
+            "vus_pr_std_ddof1": 0.00473580343825348,
+            "vus_roc_mean": 0.9535273207751489,
+            "vus_roc_std_ddof1": 0.0015724880574213916
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.5481886678320534,
@@ -1529,7 +2140,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 2.77,
-          "peak_vram_mb": 77.97
+          "peak_vram_mb": 77.97,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.5481886678320534,
+              "vus_roc": 0.9483000382692778,
+              "auc_pr": 0.4752277254524044,
+              "auc_roc": 0.9265513931287495,
+              "standard_f1": 0.5315827997587139,
+              "r_based_f1": 0.42299662372045255,
+              "affiliation_f1": 0.901034263609642,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.77,
+              "peak_vram_mb": 77.97
+            },
+            "1024": {
+              "vus_pr": 0.4870745483967814,
+              "vus_roc": 0.9496720245442457,
+              "auc_pr": 0.4167294515976801,
+              "auc_roc": 0.9284073990675632,
+              "standard_f1": 0.4942412947084387,
+              "r_based_f1": 0.41307138194514165,
+              "affiliation_f1": 0.8613813201988975,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 3.535,
+              "peak_vram_mb": 77.85
+            },
+            "2025": {
+              "vus_pr": 0.5375809660792596,
+              "vus_roc": 0.9555576907937413,
+              "auc_pr": 0.467017791746806,
+              "auc_roc": 0.9319561980824903,
+              "standard_f1": 0.5240860998673678,
+              "r_based_f1": 0.400857678116641,
+              "affiliation_f1": 0.91653906277199,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 3.819,
+              "peak_vram_mb": 77.85
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.5242813941026981,
+            "vus_pr_std_ddof1": 0.032655671171436355,
+            "vus_roc_mean": 0.9511765845357548,
+            "vus_roc_std_ddof1": 0.0038556653923156564
+          }
         },
         "IForest": {
           "status": "error",
@@ -1760,7 +2418,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 1.86,
-          "peak_vram_mb": 18.38
+          "peak_vram_mb": 18.38,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.05007266961284318,
+              "vus_roc": 0.6604298449385753,
+              "auc_pr": 0.03190067032184791,
+              "auc_roc": 0.5663017637641627,
+              "standard_f1": 0.0898861387546102,
+              "r_based_f1": 0.41980073998766065,
+              "affiliation_f1": 0.8130549069798487,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.86,
+              "peak_vram_mb": 18.38
+            },
+            "1024": {
+              "vus_pr": 0.050097993049514684,
+              "vus_roc": 0.6603963932105236,
+              "auc_pr": 0.03186706270303999,
+              "auc_roc": 0.5662682680481789,
+              "standard_f1": 0.0898861387546102,
+              "r_based_f1": 0.41980073998766065,
+              "affiliation_f1": 0.8130549069798487,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.842,
+              "peak_vram_mb": 18.43
+            },
+            "2025": {
+              "vus_pr": 0.05003198365791762,
+              "vus_roc": 0.6603862433885138,
+              "auc_pr": 0.03193018482344703,
+              "auc_roc": 0.5662880219319641,
+              "standard_f1": 0.0898861387546102,
+              "r_based_f1": 0.41980073998766065,
+              "affiliation_f1": 0.8130549069798487,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.826,
+              "peak_vram_mb": 18.43
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.050067548773425154,
+            "vus_pr_std_ddof1": 3.330130916364332e-05,
+            "vus_roc_mean": 0.6604041605125376,
+            "vus_roc_std_ddof1": 2.2814951838048123e-05
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.1867088038294339,
@@ -1773,7 +2478,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 1.49,
-          "peak_vram_mb": 85.36
+          "peak_vram_mb": 85.36,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.1867088038294339,
+              "vus_roc": 0.805012083308696,
+              "auc_pr": 0.1280994608967919,
+              "auc_roc": 0.7200599830975464,
+              "standard_f1": 0.2925120661207499,
+              "r_based_f1": 0.42859338630606486,
+              "affiliation_f1": 0.9914296977318207,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.49,
+              "peak_vram_mb": 85.36
+            },
+            "1024": {
+              "vus_pr": 0.1458326722969446,
+              "vus_roc": 0.7811590531603377,
+              "auc_pr": 0.07555329665294298,
+              "auc_roc": 0.6911901113775499,
+              "standard_f1": 0.2135873487988631,
+              "r_based_f1": 0.42859338630606486,
+              "affiliation_f1": 0.9909402233207165,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.732,
+              "peak_vram_mb": 85.75
+            },
+            "2025": {
+              "vus_pr": 0.15269587856779937,
+              "vus_roc": 0.7861686664447856,
+              "auc_pr": 0.09113850566225597,
+              "auc_roc": 0.6993046632907565,
+              "standard_f1": 0.23740508860934012,
+              "r_based_f1": 0.42859338630606486,
+              "affiliation_f1": 0.9909402233207165,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.632,
+              "peak_vram_mb": 85.75
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.1617457848980593,
+            "vus_pr_std_ddof1": 0.021889269876019166,
+            "vus_roc_mean": 0.7907799343046064,
+            "vus_roc_std_ddof1": 0.012577344921360981
+          }
         },
         "IForest": {
           "status": "error",
@@ -2004,7 +2756,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 2.6,
-          "peak_vram_mb": 18.19
+          "peak_vram_mb": 18.19,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.25211642069415363,
+              "vus_roc": 0.7162767858720922,
+              "auc_pr": 0.2507476414588638,
+              "auc_roc": 0.7092800840806925,
+              "standard_f1": 0.4213514724297509,
+              "r_based_f1": 0.1551427870059733,
+              "affiliation_f1": 0.7498114159806277,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.6,
+              "peak_vram_mb": 18.19
+            },
+            "1024": {
+              "vus_pr": 0.2521314780881461,
+              "vus_roc": 0.7165677685447964,
+              "auc_pr": 0.250744522046747,
+              "auc_roc": 0.7092789724903625,
+              "standard_f1": 0.4213514724297509,
+              "r_based_f1": 0.1551427870059733,
+              "affiliation_f1": 0.7497840986460403,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.608,
+              "peak_vram_mb": 18.25
+            },
+            "2025": {
+              "vus_pr": 0.2542121171374024,
+              "vus_roc": 0.7035322855559459,
+              "auc_pr": 0.2529991184337047,
+              "auc_roc": 0.7023512636558873,
+              "standard_f1": 0.421122827140237,
+              "r_based_f1": 0.15615219897875143,
+              "affiliation_f1": 0.7498114159806277,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.644,
+              "peak_vram_mb": 18.25
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.2528200053065674,
+            "vus_pr_std_ddof1": 0.00120562771759841,
+            "vus_roc_mean": 0.7121256133242783,
+            "vus_roc_std_ddof1": 0.007443462187009896
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.20364964348554487,
@@ -2017,7 +2816,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 2.74,
-          "peak_vram_mb": 72.1
+          "peak_vram_mb": 72.1,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.20364964348554487,
+              "vus_roc": 0.7051604700493519,
+              "auc_pr": 0.19996505031239248,
+              "auc_roc": 0.6972175226653268,
+              "standard_f1": 0.3582973693236981,
+              "r_based_f1": 0.3351149118118653,
+              "affiliation_f1": 0.9726500580989762,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.74,
+              "peak_vram_mb": 72.1
+            },
+            "1024": {
+              "vus_pr": 0.24222442512818956,
+              "vus_roc": 0.7148587402525358,
+              "auc_pr": 0.23673440559548864,
+              "auc_roc": 0.7075711528970267,
+              "standard_f1": 0.4263324518731567,
+              "r_based_f1": 0.3351149118118653,
+              "affiliation_f1": 0.9726500580989762,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.242,
+              "peak_vram_mb": 72.66
+            },
+            "2025": {
+              "vus_pr": 0.2384533401447525,
+              "vus_roc": 0.7336517974246294,
+              "auc_pr": 0.23355444149547103,
+              "auc_roc": 0.7253470107112845,
+              "standard_f1": 0.4119056747187289,
+              "r_based_f1": 0.3351149118118653,
+              "affiliation_f1": 0.9726500580989762,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 3.162,
+              "peak_vram_mb": 72.66
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.228109136252829,
+            "vus_pr_std_ddof1": 0.02126629634686524,
+            "vus_roc_mean": 0.7178903359088391,
+            "vus_roc_std_ddof1": 0.014485574309249752
+          }
         },
         "IForest": {
           "status": "error",
@@ -2248,7 +3094,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 13.43,
-          "peak_vram_mb": 18.09
+          "peak_vram_mb": 18.09,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.9788438622553297,
+              "vus_roc": 0.9891215634785813,
+              "auc_pr": 0.9788828721948859,
+              "auc_roc": 0.9885180567732943,
+              "standard_f1": 0.9811929601385286,
+              "r_based_f1": 0.9846809767143652,
+              "affiliation_f1": 0.999948495228998,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.43,
+              "peak_vram_mb": 18.09
+            },
+            "1024": {
+              "vus_pr": 0.9790821986340308,
+              "vus_roc": 0.9902974007571435,
+              "auc_pr": 0.9791262938020522,
+              "auc_roc": 0.9897707581503635,
+              "standard_f1": 0.9811929601385286,
+              "r_based_f1": 0.9845746900510747,
+              "affiliation_f1": 0.9999476663872836,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.585,
+              "peak_vram_mb": 18.12
+            },
+            "2025": {
+              "vus_pr": 0.9789829584493289,
+              "vus_roc": 0.9898636484486484,
+              "auc_pr": 0.9790372198870975,
+              "auc_roc": 0.9893674093924666,
+              "standard_f1": 0.9811929601385286,
+              "r_based_f1": 0.9839347281725878,
+              "affiliation_f1": 0.9999421549851403,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.853,
+              "peak_vram_mb": 18.12
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.9789696731128964,
+            "vus_pr_std_ddof1": 0.00011972231402782943,
+            "vus_roc_mean": 0.989760870894791,
+            "vus_roc_std_ddof1": 0.0005946181510825305
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.05689195850951324,
@@ -2261,7 +3154,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 23.11,
-          "peak_vram_mb": 65.81
+          "peak_vram_mb": 65.81,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.05689195850951324,
+              "vus_roc": 0.029847035243443086,
+              "auc_pr": 0.054962860585435626,
+              "auc_roc": 0.030458381553468653,
+              "standard_f1": 0.1904960254224134,
+              "r_based_f1": 0.6527210896121969,
+              "affiliation_f1": 0.6728958795839843,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 23.11,
+              "peak_vram_mb": 65.81
+            },
+            "1024": {
+              "vus_pr": 0.056891959952263045,
+              "vus_roc": 0.02984699258700563,
+              "auc_pr": 0.05496284941663032,
+              "auc_roc": 0.030458332326574966,
+              "standard_f1": 0.1904960254224134,
+              "r_based_f1": 0.09471830849512976,
+              "affiliation_f1": 0.6729038245188192,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 23.495,
+              "peak_vram_mb": 65.42
+            },
+            "2025": {
+              "vus_pr": 0.05689195959082078,
+              "vus_roc": 0.029847000767814102,
+              "auc_pr": 0.0549628783329857,
+              "auc_roc": 0.030458324122092685,
+              "standard_f1": 0.1904960254224134,
+              "r_based_f1": 0.09471830849512976,
+              "affiliation_f1": 0.6729038245188192,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 23.534,
+              "peak_vram_mb": 65.42
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.05689195935086569,
+            "vus_pr_std_ddof1": 7.507100554954812e-10,
+            "vus_roc_mean": 0.029847009532754275,
+            "vus_roc_std_ddof1": 2.2638706814619975e-08
+          }
         },
         "IForest": {
           "status": "error",
@@ -2492,7 +3432,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 9.13,
-          "peak_vram_mb": 18.28
+          "peak_vram_mb": 18.28,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.23833265354011976,
+              "vus_roc": 0.7932540805059632,
+              "auc_pr": 0.2934736203801674,
+              "auc_roc": 0.6949999071568927,
+              "standard_f1": 0.350550314431086,
+              "r_based_f1": 0.22056203102777464,
+              "affiliation_f1": 0.6671028356559384,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 9.13,
+              "peak_vram_mb": 18.28
+            },
+            "1024": {
+              "vus_pr": 0.3000320051847264,
+              "vus_roc": 0.796126247203325,
+              "auc_pr": 0.3433727277749045,
+              "auc_roc": 0.6968491233972275,
+              "standard_f1": 0.3744910092982411,
+              "r_based_f1": 0.22056203102777464,
+              "affiliation_f1": 0.6671028356559384,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 9.315,
+              "peak_vram_mb": 18.32
+            },
+            "2025": {
+              "vus_pr": 0.576499291446692,
+              "vus_roc": 0.806399082005215,
+              "auc_pr": 0.5429082279825755,
+              "auc_roc": 0.7078804137088854,
+              "standard_f1": 0.6734057280888768,
+              "r_based_f1": 0.22056203102777464,
+              "affiliation_f1": 0.667088536022018,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 9.504,
+              "peak_vram_mb": 18.32
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.371621316723846,
+            "vus_pr_std_ddof1": 0.1800914792355333,
+            "vus_roc_mean": 0.7985931365715011,
+            "vus_roc_std_ddof1": 0.006911000178696865
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.27973730237039324,
@@ -2505,7 +3492,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 5.35,
-          "peak_vram_mb": 77.96
+          "peak_vram_mb": 77.96,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.27973730237039324,
+              "vus_roc": 0.7654595006452299,
+              "auc_pr": 0.43064206128811605,
+              "auc_roc": 0.7408373137539964,
+              "standard_f1": 0.5337713087764245,
+              "r_based_f1": 0.5177129934367434,
+              "affiliation_f1": 0.8553965463220802,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 5.35,
+              "peak_vram_mb": 77.96
+            },
+            "1024": {
+              "vus_pr": 0.32091859271828865,
+              "vus_roc": 0.7771086138427787,
+              "auc_pr": 0.5047376077311632,
+              "auc_roc": 0.7537008900923298,
+              "standard_f1": 0.602495036165896,
+              "r_based_f1": 0.5177129934367434,
+              "affiliation_f1": 0.8553965463220802,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 6.014,
+              "peak_vram_mb": 77.86
+            },
+            "2025": {
+              "vus_pr": 0.33569692918550814,
+              "vus_roc": 0.7465038010557571,
+              "auc_pr": 0.5588205630877093,
+              "auc_roc": 0.7325971056980547,
+              "standard_f1": 0.6999953822103937,
+              "r_based_f1": 0.5177129934367434,
+              "affiliation_f1": 0.8553965463220802,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 7.453,
+              "peak_vram_mb": 77.86
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.3121176080913967,
+            "vus_pr_std_ddof1": 0.028999361305446423,
+            "vus_roc_mean": 0.7630239718479218,
+            "vus_roc_std_ddof1": 0.015447086839402713
+          }
         },
         "IForest": {
           "status": "error",
@@ -2736,7 +3770,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 1.8,
-          "peak_vram_mb": 18.38
+          "peak_vram_mb": 18.38,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.06990157879434876,
+              "vus_roc": 0.6738801449830195,
+              "auc_pr": 0.051611166096750836,
+              "auc_roc": 0.6100294977832654,
+              "standard_f1": 0.13140251657412566,
+              "r_based_f1": 0.44736504548509737,
+              "affiliation_f1": 0.8164409073641801,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.8,
+              "peak_vram_mb": 18.38
+            },
+            "1024": {
+              "vus_pr": 0.06991459942702025,
+              "vus_roc": 0.6738411283947382,
+              "auc_pr": 0.05158565102859207,
+              "auc_roc": 0.6099999497053994,
+              "standard_f1": 0.1317201063148067,
+              "r_based_f1": 0.44736504548509737,
+              "affiliation_f1": 0.8164409073641801,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.905,
+              "peak_vram_mb": 18.45
+            },
+            "2025": {
+              "vus_pr": 0.06986796233332453,
+              "vus_roc": 0.673847416388348,
+              "auc_pr": 0.051631439797263624,
+              "auc_roc": 0.6100181814981253,
+              "standard_f1": 0.13140251657412566,
+              "r_based_f1": 0.44736504548509737,
+              "affiliation_f1": 0.8164409073641801,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.949,
+              "peak_vram_mb": 18.45
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.06989471351823118,
+            "vus_pr_std_ddof1": 2.406457228424852e-05,
+            "vus_roc_mean": 0.6738562299220353,
+            "vus_roc_std_ddof1": 2.0948325048091338e-05
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.24527609451183738,
@@ -2749,7 +3830,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 1.44,
-          "peak_vram_mb": 85.36
+          "peak_vram_mb": 85.36,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.24527609451183738,
+              "vus_roc": 0.8104189307732921,
+              "auc_pr": 0.17946334636393352,
+              "auc_roc": 0.7483629107497165,
+              "standard_f1": 0.42472618646760846,
+              "r_based_f1": 0.4518189589665653,
+              "affiliation_f1": 0.9903275925609241,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.44,
+              "peak_vram_mb": 85.36
+            },
+            "1024": {
+              "vus_pr": 0.210449049522576,
+              "vus_roc": 0.7941033773065597,
+              "auc_pr": 0.1371456983254629,
+              "auc_roc": 0.722805080760555,
+              "standard_f1": 0.37882508398060144,
+              "r_based_f1": 0.4518189589665653,
+              "affiliation_f1": 0.9894117517839289,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.72,
+              "peak_vram_mb": 85.77
+            },
+            "2025": {
+              "vus_pr": 0.21278747525730038,
+              "vus_roc": 0.8018774198502772,
+              "auc_pr": 0.15023164675826226,
+              "auc_roc": 0.7401271698976757,
+              "standard_f1": 0.37882508398060144,
+              "r_based_f1": 0.4518189589665653,
+              "affiliation_f1": 0.9894117517839289,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.571,
+              "peak_vram_mb": 85.77
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.2228375397639046,
+            "vus_pr_std_ddof1": 0.01946750146041315,
+            "vus_roc_mean": 0.8021332426433764,
+            "vus_roc_std_ddof1": 0.008160784595095793
+          }
         },
         "IForest": {
           "status": "error",
@@ -2980,7 +4108,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 2.67,
-          "peak_vram_mb": 18.19
+          "peak_vram_mb": 18.19,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.23772996411219563,
+              "vus_roc": 0.8821750954984461,
+              "auc_pr": 0.2332871674888917,
+              "auc_roc": 0.877632183076448,
+              "standard_f1": 0.39598626072973864,
+              "r_based_f1": 0.06923946920207814,
+              "affiliation_f1": 0.712867165766712,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.67,
+              "peak_vram_mb": 18.19
+            },
+            "1024": {
+              "vus_pr": 0.2376996319955517,
+              "vus_roc": 0.8820695057218232,
+              "auc_pr": 0.2330913790588726,
+              "auc_roc": 0.8774474147742293,
+              "standard_f1": 0.39598626072973864,
+              "r_based_f1": 0.06923946920207814,
+              "affiliation_f1": 0.712867165766712,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.62,
+              "peak_vram_mb": 18.26
+            },
+            "2025": {
+              "vus_pr": 0.23772996411219563,
+              "vus_roc": 0.8821750954984461,
+              "auc_pr": 0.2332871674888917,
+              "auc_roc": 0.877632183076448,
+              "standard_f1": 0.39598626072973864,
+              "r_based_f1": 0.06817705052700065,
+              "affiliation_f1": 0.712867165766712,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.783,
+              "peak_vram_mb": 18.26
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.23771985340664767,
+            "vus_pr_std_ddof1": 1.7512255709469042e-05,
+            "vus_roc_mean": 0.8821398989062385,
+            "vus_roc_std_ddof1": 6.096228595690039e-05
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.18732144781835966,
@@ -2993,7 +4168,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 2.9,
-          "peak_vram_mb": 72.1
+          "peak_vram_mb": 72.1,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.18732144781835966,
+              "vus_roc": 0.8902691553231992,
+              "auc_pr": 0.17583109159176885,
+              "auc_roc": 0.8831037179055511,
+              "standard_f1": 0.410710405409747,
+              "r_based_f1": 0.29526096411743386,
+              "affiliation_f1": 0.9466844175840928,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.9,
+              "peak_vram_mb": 72.1
+            },
+            "1024": {
+              "vus_pr": 0.1585471070329993,
+              "vus_roc": 0.8680827149404883,
+              "auc_pr": 0.14794450076388568,
+              "auc_roc": 0.8586739535129629,
+              "standard_f1": 0.36443451791487375,
+              "r_based_f1": 0.3105428265099472,
+              "affiliation_f1": 0.9548049989587535,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.503,
+              "peak_vram_mb": 72.67
+            },
+            "2025": {
+              "vus_pr": 0.1638577234750006,
+              "vus_roc": 0.8747159848119337,
+              "auc_pr": 0.152669658794509,
+              "auc_roc": 0.8610030358767731,
+              "standard_f1": 0.37850113362312215,
+              "r_based_f1": 0.29526096411743386,
+              "affiliation_f1": 0.959030449572653,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 3.842,
+              "peak_vram_mb": 72.67
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.16990875944211983,
+            "vus_pr_std_ddof1": 0.01531182383370908,
+            "vus_roc_mean": 0.8776892850252072,
+            "vus_roc_std_ddof1": 0.011388148217887958
+          }
         },
         "IForest": {
           "status": "error",
@@ -3224,7 +4446,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 13.64,
-          "peak_vram_mb": 18.23
+          "peak_vram_mb": 18.23,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.9992395576937109,
+              "vus_roc": 0.9998310343884902,
+              "auc_pr": 0.9982697413156278,
+              "auc_roc": 0.9995370620499601,
+              "standard_f1": 0.9938044799476904,
+              "r_based_f1": 0.8435385527321909,
+              "affiliation_f1": 0.999984906203979,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.64,
+              "peak_vram_mb": 18.23
+            },
+            "1024": {
+              "vus_pr": 0.999307437319321,
+              "vus_roc": 0.9998541170701831,
+              "auc_pr": 0.9983805576571474,
+              "auc_roc": 0.9995749178775368,
+              "standard_f1": 0.9930678734915198,
+              "r_based_f1": 0.8399796999136764,
+              "affiliation_f1": 0.9999755566615238,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.775,
+              "peak_vram_mb": 18.3
+            },
+            "2025": {
+              "vus_pr": 0.999333104414762,
+              "vus_roc": 0.999857409600033,
+              "auc_pr": 0.9984294630779649,
+              "auc_roc": 0.9995829833803195,
+              "standard_f1": 0.9943598962014921,
+              "r_based_f1": 0.9213986603248525,
+              "affiliation_f1": 0.999980132187004,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 13.612,
+              "peak_vram_mb": 18.3
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.9992933664759313,
+            "vus_pr_std_ddof1": 4.833465351202419e-05,
+            "vus_roc_mean": 0.999847520352902,
+            "vus_roc_std_ddof1": 1.437186331504087e-05
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.9691026988843057,
@@ -3237,7 +4506,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 27.1,
-          "peak_vram_mb": 74.07
+          "peak_vram_mb": 74.07,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.9691026988843057,
+              "vus_roc": 0.9932710910687501,
+              "auc_pr": 0.9640381040478534,
+              "auc_roc": 0.9909040231118146,
+              "standard_f1": 0.8915551289564883,
+              "r_based_f1": 0.7676463266579249,
+              "affiliation_f1": 0.996745886774331,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 27.1,
+              "peak_vram_mb": 74.07
+            },
+            "1024": {
+              "vus_pr": 0.9691026988843057,
+              "vus_roc": 0.9932710910687501,
+              "auc_pr": 0.9640381040478534,
+              "auc_roc": 0.9909040231118146,
+              "standard_f1": 0.8915551289564883,
+              "r_based_f1": 0.7676463266579249,
+              "affiliation_f1": 0.996745886774331,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 26.917,
+              "peak_vram_mb": 74.79
+            },
+            "2025": {
+              "vus_pr": 0.9691026988843057,
+              "vus_roc": 0.9932710910687501,
+              "auc_pr": 0.9640381040478534,
+              "auc_roc": 0.9909040231118146,
+              "standard_f1": 0.8915551289564883,
+              "r_based_f1": 0.7676463266579249,
+              "affiliation_f1": 0.996745886774331,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 27.049,
+              "peak_vram_mb": 74.79
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.9691026988843058,
+            "vus_pr_std_ddof1": 1.3597399555105182e-16,
+            "vus_roc_mean": 0.9932710910687502,
+            "vus_roc_std_ddof1": 1.3597399555105182e-16
+          }
         },
         "IForest": {
           "status": "error",
@@ -3468,7 +4784,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 9.14,
-          "peak_vram_mb": 18.28
+          "peak_vram_mb": 18.28,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.1083421925146769,
+              "vus_roc": 0.6692424841795037,
+              "auc_pr": 0.09673260670863718,
+              "auc_roc": 0.6125177386690266,
+              "standard_f1": 0.17593391332953562,
+              "r_based_f1": 0.0656879067655517,
+              "affiliation_f1": 0.6849624752174671,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 9.14,
+              "peak_vram_mb": 18.28
+            },
+            "1024": {
+              "vus_pr": 0.10358851967987076,
+              "vus_roc": 0.6546990300214982,
+              "auc_pr": 0.0947133581003558,
+              "auc_roc": 0.5959651093402566,
+              "standard_f1": 0.16571477638590712,
+              "r_based_f1": 0.0656879067655517,
+              "affiliation_f1": 0.6849624386898303,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 9.189,
+              "peak_vram_mb": 18.36
+            },
+            "2025": {
+              "vus_pr": 0.1631998850299686,
+              "vus_roc": 0.7498720334773271,
+              "auc_pr": 0.1438913839083498,
+              "auc_roc": 0.7148986582244046,
+              "standard_f1": 0.18613858328574678,
+              "r_based_f1": 0.0656879067655517,
+              "affiliation_f1": 0.6849629744283005,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 9.117,
+              "peak_vram_mb": 18.36
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.1250435324081721,
+            "vus_pr_std_ddof1": 0.03312974170446023,
+            "vus_roc_mean": 0.691271182559443,
+            "vus_roc_std_ddof1": 0.05126814616247168
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.2786190225184462,
@@ -3481,7 +4844,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 6.33,
-          "peak_vram_mb": 77.96
+          "peak_vram_mb": 77.96,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.2786190225184462,
+              "vus_roc": 0.7417560890636972,
+              "auc_pr": 0.27560155489768207,
+              "auc_roc": 0.7014337885237645,
+              "standard_f1": 0.27715312831322564,
+              "r_based_f1": 0.30394684857473614,
+              "affiliation_f1": 0.8784208066791263,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 6.33,
+              "peak_vram_mb": 77.96
+            },
+            "1024": {
+              "vus_pr": 0.27015217372998435,
+              "vus_roc": 0.7587347056439155,
+              "auc_pr": 0.2651283449372446,
+              "auc_roc": 0.7160372042269063,
+              "standard_f1": 0.2579321564385631,
+              "r_based_f1": 0.2942468783694268,
+              "affiliation_f1": 0.8576838272580803,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 7.796,
+              "peak_vram_mb": 77.9
+            },
+            "2025": {
+              "vus_pr": 0.3010422504777712,
+              "vus_roc": 0.7673458884923712,
+              "auc_pr": 0.29610003626217896,
+              "auc_roc": 0.7277740814113224,
+              "standard_f1": 0.29284921570786515,
+              "r_based_f1": 0.32903333597074397,
+              "affiliation_f1": 0.897733974813219,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 8.0,
+              "peak_vram_mb": 77.9
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.2832711489087339,
+            "vus_pr_std_ddof1": 0.01596185829828248,
+            "vus_roc_mean": 0.7559455610666612,
+            "vus_roc_std_ddof1": 0.013020904511767269
+          }
         },
         "IForest": {
           "status": "error",
@@ -3712,7 +5122,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 2.63,
-          "peak_vram_mb": 18.19
+          "peak_vram_mb": 18.19,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.029718076151472993,
+              "vus_roc": 0.6306713799338171,
+              "auc_pr": 0.021063316962199582,
+              "auc_roc": 0.548485974846609,
+              "standard_f1": 0.04255146638090884,
+              "r_based_f1": 0.06052785724594006,
+              "affiliation_f1": 0.6895167244962568,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.63,
+              "peak_vram_mb": 18.19
+            },
+            "1024": {
+              "vus_pr": 0.02904345004024675,
+              "vus_roc": 0.6289922047726954,
+              "auc_pr": 0.020761590761863295,
+              "auc_roc": 0.5471538354567419,
+              "standard_f1": 0.04255146638090884,
+              "r_based_f1": 0.059448372465314835,
+              "affiliation_f1": 0.6895167244962568,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.662,
+              "peak_vram_mb": 18.28
+            },
+            "2025": {
+              "vus_pr": 0.029892177500504276,
+              "vus_roc": 0.6310839453358174,
+              "auc_pr": 0.021159363226426437,
+              "auc_roc": 0.548826482671141,
+              "standard_f1": 0.045451551207355355,
+              "r_based_f1": 0.06052785724594006,
+              "affiliation_f1": 0.6895167244962568,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.682,
+              "peak_vram_mb": 18.28
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.029551234564074675,
+            "vus_pr_std_ddof1": 0.00044828747686388883,
+            "vus_roc_mean": 0.6302491766807766,
+            "vus_roc_std_ddof1": 0.0011079423883988524
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.03312570206195142,
@@ -3725,7 +5182,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 3.58,
-          "peak_vram_mb": 72.11
+          "peak_vram_mb": 72.11,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.03312570206195142,
+              "vus_roc": 0.6440800690813366,
+              "auc_pr": 0.028099271667439592,
+              "auc_roc": 0.5506336434727119,
+              "standard_f1": 0.059382704771026376,
+              "r_based_f1": 0.2923976608187135,
+              "affiliation_f1": 0.932849692824147,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 3.58,
+              "peak_vram_mb": 72.11
+            },
+            "1024": {
+              "vus_pr": 0.04111340446644495,
+              "vus_roc": 0.6322377577190286,
+              "auc_pr": 0.032894046983920816,
+              "auc_roc": 0.538234999785558,
+              "standard_f1": 0.059608289063292304,
+              "r_based_f1": 0.34246575342465757,
+              "affiliation_f1": 0.9948723207876109,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 3.62,
+              "peak_vram_mb": 72.69
+            },
+            "2025": {
+              "vus_pr": 0.04138335441485073,
+              "vus_roc": 0.6509533380330311,
+              "auc_pr": 0.03276583864314636,
+              "auc_roc": 0.5622498989523536,
+              "standard_f1": 0.05795326501408597,
+              "r_based_f1": 0.34246575342465757,
+              "affiliation_f1": 0.9948723207876109,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 4.971,
+              "peak_vram_mb": 72.69
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.0385408203144157,
+            "vus_pr_std_ddof1": 0.004691571965747717,
+            "vus_roc_mean": 0.6424237216111321,
+            "vus_roc_std_ddof1": 0.009467093103429886
+          }
         },
         "IForest": {
           "status": "error",
@@ -3956,7 +5460,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 14.55,
-          "peak_vram_mb": 18.15
+          "peak_vram_mb": 18.15,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.9935720630634706,
+              "vus_roc": 0.9992968013020949,
+              "auc_pr": 0.9943178695839827,
+              "auc_roc": 0.9992533137159373,
+              "standard_f1": 0.9704766163602416,
+              "r_based_f1": 0.8391274833232087,
+              "affiliation_f1": 0.9998734594918524,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 14.55,
+              "peak_vram_mb": 18.15
+            },
+            "1024": {
+              "vus_pr": 0.9938448975566505,
+              "vus_roc": 0.9994704656986875,
+              "auc_pr": 0.9946812882949815,
+              "auc_roc": 0.9993701818136583,
+              "standard_f1": 0.9631841435866106,
+              "r_based_f1": 0.7900076031597334,
+              "affiliation_f1": 0.9998138310622149,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 14.725,
+              "peak_vram_mb": 18.24
+            },
+            "2025": {
+              "vus_pr": 0.8401586884870763,
+              "vus_roc": 0.9911622102108805,
+              "auc_pr": 0.8382625254633587,
+              "auc_roc": 0.9910139477436329,
+              "standard_f1": 0.9098455718123905,
+              "r_based_f1": 0.33713583596664,
+              "affiliation_f1": 0.9968453309631674,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 14.877,
+              "peak_vram_mb": 18.24
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.9425252163690657,
+            "vus_pr_std_ddof1": 0.08865211860201518,
+            "vus_roc_mean": 0.9966431590705542,
+            "vus_roc_std_ddof1": 0.004747435110923646
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.8718036531791016,
@@ -3969,7 +5520,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 26.62,
-          "peak_vram_mb": 69.66
+          "peak_vram_mb": 69.66,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.8718036531791016,
+              "vus_roc": 0.9756815614709479,
+              "auc_pr": 0.8758568056222894,
+              "auc_roc": 0.975120104789136,
+              "standard_f1": 0.7796453688153163,
+              "r_based_f1": 0.7751853073551902,
+              "affiliation_f1": 0.9971404257159536,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 26.62,
+              "peak_vram_mb": 69.66
+            },
+            "1024": {
+              "vus_pr": 0.8718036531791016,
+              "vus_roc": 0.9756815614709479,
+              "auc_pr": 0.8758568056222894,
+              "auc_roc": 0.975120104789136,
+              "standard_f1": 0.7796453688153163,
+              "r_based_f1": 0.7751853073551902,
+              "affiliation_f1": 0.9971404257159536,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 27.25,
+              "peak_vram_mb": 69.33
+            },
+            "2025": {
+              "vus_pr": 0.8718036531791016,
+              "vus_roc": 0.9756815614709479,
+              "auc_pr": 0.8758568056222894,
+              "auc_roc": 0.975120104789136,
+              "standard_f1": 0.7796453688153163,
+              "r_based_f1": 0.7751853073551902,
+              "affiliation_f1": 0.9971404257159536,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 27.285,
+              "peak_vram_mb": 69.33
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.8718036531791015,
+            "vus_pr_std_ddof1": 1.3597399555105182e-16,
+            "vus_roc_mean": 0.9756815614709479,
+            "vus_roc_std_ddof1": 0.0
+          }
         },
         "IForest": {
           "status": "error",
@@ -4200,7 +5798,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 9.02,
-          "peak_vram_mb": 18.28
+          "peak_vram_mb": 18.28,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.6904657995792968,
+              "vus_roc": 0.8963279345962214,
+              "auc_pr": 0.6837652768791267,
+              "auc_roc": 0.8793925390882988,
+              "standard_f1": 0.7107012514886307,
+              "r_based_f1": 0.040251697579919345,
+              "affiliation_f1": 0.6912331944874066,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 9.02,
+              "peak_vram_mb": 18.28
+            },
+            "1024": {
+              "vus_pr": 0.6350322605142804,
+              "vus_roc": 0.8782847544630672,
+              "auc_pr": 0.6208309906461549,
+              "auc_roc": 0.8568668283026195,
+              "standard_f1": 0.6457864111166968,
+              "r_based_f1": 0.040251697579919345,
+              "affiliation_f1": 0.6912367623267792,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 9.137,
+              "peak_vram_mb": 18.39
+            },
+            "2025": {
+              "vus_pr": 0.7141589120552174,
+              "vus_roc": 0.9095040209778125,
+              "auc_pr": 0.7075565347876303,
+              "auc_roc": 0.8907542248018318,
+              "standard_f1": 0.7388485726423393,
+              "r_based_f1": 0.040251697579919345,
+              "affiliation_f1": 0.6912367623267792,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 9.147,
+              "peak_vram_mb": 18.39
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.6798856573829316,
+            "vus_pr_std_ddof1": 0.04061048267001635,
+            "vus_roc_mean": 0.8947055700123671,
+            "vus_roc_std_ddof1": 0.015672737494192984
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.3865598471814985,
@@ -4213,7 +5858,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 5.63,
-          "peak_vram_mb": 77.96
+          "peak_vram_mb": 77.96,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.3865598471814985,
+              "vus_roc": 0.7895887423989515,
+              "auc_pr": 0.3550697865998287,
+              "auc_roc": 0.7355873816833034,
+              "standard_f1": 0.334955260559535,
+              "r_based_f1": 0.514870464300536,
+              "affiliation_f1": 0.9693535409581764,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 5.63,
+              "peak_vram_mb": 77.96
+            },
+            "1024": {
+              "vus_pr": 0.397929561334069,
+              "vus_roc": 0.8008638520338989,
+              "auc_pr": 0.36335756928961854,
+              "auc_roc": 0.7444333145146811,
+              "standard_f1": 0.33212791446779505,
+              "r_based_f1": 0.5110687613254967,
+              "affiliation_f1": 0.9577528229775946,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 8.193,
+              "peak_vram_mb": 77.93
+            },
+            "2025": {
+              "vus_pr": 0.40886299666827725,
+              "vus_roc": 0.796527561452179,
+              "auc_pr": 0.3724475429077794,
+              "auc_roc": 0.738756445604376,
+              "standard_f1": 0.348532330148794,
+              "r_based_f1": 0.5142114015777743,
+              "affiliation_f1": 0.9699434864493798,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 8.396,
+              "peak_vram_mb": 77.93
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.3977841350612816,
+            "vus_pr_std_ddof1": 0.011152285902809901,
+            "vus_roc_mean": 0.7956600519616766,
+            "vus_roc_std_ddof1": 0.005687394294147782
+          }
         },
         "IForest": {
           "status": "error",
@@ -4444,7 +6136,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 2.41,
-          "peak_vram_mb": 18.19
+          "peak_vram_mb": 18.19,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.026703252301490198,
+              "vus_roc": 0.7214683516588394,
+              "auc_pr": 0.016660242565168598,
+              "auc_roc": 0.6359844744414153,
+              "standard_f1": 0.03554924726929376,
+              "r_based_f1": 0.035598984264366904,
+              "affiliation_f1": 0.6791796905366708,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.41,
+              "peak_vram_mb": 18.19
+            },
+            "1024": {
+              "vus_pr": 0.026703252301490198,
+              "vus_roc": 0.7214683516588394,
+              "auc_pr": 0.016660242565168598,
+              "auc_roc": 0.6359844744414153,
+              "standard_f1": 0.03554924726929376,
+              "r_based_f1": 0.035598984264366904,
+              "affiliation_f1": 0.6791796905366708,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.526,
+              "peak_vram_mb": 18.29
+            },
+            "2025": {
+              "vus_pr": 0.026703252301490198,
+              "vus_roc": 0.7214683516588394,
+              "auc_pr": 0.016660242565168598,
+              "auc_roc": 0.6359844744414153,
+              "standard_f1": 0.03554924726929376,
+              "r_based_f1": 0.035598984264366904,
+              "affiliation_f1": 0.6791796905366708,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 2.51,
+              "peak_vram_mb": 18.29
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.026703252301490194,
+            "vus_pr_std_ddof1": 4.2491873609703695e-18,
+            "vus_roc_mean": 0.7214683516588393,
+            "vus_roc_std_ddof1": 1.3597399555105182e-16
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.9129576412755681,
@@ -4457,7 +6196,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 1.33,
-          "peak_vram_mb": 72.11
+          "peak_vram_mb": 72.11,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.9129576412755681,
+              "vus_roc": 0.9464096273058668,
+              "auc_pr": 0.7633812155212061,
+              "auc_roc": 0.8217879906071788,
+              "standard_f1": 0.8639950925078745,
+              "r_based_f1": 0.745583038869258,
+              "affiliation_f1": 0.9992406861393675,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.33,
+              "peak_vram_mb": 72.11
+            },
+            "1024": {
+              "vus_pr": 0.8979069814829872,
+              "vus_roc": 0.9462256827802601,
+              "auc_pr": 0.7633812155212061,
+              "auc_roc": 0.8217879906071787,
+              "standard_f1": 0.8639950925078745,
+              "r_based_f1": 0.6293436293436294,
+              "affiliation_f1": 0.9985387568444625,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.394,
+              "peak_vram_mb": 72.71
+            },
+            "2025": {
+              "vus_pr": 0.9163366708007781,
+              "vus_roc": 0.9464445990398115,
+              "auc_pr": 0.763381215521206,
+              "auc_roc": 0.8217879906071787,
+              "standard_f1": 0.8639950925078745,
+              "r_based_f1": 0.8940809968847352,
+              "affiliation_f1": 0.9996625396866168,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 1.429,
+              "peak_vram_mb": 72.71
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.9090670978531111,
+            "vus_pr_std_ddof1": 0.009811503869391851,
+            "vus_roc_mean": 0.9463599697086461,
+            "vus_roc_std_ddof1": 0.00011760310325535199
+          }
         },
         "IForest": {
           "status": "error",
@@ -4688,7 +6474,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 14.83,
-          "peak_vram_mb": 18.23
+          "peak_vram_mb": 18.23,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.9899811022389385,
+              "vus_roc": 0.9983980560144299,
+              "auc_pr": 0.9839012928671816,
+              "auc_roc": 0.9952644510017534,
+              "standard_f1": 0.9588335995138363,
+              "r_based_f1": 0.7286801846447776,
+              "affiliation_f1": 0.9998212904487721,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 14.83,
+              "peak_vram_mb": 18.23
+            },
+            "1024": {
+              "vus_pr": 0.9889648891542938,
+              "vus_roc": 0.9983001274677713,
+              "auc_pr": 0.9857079763935583,
+              "auc_roc": 0.9972240498505435,
+              "standard_f1": 0.9711272393268515,
+              "r_based_f1": 0.8402054917452698,
+              "affiliation_f1": 0.9998999775362496,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 14.832,
+              "peak_vram_mb": 18.33
+            },
+            "2025": {
+              "vus_pr": 0.9878850045522592,
+              "vus_roc": 0.9981408191091611,
+              "auc_pr": 0.9844218398505883,
+              "auc_roc": 0.9968495351518959,
+              "standard_f1": 0.9692098054106671,
+              "r_based_f1": 0.8366089302445059,
+              "affiliation_f1": 0.9998951354797089,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 14.846,
+              "peak_vram_mb": 18.33
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.9889436653151639,
+            "vus_pr_std_ddof1": 0.0010482100059320777,
+            "vus_roc_mean": 0.9982796675304542,
+            "vus_roc_std_ddof1": 0.00012983321275519398
+          }
         },
         "LSTMAD": {
           "vus_pr": 0.8546309547292665,
@@ -4701,7 +6534,54 @@
           "metric_backend": "TSB-AD",
           "status": "ok",
           "sec": 28.77,
-          "peak_vram_mb": 74.06
+          "peak_vram_mb": 74.06,
+          "seed_runs": {
+            "42": {
+              "vus_pr": 0.8546309547292665,
+              "vus_roc": 0.9773355668758514,
+              "auc_pr": 0.8258189000816145,
+              "auc_roc": 0.9657351801070198,
+              "standard_f1": 0.7452393542964274,
+              "r_based_f1": 0.503770081231415,
+              "affiliation_f1": 0.9961575100467203,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 28.77,
+              "peak_vram_mb": 74.06
+            },
+            "1024": {
+              "vus_pr": 0.8546309547292665,
+              "vus_roc": 0.9773355668758514,
+              "auc_pr": 0.8258189000816145,
+              "auc_roc": 0.9657351801070198,
+              "standard_f1": 0.7452393542964274,
+              "r_based_f1": 0.503770081231415,
+              "affiliation_f1": 0.9961575100467203,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 28.948,
+              "peak_vram_mb": 74.81
+            },
+            "2025": {
+              "vus_pr": 0.8546309547292665,
+              "vus_roc": 0.9773355668758514,
+              "auc_pr": 0.8258189000816145,
+              "auc_roc": 0.9657351801070198,
+              "standard_f1": 0.7452393542964274,
+              "r_based_f1": 0.503770081231415,
+              "affiliation_f1": 0.9961575100467203,
+              "metric_backend": "TSB-AD",
+              "status": "ok",
+              "sec": 28.939,
+              "peak_vram_mb": 74.81
+            }
+          },
+          "seed_summary": {
+            "vus_pr_mean": 0.8546309547292665,
+            "vus_pr_std_ddof1": 0.0,
+            "vus_roc_mean": 0.9773355668758515,
+            "vus_roc_std_ddof1": 1.3597399555105182e-16
+          }
         },
         "IForest": {
           "status": "error",

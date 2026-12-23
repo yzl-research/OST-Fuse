@@ -60,20 +60,13 @@ def print_main_benchmark(final_stats: dict, summary_tables: dict):
 
 
 def print_family_summary(summary_tables: dict):
-    print("\n[Primary-20 Six-Family Macro Summary & NoEx-15]")
-    models = ["OST_Fuse", "PCA", "CATCH", "PCA_Inductive", "AutoEncoder", "LSTMAD", "CNN", "IForest"]
-    for model in models:
-        fm = summary_tables["fammacro6"][model]
-        nx = summary_tables["noex15"][model]
+    print("\n[Primary-20 Six-Family Macro Summary & NoEx-15 (Table 3: Uniform seed=42)]")
+    ft = summary_tables["primary20_s42_family_table"]
+    for model, fdict in ft.items():
+        fm = fdict["FamMacro-6"]
+        nx = fdict["NoEx-15"]
         print(
             f"{model:18s} FamMacro-6={fm['vus_pr']:.4f}/{fm['vus_roc']:.4f} | "
-            f"NoEx-15={nx['vus_pr']:.4f}/{nx['vus_roc']:.4f}"
-        )
-    for zm, block in summary_tables.get("zscore_controls_all20", {}).items():
-        fm = block["fammacro6"]
-        nx = block["noex15"]
-        print(
-            f"{zm + ' (Z)':18s} FamMacro-6={fm['vus_pr']:.4f}/{fm['vus_roc']:.4f} | "
             f"NoEx-15={nx['vus_pr']:.4f}/{nx['vus_roc']:.4f}"
         )
 
@@ -139,7 +132,7 @@ def print_balanced_69(b69: dict):
             )
 
 
-def print_ablations_and_stiefel(summary_tables: dict, stiefel_ablation: dict, sens: dict, decoupling: dict):
+def print_ablations_and_stiefel(results_dir: Path, summary_tables: dict, b69: dict, stiefel_ablation: dict, sens: dict, decoupling: dict):
     print("\n[Single-Axis Ablations on All-20 (3-seed mean ± s.d., Lean Core)]")
     ab_sum = summary_tables["ablation_summary"]
     ost_pr_3s = ab_sum["OST_Fuse"]["all_20"]["vus_pr"]
@@ -195,9 +188,32 @@ def print_ablations_and_stiefel(summary_tables: dict, stiefel_ablation: dict, se
     assert abs(ost_s42 - sens_def) < 1e-6, "Mismatch between seed=42 ablation Full and sensitivity default!"
     assert abs(ost_s42 - sens_nu1) < 1e-6, "Mismatch between seed=42 ablation Full and sensitivity nu=1.0!"
     assert abs(g_rms_s42 - sens_inf) < 1e-6, "Mismatch between seed=42 Gaussian RMS and sensitivity nu->inf!"
+    # Verify F1 algebraic consistency on Balanced-69 ablations
+    b69_all = b69["ablations_69_3seed"]
+    b69_d4 = b69["ablations_d_ge_4"]
+    for ab in ("OST_Fuse", "ab_UnprojFusion", "ab_GaussianRMS", "ab_FrozenU0", "ab_NoStopGrad"):
+        imp_d3 = (69 * b69_all[ab]["vus_pr"] - 46 * b69_d4[ab]["vus_pr"]) / 23.0
+        ost_d3 = (69 * b69_all["OST_Fuse"]["vus_pr"] - 46 * b69_d4["OST_Fuse"]["vus_pr"]) / 23.0
+        assert abs(imp_d3 - ost_d3) < 1e-5, f"F1 mismatch on D<=3 for {ab}: {imp_d3} vs {ost_d3}"
+    print("  F1 Balanced-69 D>=4 / Ex68 / All-69 consistency verified.")
+
+    # Verify F2 raw 3-seed logs for AutoEncoder & LSTMAD
+    d1_path = results_dir / "primary_20_deep_part1.json"
+    if d1_path.exists():
+        d1 = json.loads(d1_path.read_text(encoding="utf-8"))
+        for m, exp_mean in (("AutoEncoder", 0.4503), ("LSTMAD", 0.4254)):
+            vals = [
+                sum(ds["models"][m]["seed_runs"][s]["vus_pr"] for s in ("42", "1024", "2025")) / 3.0
+                for ds in d1["datasets"].values()
+            ]
+            got = sum(vals) / len(vals)
+            assert abs(got - exp_mean) < 1e-3, f"F2 mismatch for {m}: {got:.4f} vs {exp_mean}"
+            print(f"  F2 {m} 3-seed raw log verified: {got:.4f}")
+
     eff = summary_tables["ost_efficiency_clean"]
     print(
-        f"  Chunked Core Efficiency: {eff['params_mean']} params, "
+        f"  Chunked Core Efficiency: {eff['params_mean']} stored params "
+        f"({eff.get('effective_dof_mean', 20179)} eff. DOF), "
         f"{eff['total_sec_mean']:.2f} s ({eff['train_sec_mean']:.2f}+{eff['infer_sec_mean']:.2f} s), "
         f"{eff['peak_vram_mean_mb']:.1f} MB mean / {eff['peak_vram_max_mb']:.1f} MB max VRAM"
     )
@@ -227,7 +243,7 @@ def main():
     print_main_benchmark(final_stats, summary_tables)
     print_family_summary(summary_tables)
     print_balanced_69(b69)
-    print_ablations_and_stiefel(summary_tables, stiefel_ablation, sens, decoupling)
+    print_ablations_and_stiefel(results_dir, summary_tables, b69, stiefel_ablation, sens, decoupling)
 
 
 if __name__ == "__main__":
