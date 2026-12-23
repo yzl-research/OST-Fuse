@@ -66,6 +66,9 @@ class GlobalOrthonormalSubspace(nn.Module):
             )
         if self.rank > 0:
             if self.trainable_u:
+                # For rectangular real matrices (D > r), PyTorch defaults to
+                # Householder dynamic trivialization (orthogonal_map="householder",
+                # use_trivialization=True).
                 self.basis = orthogonal(nn.Linear(self.rank, self.num_channels, bias=False))
             else:
                 self.register_buffer("basis_frozen", torch.eye(self.num_channels, self.rank))

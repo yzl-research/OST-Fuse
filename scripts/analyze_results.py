@@ -9,54 +9,54 @@ def load_json(results_dir: Path, name: str):
 
 
 def print_main_benchmark(final_stats: dict, summary_tables: dict):
-    print("\n[Primary 20-Series Benchmark (16 Official Models + Z-Score Controls)]")
-    ranks = final_stats["friedman_nemenyi"]["vus_pr"]["avg_ranks"]
-    wil_pr = final_stats["wilcoxon_vs_ost"]["vus_pr"]
-    wil_roc = final_stats["wilcoxon_vs_ost"]["vus_roc"]
-    rows = [(m["vus_pr"], ranks.get(model, 99.0), model, m) for model, m in summary_tables["overall_all20"].items()]
+    print("\n[Primary 20-Series Benchmark (Table 2: Uniform seed=42 + 3-Seed VUS-PR)]")
+    tbl = summary_tables["primary20_s42_table"]
+    rows = [(m["vus_pr"], model, m) for model, m in tbl.items() if not m.get("is_zscore_control")]
     rows.sort(key=lambda x: x[0], reverse=True)
 
     print(
         f"{'Model':20s} {'VUS-PR':>8s} {'Dev-10':>8s} {'Uns-10':>8s} {'VUS-ROC':>8s} "
-        f"{'AUC-PR':>8s} {'Std-F1':>8s} {'Rank':>6s} {'p_raw':>9s} {'p_holm':>9s} {'pROC_adj':>9s}"
+        f"{'AUC-PR':>8s} {'Std-F1':>8s} {'Rank':>6s} {'p_raw':>9s} {'p_holm':>9s} {'3-Seed PR':>16s}"
     )
-    for _, rk, model, m in rows:
-        d10 = summary_tables["dev10"][model]["vus_pr"]
-        u10 = summary_tables["unseen10"][model]["vus_pr"]
-        p_raw, p_holm, p_roc = "---", "---", "---"
-        if model in wil_pr:
-            p_raw = f"{wil_pr[model]['p_raw']:.4g}"
-            p_holm = f"{wil_pr[model]['p_holm']:.4g}"
-            p_roc = f"{wil_roc[model]['p_holm']:.4g}"
+    for _, model, m in rows:
+        rk = f"{m['avg_rank_pr']:.2f}" if m["avg_rank_pr"] is not None else "---"
+        p_raw = f"{m['p_raw_pr']:.4g}" if m["p_raw_pr"] is not None else "---"
+        p_holm = f"{m['p_holm_pr']:.4g}" if m["p_holm_pr"] is not None else "---"
+        if m["vus_pr_3seed"] is not None:
+            sd = m["vus_pr_3seed_std"]
+            pr3 = f"{m['vus_pr_3seed']:.4f}±{sd:.4f}" if sd is not None else f"{m['vus_pr_3seed']:.4f}"
+        else:
+            pr3 = "---"
         print(
-            f"{model:20s} {m['vus_pr']:8.4f} {d10:8.4f} {u10:8.4f} {m['vus_roc']:8.4f} "
-            f"{m['auc_pr']:8.4f} {m['standard_f1']:8.4f} {rk:6.2f} {p_raw:>9s} {p_holm:>9s} {p_roc:>9s}"
+            f"{model:20s} {m['vus_pr']:8.4f} {m['dev10_vus_pr']:8.4f} {m['unseen10_vus_pr']:8.4f} "
+            f"{m['vus_roc']:8.4f} {m['auc_pr']:8.4f} {m['standard_f1']:8.4f} {rk:>6s} "
+            f"{p_raw:>9s} {p_holm:>9s} {pr3:>16s}"
         )
 
-    for zm, block in summary_tables.get("zscore_controls_all20", {}).items():
-        m = block["overall"]
-        t = block["tests_vs_ost"]
+    for zm in ("CNN_ZScore", "LSTMAD_ZScore"):
+        if zm not in tbl:
+            continue
+        m = tbl[zm]
+        sd = m["vus_pr_3seed_std"]
+        pr3 = f"{m['vus_pr_3seed']:.4f}±{sd:.4f}" if sd is not None else f"{m['vus_pr_3seed']:.4f}"
+        p_raw = f"{m['p_raw_pr']:.4f}*" if m["p_raw_pr"] is not None else "---"
         print(
-            f"{zm + ' (Z)':20s} {m['vus_pr']:8.4f} {block['dev10']['vus_pr']:8.4f} "
-            f"{block['unseen10']['vus_pr']:8.4f} {m['vus_roc']:8.4f} {m['auc_pr']:8.4f} "
-            f"{m['standard_f1']:8.4f} {'---':>6s} {t['vus_pr']['p_raw']:9.4f} {'---':>9s} {t['vus_roc']['p_raw']:9.4f}"
+            f"{zm + ' (Z)':20s} {m['vus_pr']:8.4f} {m['dev10_vus_pr']:8.4f} {m['unseen10_vus_pr']:8.4f} "
+            f"{m['vus_roc']:8.4f} {m['auc_pr']:8.4f} {m['standard_f1']:8.4f} {'---':>6s} "
+            f"{p_raw:>9s} {'---':>9s} {pr3:>16s}"
         )
 
-    fn = final_stats["friedman_nemenyi"]["vus_pr"]
+    eq = final_stats["equal_seed_s42"]
+    efn = eq["friedman_vus_pr"]
     print(
-        f"Friedman VUS-PR (N=20, K=16): chi2_F={fn['chi2_F']:.2f}, "
-        f"p={fn['p_value']:.3e}, CD_0.05={fn['nemenyi_cd_005']:.3f}"
+        f"Friedman VUS-PR (seed=42, N=20, K=16): chi2_F={efn['chi2_F']:.2f}, "
+        f"p={efn['p_value']:.3e}, CD_0.05={efn['nemenyi_cd_005']:.3f}"
     )
-
-
-    print("\n[Equal-Seed (seed=42) Primary-20 Check]")
-    eq = final_stats.get("equal_seed_s42")
-    if eq:
-        efn = eq["friedman_vus_pr"]
-        print(
-            f"  OST_Fuse(s=42) PR={eq['ost_vus_pr_s42']:.4f} ROC={eq['ost_vus_roc_s42']:.4f} "
-            f"Rank={efn['avg_ranks']['OST_Fuse']:.2f} | Friedman chi2_F={efn['chi2_F']:.2f}, p={efn['p_value']:.3e}"
-        )
+    fn_mix = final_stats["friedman_nemenyi"]["vus_pr"]
+    print(
+        f"Reference 3-seed mixed Friedman VUS-PR (N=20, K=16): chi2_F={fn_mix['chi2_F']:.2f}, "
+        f"p={fn_mix['p_value']:.3e}, CD_0.05={fn_mix['nemenyi_cd_005']:.3f}"
+    )
 
 
 def print_family_summary(summary_tables: dict):
@@ -162,7 +162,7 @@ def print_ablations_and_stiefel(summary_tables: dict, stiefel_ablation: dict, se
             f"NoEx={v['noex15_vus_pr']:.4f} sinF={v['mean_sin_theta_fro']:.4f} Params={v['mean_params']}"
         )
 
-    print("\n[Calibrator vs Architecture Decoupling (seed=42, vs Lean OST-Fuse)]")
+    print("\n[Calibrator vs Architecture Decoupling (seed=42, vs OST-Fuse)]")
     for name, d in decoupling["summary"].get("decoupling_vs_clean_ost_s42", {}).items():
         npr = "---" if d["native_pr"] is None else f"{d['native_pr']:.4f}"
         print(
@@ -181,14 +181,15 @@ def print_ablations_and_stiefel(summary_tables: dict, stiefel_ablation: dict, se
     sens_nu1 = sum(sens["datasets"][k]["sweeps"]["nu_1.0"]["vus_pr"] for k in ds_keys) / len(ds_keys)
     sens_inf = sum(sens["datasets"][k]["sweeps"]["nu_inf_Gaussian"]["vus_pr"] for k in ds_keys) / len(ds_keys)
     print("\n[Cross-Table Unified Consistency Checks]")
+    print(f"  Table 2 OST-Fuse (s=42)      = {summary_tables['primary20_s42_table']['OST_Fuse']['vus_pr']:.6f}")
     print(f"  Table 2 OST-Fuse (3-seed)    = {t2_ost:.6f}")
     print(f"  Table 5 OST-Fuse (3-seed)    = {ost_pr_3s:.6f}")
     print(f"  Table 6 OST-Fuse (3-seed)    = {t6_ost:.6f}")
     print(f"  Table 5 Full (seed=42)       = {ost_s42:.6f}")
-    print(f"  Table A.12 Default (seed=42) = {sens_def:.6f}")
-    print(f"  Table A.12 nu=1.0 (seed=42)  = {sens_nu1:.6f}")
+    print(f"  Table A.13 Default (seed=42) = {sens_def:.6f}")
+    print(f"  Table A.13 nu=1.0 (seed=42)  = {sens_nu1:.6f}")
     print(f"  Table 5 Gaussian RMS (s=42)  = {g_rms_s42:.6f}")
-    print(f"  Table A.12 nu->inf (s=42)    = {sens_inf:.6f}")
+    print(f"  Table A.13 nu->inf (s=42)    = {sens_inf:.6f}")
     assert abs(t2_ost - ost_pr_3s) < 1e-6, "Mismatch between Table 2 and Table 5 3-seed OST-Fuse!"
     assert abs(t2_ost - t6_ost) < 1e-4, "Mismatch between Table 2 and Table 6 3-seed OST-Fuse!"
     assert abs(ost_s42 - sens_def) < 1e-6, "Mismatch between seed=42 ablation Full and sensitivity default!"
@@ -196,9 +197,14 @@ def print_ablations_and_stiefel(summary_tables: dict, stiefel_ablation: dict, se
     assert abs(g_rms_s42 - sens_inf) < 1e-6, "Mismatch between seed=42 Gaussian RMS and sensitivity nu->inf!"
     eff = summary_tables["ost_efficiency_clean"]
     print(
-        f"  Lean Core Efficiency: {eff['params_mean']} params, "
+        f"  Chunked Core Efficiency: {eff['params_mean']} params, "
         f"{eff['total_sec_mean']:.2f} s ({eff['train_sec_mean']:.2f}+{eff['infer_sec_mean']:.2f} s), "
         f"{eff['peak_vram_mean_mb']:.1f} MB mean / {eff['peak_vram_max_mb']:.1f} MB max VRAM"
+    )
+    print(
+        f"  Unchunked s42 Efficiency: {eff['unchunked_s42_total_sec_mean']:.2f} s "
+        f"({eff['unchunked_s42_train_sec_mean']:.2f}+{eff['unchunked_s42_infer_sec_mean']:.2f} s), "
+        f"{eff['unchunked_s42_peak_vram_mean_mb']:.1f} MB mean / {eff['unchunked_s42_peak_vram_max_mb']:.1f} MB max VRAM"
     )
     print("  ALL CROSS-TABLE CHECKS PASSED")
 

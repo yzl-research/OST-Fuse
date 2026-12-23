@@ -58,8 +58,8 @@ def infer_branch_streams(
     use_amp = device.type == "cuda" and cfg.use_amp
     with torch.no_grad():
         for xb in loader:
-            xb = xb.to(device, non_blocking=use_amp)
-            with torch.amp.autocast(device_type=device.type, enabled=use_amp):
+            xb = xb.to(device, non_blocking=False)
+            with torch.amp.autocast(device_type=device.type, enabled=False):
                 _, p_perp, p_par, (_, _, e_raw) = model(xb)
             perp_chunks.append(p_perp.float().cpu().numpy())
             par_chunks.append(p_par.float().cpu().numpy())
@@ -126,7 +126,7 @@ def score_ost_fuse(
     ds_tr = LazyWindowDataset(tr_src, cfg.window_size, stride=tr_stride)
     loader_tr = DataLoader(ds_tr, batch_size=batch_size, shuffle=True, drop_last=False)
 
-    val_ctx = np.concatenate([tr_norm[-(cfg.window_size - 1) :], hold_norm], axis=0)
+    val_ctx = np.concatenate([tr_src[-(cfg.window_size - 1) :], hold_norm], axis=0)
     ds_va = LazyWindowDataset(val_ctx, cfg.window_size, stride=1)
     loader_va = DataLoader(ds_va, batch_size=256, shuffle=False)
 
@@ -163,14 +163,17 @@ def score_ost_fuse(
         scheduler.step()
 
         model.eval()
-        val_losses = []
+        val_sum = 0.0
+        val_n = 0
         with torch.no_grad():
             for xb in loader_va:
-                xb = xb.to(device, non_blocking=use_amp)
-                with torch.amp.autocast(device_type=device.type, enabled=use_amp):
+                xb = xb.to(device, non_blocking=False)
+                with torch.amp.autocast(device_type=device.type, enabled=False):
                     vloss, _, _, _ = model(xb)
-                val_losses.append(float(vloss.item()))
-        mean_val = float(np.mean(val_losses)) if val_losses else float("inf")
+                bsz = len(xb)
+                val_sum += float(vloss.item()) * bsz
+                val_n += bsz
+        mean_val = val_sum / val_n if val_n > 0 else float("inf")
         if mean_val < best_val:
             best_val = mean_val
             best_state = copy.deepcopy(model.state_dict())

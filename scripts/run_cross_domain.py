@@ -69,9 +69,7 @@ def main():
         )
 
         for bname in args.baselines:
-            score = run_tsbad_detector(
-                bname, train_raw, eval_raw, tr_norm, eval_norm, seed=args.seed
-            )
+            score = run_tsbad_detector(bname, train_raw, eval_raw, seed=args.seed)
             bm = evaluate_metrics(score, eval_y, tsbad_fn=tsbad_get_metrics, sw=sw)
             results.append(
                 {
