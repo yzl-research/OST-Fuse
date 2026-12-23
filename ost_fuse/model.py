@@ -21,6 +21,8 @@ class OSTConfig:
     force_min_rank1: bool = False
     trainable_u: bool = True
     stop_grad_u: bool = True
+    project_temporal: bool = True
+    use_amp: bool = True
     narrow_2layer: bool = False
     channel_chunk_size: int = 512
     batch_size: int = 128
@@ -195,6 +197,7 @@ class OSTFuse(nn.Module):
         heteroscedastic: bool = False,
         trainable_u: bool = True,
         stop_grad_u: bool = True,
+        project_temporal: bool = True,
         narrow_2layer: bool = False,
         force_min_rank1: bool = False,
         channel_chunk_size: int = 512,
@@ -202,6 +205,7 @@ class OSTFuse(nn.Module):
         super().__init__()
         self.heteroscedastic = bool(heteroscedastic)
         self.stop_grad_u = bool(stop_grad_u)
+        self.project_temporal = bool(project_temporal)
         self.subspace = GlobalOrthonormalSubspace(
             num_channels,
             rank_ratio=rank_ratio,
@@ -235,8 +239,11 @@ class OSTFuse(nn.Module):
                 p_par = e_par.abs()
             return loss, torch.zeros_like(p_par), p_par, (e_perp, e_par, e_raw)
 
-        u_proj = basis_u.detach() if self.stop_grad_u else basis_u
-        e_par = (e_raw @ u_proj) @ u_proj.T
+        if self.project_temporal:
+            u_proj = basis_u.detach() if self.stop_grad_u else basis_u
+            e_par = (e_raw @ u_proj) @ u_proj.T
+        else:
+            e_par = e_raw
 
         if self.heteroscedastic:
             s_perp = self.log_var_perp.clamp(-2.0, 3.0)

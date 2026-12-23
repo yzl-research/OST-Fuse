@@ -96,7 +96,7 @@ def run_decoupling_suite(work_dir: str, output_dir: str, seeds: list[int]):
         set_seed(42)
         ae = AutoEncoder(
             batch_size=128,
-            epochs=25,
+            epochs=50,
             lr=1e-3,
             hidden_neurons=[max(32, n_ch), 16, 16, max(32, n_ch)],
         )

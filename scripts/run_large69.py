@@ -86,6 +86,8 @@ def main():
             "AutoEncoder",
             "CNN",
             "LSTMAD",
+            "CNN_ZScore",
+            "LSTMAD_ZScore",
             "USAD",
             "OmniAnomaly",
             "TranAD",
@@ -139,7 +141,7 @@ def main():
                     if device.type == "cuda":
                         torch.cuda.reset_peak_memory_stats(device)
                     t0 = time.perf_counter()
-                    score = run_tsbad_detector(m, train_raw, eval_raw, tr_norm, eval_norm, seed=42)
+                    score = run_tsbad_detector(m, train_raw, eval_raw, seed=42)
                     sec = float(time.perf_counter() - t0)
                     vram = (
                         float(torch.cuda.max_memory_allocated(device) / (1024 * 1024))

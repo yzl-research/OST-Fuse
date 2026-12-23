@@ -87,7 +87,7 @@ All evaluations use strictly causal zero-leakage preprocessing and official TSB-
 - **Balanced Six-Family Macro-Average (`FamMacro-6`)**: OST-Fuse **0.5388 VUS-PR / 0.8857 VUS-ROC** vs. CATCH (`0.4855 / 0.8200`), CNN (Z-score) (`0.4830 / 0.8531`), and PCA (`0.4641 / 0.7757`).
 - **Exathlon-Excluded 15-Series Subset (`NoEx-15`)**: OST-Fuse **0.4650 / 0.8612** vs. CATCH (`0.4658 / 0.8282`), IForest (`0.4153 / 0.8272`), and CNN (Z-score) (`0.3922 / 0.8247`).
 - **Uniform `seed=42` Friedman Test (`N=20, K=16`)**: VUS-PR $\chi^2_F = 77.94, p = 1.662 \times 10^{-10}$; VUS-ROC $\chi^2_F = 98.00, p = 3.121 \times 10^{-14}$; Standard-F1 $\chi^2_F = 91.06, p = 6.290 \times 10^{-13}$.
-- **Compute Footprint**: `20,220` mean params; default chunked-channel mode (`channel_chunk_size=512`): `9.11 s` (`7.48 + 1.63 s`, `65x` faster than CATCH), **`90.7 MB` mean / `145.8 MB` max peak VRAM** (`seed=42` VUS-PR `0.5978` vs. `0.5977` unchunked); unchunked fast mode: `5.35 s` (`4.05 + 1.30 s`, `111x` faster than CATCH), `462.1 MB` mean / `934.6 MB` max peak VRAM. Z-score controls: `CNN (Z-score)` `6.76 s` (`21.8 / 23.1 MB` VRAM; 3-seed `6.47 s`), `LSTMAD (Z-score)` `12.20 s` (`76.0 / 90.6 MB` VRAM; 3-seed `12.72 s`).
+- **Compute Footprint**: `20,220` mean params; default chunked-channel mode (`channel_chunk_size=512`): `9.11 s` (`7.48 + 1.63 s`, `65x` faster than CATCH), **`90.7 MB` mean / `145.8 MB` max peak VRAM** (`seed=42` VUS-PR `0.5978` vs. `0.5977` unchunked); unchunked fast mode (`seed=42`): `5.06 s` (`3.85 + 1.21 s`, `118x` faster than CATCH), `462.1 MB` mean / `934.5 MB` max peak VRAM (3-seed mean: `5.35 s`). Inference complexity is $O(D L_{\mathrm{h}} d_m + D d_m^2 + Dr)$ ($O(D^2)$ under proportional rank $r = \lfloor 0.25 D \rfloor$). Z-score controls: `CNN (Z-score)` `6.76 s` (`21.8 / 23.1 MB` VRAM; 3-seed `6.47 s`), `LSTMAD (Z-score)` `12.20 s` (`76.0 / 90.6 MB` VRAM; 3-seed `12.72 s`).
 
 ### 2. Deduplicated Balanced-69 Benchmark (All 17 / 17 TSB-AD-M Domain Families)
 
@@ -96,7 +96,7 @@ All evaluations use strictly causal zero-leakage preprocessing and official TSB-
 
 | Model | $N_{\mathrm{ok}}$ | VUS-PR | FamMacro-17 PR | VUS-ROC | FamMacro-17 ROC | Rank (PR / ROC) | $p$ (PR / ROC) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **OST-Fuse (lean, 3-seed)** | **69/69** | 0.3542 | **0.3294** | **0.7572** | **0.7864** | **3.84 / 3.45** | --- |
+| **OST-Fuse (3-seed)** | **69/69** | 0.3542 | **0.3294** | **0.7572** | **0.7864** | **3.84 / 3.45** | --- |
 | Inductive PCA | 69/69 | 0.3201 | 0.2769 | 0.7111 | 0.7284 | 4.46 / 4.62 | 0.4130 / **0.0045** |
 | CNN (verbatim) | 69/69 | 0.3142 | 0.2688 | 0.7370 | 0.7424 | 3.96 / 3.96 | 0.6388 / 0.6595 |
 | LSTMAD (verbatim) | 69/69 | 0.2994 | 0.2530 | 0.6917 | 0.6813 | 4.51 / 4.68 | 0.4130 / 0.0770 |
@@ -113,17 +113,18 @@ All evaluations use strictly causal zero-leakage preprocessing and official TSB-
 
 *† Ranks from Z-score-substituted 9-inductive Friedman test (OST-Fuse: 3.88 / 3.55). \* Unadjusted two-sided Wilcoxon $p_{\mathrm{raw}}$ vs. OST-Fuse. Overall vs. CNN (Z-score): OST-Fuse wins `37/0/32` series. On $D \ge 3$ (53/69), OST-Fuse scores `0.3967 / 0.7644` vs. CNN (Z-score) `0.3865 / 0.7374`; on $D \ge 4$ (46/69), `0.3222 / 0.7372` vs. `0.3109 / 0.7065`. Compute footprint: `21,392` mean params; default chunked-channel mode (`channel_chunk_size=512`): `17.26 s` mean runtime, **`84.3 MB` mean / `247.7 MB` max peak VRAM**; unchunked fast mode: `11.47 s`, `268.6 MB` mean / `1,218.0 MB` max peak VRAM.*
 
-### 3. 3-Seed Ablations on Primary-20 & Balanced-69
+### 3. 3-Seed Ablations on Primary-20 & Balanced-69 (`float64` Calibration & Retrained Unprojected Controls)
 
 - **Primary-20 (`0.5969 ± 0.0013`)**:
-  - Optional add-ons confirm redundancy: `+ rFFT` (`0.5979 ± 0.0042`, `p = 0.8695`, `3.2x` higher s.d.), `+ Hetero. NLL` (`0.5967 ± 0.0012`, `p = 0.2024`).
-  - Core components: `Unproj. Temporal` (`0.4865 ± 0.0088`, `p = 0.0053`), `Temporal Only` (`0.5268 ± 0.0024`, `p = 0.0446`), `Unproj. Dual Fusion` (`0.5786 ± 0.0027`, `p = 0.0602`), `Gaussian RMS` (`0.5214 ± 0.0082`), `Frozen PCA` (`0.5498 ± 0.0032`, `Ex19 Med: 0.5335` vs. `0.5716`), `w/o Stop-Grad` (`0.5965 ± 0.0021`, `||sinTheta||_F: 0.4522` vs. `0.3507`).
+  - Optional add-ons: `+ rFFT` (`0.5979 ± 0.0042`, `p = 0.8695`, `3.2x` higher s.d.), `+ Hetero. NLL` (`0.5967 ± 0.0012`, `p = 0.2024`).
+  - Core components: `Unproj. Temporal (retrained)` (`0.4866 ± 0.0029`, `p = 0.0053`), `Temporal Only` (`0.5268 ± 0.0024`, `p = 0.0446`), `Unproj. Dual Fusion (retrained)` (`0.5794 ± 0.0022`, `p = 0.2753`), `Gaussian RMS (float64)` (`0.5651 ± 0.0069`, `p = 0.8408`), `Frozen PCA` (`0.5498 ± 0.0032`, `Ex19 Med: 0.5335` vs. `0.5716`), `w/o Stop-Grad` (`0.5965 ± 0.0021`, `||sinTheta||_F: 0.4522` vs. `0.3507`).
 - **Balanced-69 (`0.3542 ± 0.0015`; `Ex68 = 0.3460`; `D >= 4 = 0.3222`)**:
-  - `Unproj. Temporal`: `0.3161 ± 0.0024` (`p = 0.0223`; `Ex68: p = 0.0223`).
+  - `Unproj. Temporal (retrained)`: `0.3167 ± 0.0009` (`p = 0.0689`; `Ex68: 0.3079`).
   - `Temporal Only`: `0.3160 ± 0.0018` (`p = 0.0057`; `Ex68: p = 0.0057`).
   - `Subspace Only` (`D >= 4`): `0.2712 ± 0.0012` (`VUS-ROC: 0.6929` vs. `0.7372`, `p_ROC = 0.0313`).
-  - `Gaussian RMS`: `0.3224 ± 0.0004` (`Ex68: 0.3268`, preventing collapse on `SMAP_5` and `SMAP_23`).
+  - `Gaussian RMS (float64)`: `0.3390 ± 0.0008` (`Ex68: 0.3307`; Cauchy prevents collapses on `SMAP_23`, `GECCO_1`, and `MSL_13`).
   - `Frozen PCA`: `0.3392 ± 0.0014` (`D >= 4: 0.2997`).
+  - `Unproj. Dual Fusion (retrained)`: `0.3538 ± 0.0015` (`p = 0.3129`; `D >= 4: 0.3215`).
   - `Forced r=1` (no $D \le 3$ bypass): `0.3525 ± 0.0023` (`MITDB: 0.1813` vs. `0.2240` with natural $r=0$ bypass).
 
 ## License

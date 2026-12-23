@@ -2,6 +2,8 @@ import numpy as np
 
 
 def compute_val_stats_2d(tr_mat: np.ndarray, va_mat: np.ndarray):
+    tr_mat = np.asarray(tr_mat, dtype=np.float64)
+    va_mat = np.asarray(va_mat, dtype=np.float64)
     med = np.median(va_mat, axis=0, keepdims=True)
     iqr_tr = np.percentile(tr_mat, 75, axis=0, keepdims=True) - np.percentile(tr_mat, 25, axis=0, keepdims=True)
     iqr_va = np.percentile(va_mat, 75, axis=0, keepdims=True) - np.percentile(va_mat, 25, axis=0, keepdims=True)
@@ -11,6 +13,8 @@ def compute_val_stats_2d(tr_mat: np.ndarray, va_mat: np.ndarray):
 
 
 def compute_val_stats_1d(tr_vec: np.ndarray, va_vec: np.ndarray):
+    tr_vec = np.asarray(tr_vec, dtype=np.float64)
+    va_vec = np.asarray(va_vec, dtype=np.float64)
     med = float(np.median(va_vec))
     iqr_tr = float(np.percentile(tr_vec, 75) - np.percentile(tr_vec, 25))
     iqr_va = float(np.percentile(va_vec, 75) - np.percentile(va_vec, 25))
@@ -20,10 +24,14 @@ def compute_val_stats_1d(tr_vec: np.ndarray, va_vec: np.ndarray):
 
 
 def reduce_channels(mat: np.ndarray, p: float = 2.0) -> np.ndarray:
+    mat = np.asarray(mat, dtype=np.float64)
     return (np.mean(mat ** p, axis=1)) ** (1.0 / p)
 
 
 def calibrate_2d_stream(tr_mat: np.ndarray, va_mat: np.ndarray, te_mat: np.ndarray) -> np.ndarray:
+    tr_mat = np.asarray(tr_mat, dtype=np.float64)
+    va_mat = np.asarray(va_mat, dtype=np.float64)
+    te_mat = np.asarray(te_mat, dtype=np.float64)
     med, scale = compute_val_stats_2d(tr_mat, va_mat)
     r_tr = reduce_channels(np.maximum(0.0, (tr_mat - med) / scale), 2.0)
     r_va = reduce_channels(np.maximum(0.0, (va_mat - med) / scale), 2.0)
@@ -33,11 +41,15 @@ def calibrate_2d_stream(tr_mat: np.ndarray, va_mat: np.ndarray, te_mat: np.ndarr
 
 
 def calibrate_1d_stream(tr_vec: np.ndarray, va_vec: np.ndarray, te_vec: np.ndarray) -> np.ndarray:
+    tr_vec = np.asarray(tr_vec, dtype=np.float64)
+    va_vec = np.asarray(va_vec, dtype=np.float64)
+    te_vec = np.asarray(te_vec, dtype=np.float64)
     med, scale = compute_val_stats_1d(tr_vec, va_vec)
     return np.maximum(0.0, (te_vec - med) / scale)
 
 
 def log_damped_single(z_val: np.ndarray, nu: float = 1.0) -> np.ndarray:
+    z_val = np.asarray(z_val, dtype=np.float64)
     if np.isinf(nu):
         return 0.5 * (z_val ** 2)
     return 0.5 * (nu + 1.0) * np.log1p((z_val ** 2) / nu)

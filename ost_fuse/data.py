@@ -84,6 +84,13 @@ def prepare_chronological_splits(train_raw: np.ndarray, eval_raw: np.ndarray):
     return tr_arr, hold_arr, tr_norm, hold_norm, eval_norm
 
 
+def fit_full_train_zscore(train_raw: np.ndarray, eval_raw: np.ndarray):
+    scaler = StandardScaler().fit(train_raw)
+    tr_z = np.nan_to_num(scaler.transform(train_raw).astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
+    ev_z = np.nan_to_num(scaler.transform(eval_raw).astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
+    return tr_z, ev_z
+
+
 def select_primary_20(extract_dir: str):
     by_family = {}
     for base, _, names in os.walk(extract_dir):
@@ -229,7 +236,15 @@ def load_balanced_69(extract_dir: str, manifest_path: str):
     import json
 
     manifest = json.loads(open(manifest_path, "r", encoding="utf-8").read())
-    entries = manifest["series"] if isinstance(manifest, dict) and "series" in manifest else manifest
+    if isinstance(manifest, dict):
+        if "entries" in manifest:
+            entries = manifest["entries"]
+        elif "series" in manifest:
+            entries = manifest["series"]
+        else:
+            raise ValueError(f"Unsupported manifest keys in {manifest_path}: {list(manifest.keys())}")
+    else:
+        entries = manifest
     path_map = {}
     for base, _, names in os.walk(extract_dir):
         for name in names:

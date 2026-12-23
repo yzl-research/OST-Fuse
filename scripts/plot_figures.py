@@ -192,37 +192,42 @@ def _draw_cd_panel(ax, avg_ranks: dict, cd: float, title: str, left_elbow: float
 
 def plot_fig1_architecture(out_dir: Path) -> None:
     apply_style()
-    fig, ax = plt.subplots(figsize=(14.2, 5.4))
+    fig, ax = plt.subplots(figsize=(14.4, 5.65))
     ax.set_xlim(-0.012, 1.032)
-    ax.set_ylim(0.02, 0.96)
+    ax.set_ylim(0.02, 1.015)
     ax.axis("off")
 
-    ax.add_patch(FancyBboxPatch((0.180, 0.555), 0.486, 0.375, boxstyle="round,pad=0.01,rounding_size=0.02", facecolor="#F7FAFD", edgecolor=OI["blue"], linewidth=1.1, linestyle="--", zorder=1))
-    ax.add_patch(FancyBboxPatch((0.180, 0.045), 0.486, 0.395, boxstyle="round,pad=0.01,rounding_size=0.02", facecolor="#FEF9F5", edgecolor=OI["vermillion"], linewidth=1.1, linestyle="--", zorder=1))
-    ax.text(0.423, 0.910, "Branch 1: Global Stiefel Orthogonal Subspace ($\\mathcal{S}^\\perp$)", ha="center", va="center", fontsize=10.4, fontweight="bold", color=OI["blue"], zorder=4)
-    ax.text(0.194, 0.418, "Branch 2: Causal Dilated Temporal Predictor ($\\mathcal{S}$)", ha="left", va="center", fontsize=10.0, fontweight="bold", color=OI["vermillion"], zorder=4)
+    # Stage separator: Training (MSE) vs. Inference (Calibration + Cauchy Fusion)
+    ax.plot([0.674, 0.674], [0.035, 0.99], color="#666666", linewidth=1.2, linestyle=":", zorder=2)
+    ax.text(0.340, 0.972, "Training & Residual Extraction  (Homoscedastic MSE, FP16 AMP / FP32)", ha="center", va="center", fontsize=9.8, fontweight="bold", color="#333333", bbox=dict(boxstyle="round,pad=0.22", facecolor="#F4F5F7", edgecolor="#BBBBBB", lw=0.9), zorder=5)
+    ax.text(0.848, 0.972, "Inference Calibration  (float64, Frozen Stats)", ha="center", va="center", fontsize=9.6, fontweight="bold", color="#005F45", bbox=dict(boxstyle="round,pad=0.22", facecolor="#EAF7F2", edgecolor=OI["green"], lw=0.9), zorder=5)
+
+    ax.add_patch(FancyBboxPatch((0.180, 0.555), 0.484, 0.370, boxstyle="round,pad=0.01,rounding_size=0.02", facecolor="#F7FAFD", edgecolor=OI["blue"], linewidth=1.1, linestyle="--", zorder=1))
+    ax.add_patch(FancyBboxPatch((0.180, 0.045), 0.484, 0.395, boxstyle="round,pad=0.01,rounding_size=0.02", facecolor="#FEF9F5", edgecolor=OI["vermillion"], linewidth=1.1, linestyle="--", zorder=1))
+    ax.text(0.422, 0.905, "Branch 1: Stiefel Orthogonal Subspace ($\\mathcal{S}^\\perp$)", ha="center", va="center", fontsize=10.2, fontweight="bold", color=OI["blue"], zorder=4)
+    ax.text(0.194, 0.418, "Branch 2: Causal Dilated Temporal Predictor ($\\mathcal{S}$)", ha="left", va="center", fontsize=9.9, fontweight="bold", color=OI["vermillion"], zorder=4)
 
     draw_box(ax, 0.010, 0.330, 0.138, 0.320, "Input Window", "$W_t \\in \\mathbb{R}^{L \\times D}$\n$L = 100$ (causal pad)\nTrain-only z-score\n($X_{\\mathrm{tr}}^{(0)}$ fit)", OI["light_gray"], "#444444", title_size=10.2, body_size=8.6)
-    draw_box(ax, 0.198, 0.614, 0.212, 0.250, "Global Stiefel Basis", "$U \\in \\mathrm{St}(D, r),\\; U^\\top U = I_r$\n$r = \\min(D{-}1,\\lfloor 0.25D\\rfloor)$\n($r{=}0$ bypass if $D{\\leq}3$); eigh init", OI["light_blue"], OI["blue"], OI["blue"], title_size=10.0, body_size=8.4)
-    draw_box(ax, 0.440, 0.614, 0.212, 0.250, "Off-Manifold Residual", "$e_\\perp(t) = (I_D - U U^\\top)(x_t - \\mu)$\nStrictly lies in $\\mathcal{S}^\\perp$\nCross-channel deviations", OI["light_blue"], OI["blue"], OI["blue"], title_size=10.0, body_size=8.4)
-    draw_box(ax, 0.198, 0.074, 0.224, 0.305, "Causal Dilated Conv", "Center $H_t = W_{t,1:L-1} - \\mu_{\\mathrm{win}}(t)$\n3-Layer Conv1d ($d{=}1,3,9$, RF$=53$)\nMLP($64{\\to}64{\\to}1$); weight-shared\n$\\rightarrow$ Residual $e_{\\mathrm{raw}}(t)$", OI["light_orange"], OI["vermillion"], OI["vermillion"], title_size=10.0, body_size=8.3)
-    draw_box(ax, 0.450, 0.092, 0.202, 0.274, "In-Manifold Projection", "$e_\\parallel(t) = U_{\\mathrm{det}} U_{\\mathrm{det}}^\\top e_{\\mathrm{raw}}(t)$\nStop-grad $U_{\\mathrm{det}}$ isolates $U$\nStrictly lies in $\\mathcal{S}$", OI["light_orange"], OI["vermillion"], OI["vermillion"], title_size=10.0, body_size=8.4)
-    draw_box(ax, 0.184, 0.468, 0.292, 0.056, "Direct Sum $\\mathbb{R}^D = \\mathcal{S} \\oplus \\mathcal{S}^\\perp$:  $\\langle e_\\perp(t), e_\\parallel(t) \\rangle \\equiv 0$", "", OI["light_purple"], OI["purple"], "#6E1E4F", lw=1.25, title_size=9.1)
-    draw_box(ax, 0.692, 0.588, 0.144, 0.288, "Subspace Calib.", "Residual $|e_\\perp(t)|$\nReLU + $\\ell_2$ pooling\nTrain/Val IQR\n$\\rightarrow \\tilde{z}_\\perp(t)$", OI["light_green"], OI["green"], "#005F45", title_size=10.0, body_size=8.6)
-    draw_box(ax, 0.692, 0.102, 0.144, 0.288, "Temporal Calib.", "Residual $|e_\\parallel(t)|$\nReLU + $\\ell_2$ pooling\nTrain/Val IQR\n$\\rightarrow \\tilde{z}_\\parallel(t)$", OI["light_green"], OI["green"], "#005F45", title_size=10.0, body_size=8.6)
-    draw_box(ax, 0.858, 0.268, 0.154, 0.448, "Log-Energy\nFusion", "Student-$t$ ($\\nu = 1$):\n\n$S_{\\mathrm{OST}}(t) = \\log(1 + \\tilde{z}_{\\perp}^{\\,2})$\n$+\\; \\log(1 + \\tilde{z}_{\\parallel}^{\\,2})$\n\nMSE train; spike-safe", "#FFF7E2", OI["orange"], "#945600", lw=1.7, title_size=10.2, body_size=8.0)
+    draw_box(ax, 0.198, 0.614, 0.210, 0.245, "Stiefel Basis", "$U \\in \\mathrm{St}(D, r),\\; U^\\top U = I_r$\n$r = \\min(D{-}1,\\lfloor 0.25D\\rfloor)$\n($r{=}0$ bypass if $D{\\leq}3$)", OI["light_blue"], OI["blue"], OI["blue"], title_size=10.0, body_size=8.4)
+    draw_box(ax, 0.438, 0.614, 0.212, 0.245, "Off-Manifold Residual", "$e_\\perp(t) = (I_D - U U^\\top)(x_t - \\mu)$\nLies in $\\mathcal{S}^\\perp$\nCross-channel error", OI["light_blue"], OI["blue"], OI["blue"], title_size=10.0, body_size=8.4)
+    draw_box(ax, 0.198, 0.074, 0.222, 0.305, "Causal Dilated Conv", "Center $H_t, x_t^{\\mathrm{c}}$ by $\\mu_{\\mathrm{win}}(t)$\n3-Layer Conv1d ($d{=}1,3,9$, RF$=53$)\nMLP($64{\\to}64{\\to}1$); weight-shared\n$\\rightarrow$ Residual $e_{\\mathrm{raw}}(t)$", OI["light_orange"], OI["vermillion"], OI["vermillion"], title_size=10.0, body_size=8.2)
+    draw_box(ax, 0.448, 0.092, 0.202, 0.274, "In-Manifold Proj.", "$e_\\parallel(t) = U_{\\mathrm{det}} U_{\\mathrm{det}}^\\top e_{\\mathrm{raw}}(t)$\nStop-grad $U_{\\mathrm{det}}$ isolates $U$\nLies in $\\mathcal{S}$", OI["light_orange"], OI["vermillion"], OI["vermillion"], title_size=10.0, body_size=8.4)
+    draw_box(ax, 0.184, 0.468, 0.292, 0.056, "Direct Sum $\\mathbb{R}^D = \\mathcal{S} \\oplus \\mathcal{S}^\\perp$:  $\\langle e_\\perp(t), e_\\parallel(t) \\rangle = 0$ (exact)", "", OI["light_purple"], OI["purple"], "#6E1E4F", lw=1.25, title_size=8.9)
+    draw_box(ax, 0.694, 0.588, 0.144, 0.288, "Subspace Calib.", "Residual $|e_\\perp(t)|$\nReLU + $\\ell_2$ pooling\nTrain/Val IQR\n$\\rightarrow \\tilde{z}_\\perp(t)$", OI["light_green"], OI["green"], "#005F45", title_size=10.0, body_size=8.6)
+    draw_box(ax, 0.694, 0.102, 0.144, 0.288, "Temporal Calib.", "Residual $|e_\\parallel(t)|$\nReLU + $\\ell_2$ pooling\nTrain/Val IQR\n$\\rightarrow \\tilde{z}_\\parallel(t)$", OI["light_green"], OI["green"], "#005F45", title_size=10.0, body_size=8.6)
+    draw_box(ax, 0.860, 0.268, 0.152, 0.448, "Log-Energy\nFusion", "Cauchy ($\\nu = 1$):\n\n$S_{\\mathrm{OST}}(t) = \\log(1 + \\tilde{z}_{\\perp}^{\\,2})$\n$+\\; \\log(1 + \\tilde{z}_{\\parallel}^{\\,2})$\n\nfloat64; spike-safe", "#FFF7E2", OI["orange"], "#945600", lw=1.7, title_size=10.2, body_size=8.0)
 
     draw_arrow(ax, (0.148, 0.555), (0.198, 0.740), color=OI["blue"], rad=-0.12)
     draw_arrow(ax, (0.148, 0.425), (0.198, 0.235), color=OI["vermillion"], rad=0.12)
-    draw_arrow(ax, (0.410, 0.740), (0.440, 0.740), color=OI["blue"])
-    draw_arrow(ax, (0.422, 0.230), (0.450, 0.230), color=OI["vermillion"])
+    draw_arrow(ax, (0.408, 0.740), (0.438, 0.740), color=OI["blue"])
+    draw_arrow(ax, (0.420, 0.230), (0.448, 0.230), color=OI["vermillion"])
     ax.plot([0.398, 0.398, 0.525, 0.525], [0.603, 0.578, 0.578, 0.384], color=OI["purple"], linewidth=1.5, zorder=5)
     draw_arrow(ax, (0.525, 0.398), (0.525, 0.376), color=OI["purple"], rad=0.0, lw=1.5)
-    ax.text(0.598, 0.496, "$U_{\\mathrm{det}}$ (stop-grad)", ha="center", va="center", fontsize=8.6, fontweight="bold", color=OI["purple"], bbox=dict(boxstyle="round,pad=0.20", facecolor="white", edgecolor=OI["purple"], lw=0.9), zorder=6)
-    draw_arrow(ax, (0.652, 0.740), (0.692, 0.732), color=OI["blue"])
-    draw_arrow(ax, (0.652, 0.230), (0.692, 0.246), color=OI["vermillion"])
-    draw_arrow(ax, (0.836, 0.710), (0.858, 0.560), color=OI["green"], rad=-0.08)
-    draw_arrow(ax, (0.836, 0.270), (0.858, 0.425), color=OI["green"], rad=0.08)
+    ax.text(0.596, 0.496, "$U_{\\mathrm{det}}$ (stop-grad)", ha="center", va="center", fontsize=8.5, fontweight="bold", color=OI["purple"], bbox=dict(boxstyle="round,pad=0.20", facecolor="white", edgecolor=OI["purple"], lw=0.9), zorder=6)
+    draw_arrow(ax, (0.650, 0.740), (0.694, 0.732), color=OI["blue"])
+    draw_arrow(ax, (0.650, 0.230), (0.694, 0.246), color=OI["vermillion"])
+    draw_arrow(ax, (0.838, 0.710), (0.860, 0.560), color=OI["green"], rad=-0.08)
+    draw_arrow(ax, (0.838, 0.270), (0.860, 0.425), color=OI["green"], rad=0.08)
     save_both(fig, out_dir, "fig1_architecture")
 
 
@@ -289,7 +294,7 @@ def plot_fig2_sota_and_cd(final_stats: dict, summary_tables: dict, out_dir: Path
     save_both(fig, out_dir, "fig2_sota_comparison_and_cd")
 
 
-def plot_fig3_ablation(summary_tables: dict, pca_fix: dict, stiefel_ablation: dict, out_dir: Path) -> None:
+def plot_fig4_ablation(summary_tables: dict, pca_fix: dict, stiefel_ablation: dict, out_dir: Path) -> None:
     apply_style()
     ab = summary_tables["ablation_summary"]
     ost_pr = ab["OST_Fuse"]["all_20"]["vus_pr"]
@@ -354,7 +359,7 @@ def plot_fig3_ablation(summary_tables: dict, pca_fix: dict, stiefel_ablation: di
     ax2.set_title("(b) 3-Seed Stiefel Adaptation & Stop-Gradient", loc="left", pad=10)
     ax2.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
     fig.subplots_adjust(left=0.22)
-    save_both(fig, out_dir, "fig3_ablation_delta", pad_inches=0.18)
+    save_both(fig, out_dir, "fig4_ablation_delta", pad_inches=0.18)
 
 
 def _extract_spans(label: np.ndarray):
@@ -364,7 +369,7 @@ def _extract_spans(label: np.ndarray):
     return list(zip(starts.tolist(), ends.tolist()))
 
 
-def plot_fig4_case_studies(traces_json: dict, out_dir: Path) -> None:
+def plot_fig7_case_studies(traces_json: dict, out_dir: Path) -> None:
     apply_style()
     traces = traces_json["datasets"] if "datasets" in traces_json else traces_json
     case_specs = [
@@ -397,10 +402,10 @@ def plot_fig4_case_studies(traces_json: dict, out_dir: Path) -> None:
     labels.append("Ground-truth anomaly span")
     fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.99), ncol=4, frameon=True, facecolor="white", edgecolor="#DDDDDD")
     fig.subplots_adjust(top=0.90, hspace=0.45)
-    save_both(fig, out_dir, "fig4_orthogonal_case_studies")
+    save_both(fig, out_dir, "fig7_orthogonal_case_studies")
 
 
-def plot_fig5_efficiency(summary_tables: dict, out_dir: Path) -> None:
+def plot_fig6_efficiency(summary_tables: dict, out_dir: Path) -> None:
     apply_style()
     # Uniform seed=42 All-20 VUS-PR, runtime (s), and max peak GPU VRAM (MB)
     # across all 16 official models + 2 train-only Z-score controls
@@ -502,10 +507,10 @@ def plot_fig5_efficiency(summary_tables: dict, out_dir: Path) -> None:
         columnspacing=2.6, handletextpad=1.6,
         frameon=False, fontsize=7.8,
     )
-    save_both(fig, out_dir, "fig5_efficiency_pareto")
+    save_both(fig, out_dir, "fig6_efficiency_pareto")
 
 
-def plot_fig6_sensitivity(sens: dict, out_dir: Path) -> None:
+def plot_fig5_sensitivity(sens: dict, out_dir: Path) -> None:
     apply_style()
     ds_dict = sens["datasets"]
     ds_order = list(ds_dict.keys())
@@ -554,7 +559,7 @@ def plot_fig6_sensitivity(sens: dict, out_dir: Path) -> None:
             elif idx_p == 3 and xi == 3:
                 dx_off, dy_off, ha_off, va_off = -5, -7, "right", "top"
             elif idx_p == 3 and xi == 4:
-                dx_off, dy_off, ha_off, va_off = 0, -13, "center", "top"
+                dx_off, dy_off, ha_off, va_off = 0, 6, "center", "bottom"
             else:
                 dx_off, dy_off, ha_off, va_off = 0, 7, "center", "bottom"
             ax.annotate(f"{yi:.3f}", xy=(xi, yi), xytext=(dx_off, dy_off), textcoords="offset points", ha=ha_off, va=va_off, fontsize=7.5, fontweight="bold" if is_def else "normal", color=OI["vermillion"] if is_def else OI["blue"], bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.95), arrowprops=arrow_kw, zorder=6)
@@ -567,14 +572,17 @@ def plot_fig6_sensitivity(sens: dict, out_dir: Path) -> None:
             ax.set_ylabel("Mean VUS-PR")
         ax.set_title(title, loc="left", pad=6)
         ax.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
+        span_all = float(max(y_all) - min(y_all))
+        box_x, box_ha = (0.97, "right") if idx_p == 0 else (0.03, "left")
+        ax.text(box_x, 0.05, f"All-20 span: $\\Delta={span_all:.3f}$", transform=ax.transAxes, ha=box_ha, fontsize=7.0, color="#444444", bbox=dict(boxstyle="round,pad=0.16", fc="white", ec="#CCCCCC", alpha=0.92), zorder=7)
     handles, labels = axes.ravel()[0].get_legend_handles_labels()
     handles.append(Line2D([0], [0], marker="*", color="w", markerfacecolor=OI["vermillion"], markeredgecolor="#111111", markersize=11, label="Default (*)"))
     labels.append("Default (*)")
     fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.96), ncol=4, frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=8.4)
-    save_both(fig, out_dir, "fig6_sensitivity")
+    save_both(fig, out_dir, "fig5_sensitivity")
 
 
-def plot_fig7_balanced69(b69: dict, out_dir: Path) -> None:
+def plot_fig3_balanced69(b69: dict, out_dir: Path) -> None:
     apply_style()
     official_9 = sorted(list(b69["complete_models"]), key=lambda m: b69["overall"][m]["vus_pr"], reverse=True)
     controls_2 = sorted(["CNN_ZScore", "LSTMAD_ZScore"], key=lambda m: b69["overall"][m]["vus_pr"], reverse=True)
@@ -625,7 +633,7 @@ def plot_fig7_balanced69(b69: dict, out_dir: Path) -> None:
     mant, exp = f"{fr['p_value']:.2e}".split("e")
     title_b = f"(b) Friedman-Nemenyi CD ($N=69, k=9$, Z-score controls)\n$\\chi^2_F={fr['chi2_F']:.2f},\\; p={mant}\\times 10^{{{int(exp)}}}$"
     _draw_cd_panel(ax2, fr["avg_ranks"], float(fr["nemenyi_cd_005"]), title_b, left_elbow=1.85, right_elbow=7.25)
-    save_both(fig, out_dir, "fig7_cross_domain_generalization")
+    save_both(fig, out_dir, "fig3_balanced69_generalization")
 
 
 def main():
@@ -650,11 +658,11 @@ def main():
     b69 = json.loads((res_dir / "balanced_69_summary.json").read_text(encoding="utf-8"))
 
     plot_fig2_sota_and_cd(final_stats, summary_tables, out_dir)
-    plot_fig3_ablation(summary_tables, pca_fix, stiefel_ablation, out_dir)
-    plot_fig4_case_studies(traces, out_dir)
-    plot_fig5_efficiency(summary_tables, out_dir)
-    plot_fig6_sensitivity(sens, out_dir)
-    plot_fig7_balanced69(b69, out_dir)
+    plot_fig3_balanced69(b69, out_dir)
+    plot_fig4_ablation(summary_tables, pca_fix, stiefel_ablation, out_dir)
+    plot_fig5_sensitivity(sens, out_dir)
+    plot_fig6_efficiency(summary_tables, out_dir)
+    plot_fig7_case_studies(traces, out_dir)
     print(f"Generated all 7 figure pairs in {out_dir}")
 
 

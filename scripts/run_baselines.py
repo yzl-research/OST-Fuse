@@ -12,7 +12,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from ost_fuse.data import ensure_tsbad_m, prepare_chronological_splits, select_primary_20
+from ost_fuse.data import ensure_tsbad_m, fit_full_train_zscore, select_primary_20
 from ost_fuse.metrics import compute_official_sw, evaluate_metrics
 from ost_fuse.model import set_seed
 
@@ -27,42 +27,50 @@ except Exception:
 
 
 TRANSDUCTIVE_ALGOS = {"PCA", "IForest", "KNN", "RobustPCA"}
+ZSCORE_CONTROLS = {"CNN_ZScore": "CNN", "LSTMAD_ZScore": "LSTMAD"}
 
 
 def run_tsbad_detector(
     name: str,
     train_raw: np.ndarray,
     eval_raw: np.ndarray,
-    tr_norm: np.ndarray,
-    eval_norm: np.ndarray,
     seed: int = 42,
 ):
-    n_ch = tr_norm.shape[1]
+    n_ch = train_raw.shape[1]
     n_comp = max(1, min(n_ch - 1, int(n_ch * 0.25))) if n_ch > 1 else 1
     set_seed(seed)
 
     if name == "PCA_Inductive":
         if PyOD_PCA is None:
             raise ImportError("pyod is required for PCA_Inductive.")
+        tr_z, ev_z = fit_full_train_zscore(train_raw, eval_raw)
         clf = PyOD_PCA(n_components=n_comp)
-        clf.fit(tr_norm)
+        clf.fit(tr_z)
         return np.nan_to_num(
-            np.asarray(clf.decision_function(eval_norm), dtype=np.float64), nan=0.0
+            np.asarray(clf.decision_function(ev_z), dtype=np.float64), nan=0.0
         )
+
+    if name in ZSCORE_CONTROLS:
+        base_name = ZSCORE_CONTROLS[name]
+        tr_z, ev_z = fit_full_train_zscore(train_raw, eval_raw)
+        hp = dict(Optimal_Multi_algo_HP_dict.get(base_name, {}))
+        score = run_Semisupervise_AD(base_name, tr_z, ev_z, **hp)
+        return np.nan_to_num(np.asarray(score, dtype=np.float64).reshape(-1), nan=0.0)
 
     hp = dict(Optimal_Multi_algo_HP_dict.get(name, {}))
     if name in TRANSDUCTIVE_ALGOS:
-        score = run_Unsupervise_AD(name, eval_raw, **hp)
-    elif name in ("CNN", "LSTMAD"):
-        score = run_Semisupervise_AD(name, train_raw, eval_raw, **hp)
+        score = run_Unsupervise_AD(name, eval_raw.astype(np.float64), **hp)
     else:
-        score = run_Semisupervise_AD(name, tr_norm, eval_norm, **hp)
+        # All official semi-supervised TSB-AD baselines receive 100% of train_raw verbatim.
+        score = run_Semisupervise_AD(
+            name, train_raw.astype(np.float64), eval_raw.astype(np.float64), **hp
+        )
     return np.nan_to_num(np.asarray(score, dtype=np.float64).reshape(-1), nan=0.0)
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Run official TSB-AD baselines and integer-rank PyOD PCA_Inductive on primary 20 series."
+        description="Run official TSB-AD baselines, Z-score controls, and integer-rank PyOD PCA_Inductive on primary 20 series."
     )
     parser.add_argument("--work-dir", default="./data_cache")
     parser.add_argument("--output-dir", default="./results")
@@ -79,6 +87,8 @@ def main():
             "AutoEncoder",
             "CNN",
             "LSTMAD",
+            "CNN_ZScore",
+            "LSTMAD_ZScore",
             "USAD",
             "OmniAnomaly",
             "TranAD",
@@ -96,15 +106,12 @@ def main():
 
     records = []
     for split_group, fam, tag, fname, train_raw, eval_raw, eval_y in datasets:
-        _, _, tr_norm, _, eval_norm = prepare_chronological_splits(train_raw, eval_raw)
         sw = compute_official_sw(train_raw)
         for model_name in args.models:
             if device.type == "cuda":
                 torch.cuda.reset_peak_memory_stats(device)
             t0 = time.perf_counter()
-            score = run_tsbad_detector(
-                model_name, train_raw, eval_raw, tr_norm, eval_norm, seed=args.seed
-            )
+            score = run_tsbad_detector(model_name, train_raw, eval_raw, seed=args.seed)
             runtime = float(time.perf_counter() - t0)
             vram = (
                 float(torch.cuda.max_memory_allocated(device) / (1024 * 1024))

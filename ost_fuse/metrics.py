@@ -32,7 +32,18 @@ def compute_official_sw(train_arr: np.ndarray, default_sw: int = 50) -> int:
         return int(default_sw)
 
 
-def evaluate_metrics(score: np.ndarray, label: np.ndarray, tsbad_fn=None, sw: int = 50) -> dict:
+def evaluate_metrics(
+    score: np.ndarray,
+    label: np.ndarray,
+    tsbad_fn=None,
+    sw: int = 50,
+    allow_fallback: bool = False,
+) -> dict:
+    if tsbad_fn is None and not allow_fallback:
+        raise ImportError(
+            "TSB_AD.evaluation.metrics.get_metrics is required for official VUS-PR/Affiliation-F1 "
+            "evaluation; pass allow_fallback=True for approximate offline checks."
+        )
     score = np.nan_to_num(np.asarray(score, dtype=np.float64).reshape(-1), nan=0.0, posinf=1e6, neginf=-1e6)
     label = (np.asarray(label).reshape(-1) > 0).astype(np.int32)
     auc_pr = float(average_precision_score(label, score)) if 0 < label.sum() < len(label) else 0.0
@@ -46,6 +57,7 @@ def evaluate_metrics(score: np.ndarray, label: np.ndarray, tsbad_fn=None, sw: in
         "standard_f1": best_f1,
         "r_based_f1": best_f1,
         "affiliation_f1": best_f1,
+        "metric_backend": "fallback_approx",
     }
     if tsbad_fn is not None:
         sig = inspect.signature(tsbad_fn)
@@ -56,6 +68,7 @@ def evaluate_metrics(score: np.ndarray, label: np.ndarray, tsbad_fn=None, sw: in
             kwargs["pred"] = None
         res = tsbad_fn(score, label, **kwargs)
         if isinstance(res, dict):
+            out["metric_backend"] = "TSB-AD"
             mapping = (
                 ("VUS-PR", "vus_pr"),
                 ("VUS-ROC", "vus_roc"),
