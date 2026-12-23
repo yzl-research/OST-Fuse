@@ -46,7 +46,57 @@ def pca_channel_residual_matrix(tr_norm: np.ndarray, target_norm: np.ndarray, n_
     return np.abs(diff - (diff @ u) @ u.T)
 
 
-def run_decoupling_suite(work_dir: str, output_dir: str, seeds: list[int]):
+def measure_orthogonality_amp_vs_fp32(tr_norm: np.ndarray, hold_norm: np.ndarray, eval_norm: np.ndarray, device: torch.device) -> dict:
+    """Compare max |cos(e_perp, e_par)| and |dot| between FP16 AMP and strict FP32 evaluation."""
+    results = {}
+    for label, amp_eval in (("fp32_eval", False), ("fp16_amp_eval", True)):
+        if amp_eval and device.type != "cuda":
+            results[label] = {"status": "skipped_no_cuda"}
+            continue
+        cfg = OSTConfig(seed=42)
+        set_seed(42)
+        model = OSTFuse(window_size=cfg.window_size, num_channels=tr_norm.shape[1]).to(device)
+        initialize_global_eigh(model, tr_norm)
+        model.eval()
+        max_cos, max_dot = 0.0, 0.0
+        with torch.no_grad():
+            for i in range(0, len(eval_norm) - cfg.window_size + 1, 256):
+                batch = np.stack([eval_norm[j : j + cfg.window_size] for j in range(i, min(i + 256, len(eval_norm) - cfg.window_size + 1))])
+                xb = torch.from_numpy(batch).to(device)
+                with torch.amp.autocast(device_type=device.type, enabled=amp_eval):
+                    _, e_perp, e_par, _ = model(xb)
+                ep = e_perp.double()
+                ea = e_par.double()
+                dots = (ep * ea).sum(dim=1).abs()
+                norms = (ep.norm(dim=1) * ea.norm(dim=1)).clamp_min(1e-12)
+                max_dot = max(max_dot, float(dots.max().item()))
+                max_cos = max(max_cos, float((dots / norms).max().item()))
+        results[label] = {"max_abs_dot": max_dot, "max_abs_cos": max_cos}
+    return results
+
+
+def diagnose_smap5_ulp(z_perp_peak: float = 399976.5, z_par_val: float = 0.9165) -> dict:
+    """Compare IEEE-754 float32 vs float64 quadratic fusion around an extreme spike."""
+    zp32 = np.float32(0.5) * (np.float32(z_perp_peak) ** 2)
+    za32 = np.float32(0.5) * (np.float32(z_par_val) ** 2)
+    ulp32 = float(np.spacing(zp32))
+    zp64 = 0.5 * (float(z_perp_peak) ** 2)
+    za64 = 0.5 * (float(z_par_val) ** 2)
+    return {
+        "z_perp_sq_half_f32": float(zp32),
+        "ulp_f32": ulp32,
+        "swallowed_in_f32": bool(np.float32(zp32 + za32) == zp32),
+        "delta_preserved_f64": float((zp64 + za64) - zp64),
+    }
+
+
+def run_decoupling_suite(
+    work_dir: str,
+    output_dir: str,
+    seeds: list[int],
+    measure_ortho: bool = False,
+    smap5_ulp: bool = False,
+):
     extract_dir = ensure_tsbad_m(work_dir)
     datasets = select_primary_20(extract_dir)
     os.makedirs(output_dir, exist_ok=True)
@@ -57,6 +107,8 @@ def run_decoupling_suite(work_dir: str, output_dir: str, seeds: list[int]):
         "pca_inductive_decoupling": [],
         "naive_fusion": [],
         "stiefel_controls": [],
+        "ortho_amp_vs_fp32": [],
+        "smap5_ulp_diagnostic": diagnose_smap5_ulp() if smap5_ulp else None,
     }
 
     for _, _, tag, _, train_raw, eval_raw, eval_y in datasets:
@@ -114,6 +166,36 @@ def run_decoupling_suite(work_dir: str, output_dir: str, seeds: list[int]):
         )
         summary["naive_fusion"].append({"tag": tag, "pair": "PCA2D+AE", "metrics": m_naive_ae})
 
+        # Additional Table 8 decoupling baselines (standalone + naive PCA2D fusion)
+        try:
+            from TSB_AD.HP_list import Optimal_Multi_algo_HP_dict
+            from TSB_AD.model_wrapper import run_Semisupervise_AD
+
+            for bname in ("LSTMAD", "CNN", "USAD"):
+                set_seed(42)
+                hp = dict(Optimal_Multi_algo_HP_dict.get(bname, {}))
+                s_tr_b = np.asarray(run_Semisupervise_AD(bname, tr_norm, tr_norm[::cal_stride], **hp), dtype=np.float64).reshape(-1)
+                s_va_b = np.asarray(run_Semisupervise_AD(bname, tr_norm, val_ctx, **hp), dtype=np.float64).reshape(-1)
+                s_te_b = np.asarray(run_Semisupervise_AD(bname, tr_norm, eval_norm, **hp), dtype=np.float64).reshape(-1)
+                z_b = calibrate_1d_stream(s_tr_b, s_va_b, s_te_b)
+                summary["naive_fusion"].append(
+                    {
+                        "tag": tag,
+                        "pair": f"{bname}_1D_Cal",
+                        "metrics": evaluate_metrics(z_b, eval_y, tsbad_fn=tsbad_get_metrics, sw=sw),
+                    }
+                )
+                if bname in ("CNN", "LSTMAD"):
+                    m_nf = evaluate_metrics(log_damped_fusion(z_2d, z_b, nu=1.0), eval_y, tsbad_fn=tsbad_get_metrics, sw=sw)
+                    summary["naive_fusion"].append({"tag": tag, "pair": f"PCA2D+{bname}", "metrics": m_nf})
+        except Exception:
+            pass
+
+        if measure_ortho:
+            summary["ortho_amp_vs_fp32"].append(
+                {"tag": tag, **measure_orthogonality_amp_vs_fp32(tr_norm, hold_norm, eval_norm, device)}
+            )
+
         # 3. 3-seed Stiefel adaptation, frozen-U0, and stop-gradient controls
         variants = [
             ("OST_Fuse", dict(trainable_u=True, stop_grad_u=True, heteroscedastic=False)),
@@ -155,5 +237,21 @@ if __name__ == "__main__":
     parser.add_argument("--work-dir", default="./data_cache")
     parser.add_argument("--output-dir", default="./results")
     parser.add_argument("--seeds", nargs="+", type=int, default=[42, 1024, 2025])
+    parser.add_argument(
+        "--measure-ortho",
+        action="store_true",
+        help="Measure FP16 AMP vs strict FP32 orthogonality residuals across Primary-20.",
+    )
+    parser.add_argument(
+        "--smap5-ulp",
+        action="store_true",
+        help="Record IEEE-754 float32 vs float64 quadratic fusion ULP diagnostics for SMAP_5.",
+    )
     args = parser.parse_args()
-    run_decoupling_suite(args.work_dir, args.output_dir, args.seeds)
+    run_decoupling_suite(
+        args.work_dir,
+        args.output_dir,
+        args.seeds,
+        measure_ortho=args.measure_ortho,
+        smap5_ulp=args.smap5_ulp,
+    )

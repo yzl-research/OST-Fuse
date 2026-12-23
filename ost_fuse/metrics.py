@@ -1,3 +1,5 @@
+"""Evaluation metric wrappers around official TSB-AD surface and F1 metrics."""
+
 import inspect
 
 import numpy as np
@@ -5,6 +7,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 
 def best_f1_no_pa(score: np.ndarray, label: np.ndarray) -> float:
+    """Compute best point-wise F1 without point adjustment over a quantile grid."""
     label = (label > 0).astype(np.int32)
     if label.sum() == 0 or label.sum() == len(label):
         return 0.0
@@ -24,6 +27,7 @@ def best_f1_no_pa(score: np.ndarray, label: np.ndarray) -> float:
 
 
 def compute_official_sw(train_arr: np.ndarray, default_sw: int = 50) -> int:
+    """Estimate the TSB-AD sliding window length from the training split."""
     try:
         from TSB_AD.utils.slidingWindows import find_length_rank
 
@@ -39,6 +43,7 @@ def evaluate_metrics(
     sw: int = 50,
     allow_fallback: bool = False,
 ) -> dict:
+    """Evaluate anomaly scores with TSB-AD metrics (requires tsbad_fn unless allow_fallback=True)."""
     if tsbad_fn is None and not allow_fallback:
         raise ImportError(
             "TSB_AD.evaluation.metrics.get_metrics is required for official VUS-PR/Affiliation-F1 "

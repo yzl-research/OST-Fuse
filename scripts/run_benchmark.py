@@ -247,7 +247,14 @@ def score_ost_fuse(
     }
 
 
-def run_benchmark(work_dir: str, output_dir: str, seeds: list[int], run_ablations: bool = True):
+def run_benchmark(
+    work_dir: str,
+    output_dir: str,
+    seeds: list[int],
+    run_ablations: bool = True,
+    channel_chunk_size: int = 512,
+    export_case_traces: bool = False,
+):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     extract_dir = ensure_tsbad_m(work_dir)
     datasets = select_primary_20(extract_dir)
@@ -277,8 +284,17 @@ def run_benchmark(work_dir: str, output_dir: str, seeds: list[int], run_ablation
         sw = compute_official_sw(train_raw)
         z_mah = static_mahalanobis_stream(tr_norm, hold_norm, eval_norm) if run_ablations else None
         for seed in seeds:
-            cfg = OSTConfig(seed=seed)
+            cfg = OSTConfig(seed=seed, channel_chunk_size=channel_chunk_size)
             out = score_ost_fuse(tr_norm, hold_norm, eval_norm, cfg, device)
+            if export_case_traces and seed == 42 and tag in ("SMAP", "Daphnet", "SMD_2"):
+                trace_path = os.path.join(output_dir, f"case_trace_{tag}_s42.npz")
+                np.savez_compressed(
+                    trace_path,
+                    z_perp=out["z_perp"],
+                    z_par=out["z_par"],
+                    score=out["score"],
+                    label=eval_y,
+                )
             metrics = evaluate_metrics(out["score"], eval_y, tsbad_fn=tsbad_get_metrics, sw=sw)
             records.append(
                 {
@@ -385,5 +401,23 @@ if __name__ == "__main__":
     parser.add_argument("--output-dir", default="./results", help="Directory to write JSON outputs.")
     parser.add_argument("--seeds", nargs="+", type=int, default=[42, 1024, 2025], help="Random seeds for OST-Fuse.")
     parser.add_argument("--no-ablations", action="store_true", help="Skip ablation configurations.")
+    parser.add_argument(
+        "--channel-chunk-size",
+        type=int,
+        default=512,
+        help="Channel chunk size for temporal conv execution (512 default; 0 for unchunked mode).",
+    )
+    parser.add_argument(
+        "--export-case-traces",
+        action="store_true",
+        help="Export seed=42 calibrated branch traces for SMAP, Daphnet, and SMD_2 (Fig. 7).",
+    )
     args = parser.parse_args()
-    run_benchmark(args.work_dir, args.output_dir, args.seeds, run_ablations=not args.no_ablations)
+    run_benchmark(
+        args.work_dir,
+        args.output_dir,
+        args.seeds,
+        run_ablations=not args.no_ablations,
+        channel_chunk_size=args.channel_chunk_size,
+        export_case_traces=args.export_case_traces,
+    )

@@ -50,8 +50,21 @@ def run_tsbad_detector(
             np.asarray(clf.decision_function(ev_z), dtype=np.float64), nan=0.0
         )
 
-    if name in ZSCORE_CONTROLS:
-        base_name = ZSCORE_CONTROLS[name]
+    if name == "CATCH":
+        try:
+            from CATCH import CATCH as CATCHModel  # noqa: F401
+        except Exception as exc:
+            raise ImportError(
+                "Official CATCH repository is required to run the CATCH baseline "
+                "(https://github.com/decisionintelligence/CATCH)."
+            ) from exc
+        tr_z, ev_z = fit_full_train_zscore(train_raw, eval_raw)
+        hp = dict(Optimal_Multi_algo_HP_dict.get("CATCH", {}))
+        score = run_Semisupervise_AD("CATCH", tr_z, ev_z, **hp)
+        return np.nan_to_num(np.asarray(score, dtype=np.float64).reshape(-1), nan=0.0)
+
+    if name in ZSCORE_CONTROLS or name.endswith("_ZScore"):
+        base_name = ZSCORE_CONTROLS.get(name, name[:-7])
         tr_z, ev_z = fit_full_train_zscore(train_raw, eval_raw)
         hp = dict(Optimal_Multi_algo_HP_dict.get(base_name, {}))
         score = run_Semisupervise_AD(base_name, tr_z, ev_z, **hp)
@@ -97,7 +110,24 @@ def main():
             "AnomalyTransformer",
         ],
     )
+    parser.add_argument(
+        "--zscore-controls",
+        nargs="*",
+        default=[],
+        help="Additional deep baseline names to evaluate with train-only Z-score (e.g. AutoEncoder USAD TranAD FITS TimesNet OmniAnomaly).",
+    )
+    parser.add_argument(
+        "--include-catch",
+        action="store_true",
+        help="Include the official CATCH baseline when installed in the Python environment.",
+    )
     args = parser.parse_args()
+    for extra_m in args.zscore_controls:
+        ctrl_name = extra_m if extra_m.endswith("_ZScore") else f"{extra_m}_ZScore"
+        if ctrl_name not in args.models:
+            args.models.append(ctrl_name)
+    if args.include_catch and "CATCH" not in args.models:
+        args.models.append("CATCH")
 
     extract_dir = ensure_tsbad_m(args.work_dir)
     datasets = select_primary_20(extract_dir)

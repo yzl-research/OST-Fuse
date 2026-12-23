@@ -1,3 +1,5 @@
+"""OST-Fuse: compact orthogonal subspace-temporal reference baseline for MTSAD."""
+
 from .calibration import (
     calibrate_1d_stream,
     calibrate_2d_stream,

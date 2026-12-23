@@ -1,7 +1,10 @@
+"""Two-stage float64 train/validation IQR calibration and log-energy score fusion."""
+
 import numpy as np
 
 
 def compute_val_stats_2d(tr_mat: np.ndarray, va_mat: np.ndarray):
+    """Return validation median and floored combined train/val IQR per channel."""
     tr_mat = np.asarray(tr_mat, dtype=np.float64)
     va_mat = np.asarray(va_mat, dtype=np.float64)
     med = np.median(va_mat, axis=0, keepdims=True)
@@ -13,6 +16,7 @@ def compute_val_stats_2d(tr_mat: np.ndarray, va_mat: np.ndarray):
 
 
 def compute_val_stats_1d(tr_vec: np.ndarray, va_vec: np.ndarray):
+    """Return validation median and floored combined IQR / 90th-percentile scale."""
     tr_vec = np.asarray(tr_vec, dtype=np.float64)
     va_vec = np.asarray(va_vec, dtype=np.float64)
     med = float(np.median(va_vec))
@@ -24,11 +28,13 @@ def compute_val_stats_1d(tr_vec: np.ndarray, va_vec: np.ndarray):
 
 
 def reduce_channels(mat: np.ndarray, p: float = 2.0) -> np.ndarray:
+    """Pool non-negative channel scores using the normalized L_p mean."""
     mat = np.asarray(mat, dtype=np.float64)
     return (np.mean(mat ** p, axis=1)) ** (1.0 / p)
 
 
 def calibrate_2d_stream(tr_mat: np.ndarray, va_mat: np.ndarray, te_mat: np.ndarray) -> np.ndarray:
+    """Apply Stage-1 channel standardization, ReLU, L2 pooling, and Stage-2 scaling."""
     tr_mat = np.asarray(tr_mat, dtype=np.float64)
     va_mat = np.asarray(va_mat, dtype=np.float64)
     te_mat = np.asarray(te_mat, dtype=np.float64)
@@ -41,6 +47,7 @@ def calibrate_2d_stream(tr_mat: np.ndarray, va_mat: np.ndarray, te_mat: np.ndarr
 
 
 def calibrate_1d_stream(tr_vec: np.ndarray, va_vec: np.ndarray, te_vec: np.ndarray) -> np.ndarray:
+    """Standardize a 1D score stream using frozen train/validation statistics."""
     tr_vec = np.asarray(tr_vec, dtype=np.float64)
     va_vec = np.asarray(va_vec, dtype=np.float64)
     te_vec = np.asarray(te_vec, dtype=np.float64)
@@ -49,6 +56,7 @@ def calibrate_1d_stream(tr_vec: np.ndarray, va_vec: np.ndarray, te_vec: np.ndarr
 
 
 def log_damped_single(z_val: np.ndarray, nu: float = 1.0) -> np.ndarray:
+    """Apply Student-t negative log-density damping (quadratic energy when nu is inf)."""
     z_val = np.asarray(z_val, dtype=np.float64)
     if np.isinf(nu):
         return 0.5 * (z_val ** 2)
@@ -56,4 +64,5 @@ def log_damped_single(z_val: np.ndarray, nu: float = 1.0) -> np.ndarray:
 
 
 def log_damped_fusion(z_perp: np.ndarray, z_par: np.ndarray, nu: float = 1.0) -> np.ndarray:
+    """Sum damped spatial and temporal branch energies in float64 precision."""
     return log_damped_single(z_perp, nu) + log_damped_single(z_par, nu)

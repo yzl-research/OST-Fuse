@@ -1,3 +1,5 @@
+"""TSB-AD-M dataset download, chronological preprocessing, and subset loaders."""
+
 import os
 import re
 import urllib.request
@@ -10,22 +12,9 @@ from sklearn.preprocessing import StandardScaler
 from torch.utils.data import Dataset
 
 
-CROSS11_FILES = {
-    "CATSv2": "138_CATSv2_id_1_Sensor_tr_16568_1st_16668.csv",
-    "CreditCard": "137_CreditCard_id_1_Finance_tr_500_1st_541.csv",
-    "GECCO": "173_GECCO_id_1_Sensor_tr_16165_1st_16265.csv",
-    "GHL": "032_GHL_id_1_Sensor_tr_50000_1st_65001.csv",
-    "Genesis": "001_Genesis_id_1_Sensor_tr_4055_1st_15538.csv",
-    "LTDB": "079_LTDB_id_1_Medical_tr_3618_1st_3718.csv",
-    "MITDB": "019_MITDB_id_1_Medical_tr_37500_1st_103211.csv",
-    "OPPORTUNITY": "129_OPPORTUNITY_id_1_HumanActivity_tr_1801_1st_1901.csv",
-    "PSM": "115_PSM_id_1_Facility_tr_50000_1st_129872.csv",
-    "SVDB": "084_SVDB_id_1_Medical_tr_12973_1st_13073.csv",
-    "TAO": "116_TAO_id_1_Environment_tr_500_1st_3.csv",
-}
-
-
 class LazyWindowDataset(Dataset):
+    """On-demand sliding-window PyTorch Dataset over a contiguous float32 series."""
+
     def __init__(self, series: np.ndarray, window_size: int, stride: int = 1):
         self.series = torch.from_numpy(np.ascontiguousarray(series, dtype=np.float32))
         self.window_size = int(window_size)
@@ -41,11 +30,13 @@ class LazyWindowDataset(Dataset):
 
 
 def causal_pad(arr: np.ndarray, window_size: int) -> np.ndarray:
+    """Left-pad a sequence with (window_size - 1) copies of its first frame."""
     pad = np.repeat(arr[:1], window_size - 1, axis=0)
     return np.concatenate([pad, arr], axis=0)
 
 
 def parse_tsbad_filename(fname: str):
+    """Extract (family, split_index) from a standard TSB-AD-M CSV filename."""
     match = re.search(r"_tr_(\d+)_1st_(\d+)\.csv$", fname)
     if not match:
         return None
@@ -56,6 +47,7 @@ def parse_tsbad_filename(fname: str):
 
 
 def ensure_tsbad_m(work_dir: str) -> str:
+    """Download and extract TSB-AD-M.zip into work_dir if not already present."""
     zip_path = os.path.join(work_dir, "TSB-AD-M.zip")
     extract_dir = os.path.join(work_dir, "TSB-AD-M")
     url = "https://www.thedatum.org/datasets/TSB-AD-M.zip"
@@ -75,6 +67,7 @@ def ensure_tsbad_m(work_dir: str) -> str:
 
 
 def prepare_chronological_splits(train_raw: np.ndarray, eval_raw: np.ndarray):
+    """Split training data chronologically 80/20 and fit Z-score strictly on the 80% prefix."""
     split_idx = int(0.8 * len(train_raw))
     tr_arr, hold_arr = train_raw[:split_idx], train_raw[split_idx:]
     scaler = StandardScaler().fit(tr_arr)
@@ -85,6 +78,7 @@ def prepare_chronological_splits(train_raw: np.ndarray, eval_raw: np.ndarray):
 
 
 def fit_full_train_zscore(train_raw: np.ndarray, eval_raw: np.ndarray):
+    """Fit StandardScaler on 100% of train_raw and transform train and test arrays."""
     scaler = StandardScaler().fit(train_raw)
     tr_z = np.nan_to_num(scaler.transform(train_raw).astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
     ev_z = np.nan_to_num(scaler.transform(eval_raw).astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
@@ -92,6 +86,7 @@ def fit_full_train_zscore(train_raw: np.ndarray, eval_raw: np.ndarray):
 
 
 def select_primary_20(extract_dir: str):
+    """Load the 20 primary TSB-AD-M benchmark series grouped into Dev-10 and Unseen-10."""
     by_family = {}
     for base, _, names in os.walk(extract_dir):
         for name in sorted(names):
@@ -215,24 +210,8 @@ def select_primary_20(extract_dir: str):
     return final_list
 
 
-def load_cross_11(extract_dir: str):
-    wanted = set(CROSS11_FILES.values())
-    path_map = {}
-    for base, _, names in os.walk(extract_dir):
-        for name in names:
-            if name in wanted:
-                path_map[name] = os.path.join(base, name)
-    records = []
-    for fam, fname in CROSS11_FILES.items():
-        fpath = path_map[fname]
-        _, split_idx = parse_tsbad_filename(fname)
-        arr = pd.read_csv(fpath).dropna().values.astype(np.float32)
-        x_all, y_all = arr[:, :-1], (arr[:, -1] > 0).astype(np.int32)
-        records.append(("cross_11", fam, fam, fname, x_all[:split_idx], x_all[split_idx:], y_all[split_idx:]))
-    return records
-
-
 def load_balanced_69(extract_dir: str, manifest_path: str):
+    """Load all 69 deduplicated TSB-AD-M series specified in balanced_69_manifest.json."""
     import json
 
     manifest = json.loads(open(manifest_path, "r", encoding="utf-8").read())

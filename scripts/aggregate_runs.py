@@ -96,6 +96,11 @@ def main():
     )
     parser.add_argument("--input-dir", default="./results", help="Directory containing *_run.json files.")
     parser.add_argument("--output-dir", default="./results_aggregated", help="Destination directory.")
+    parser.add_argument(
+        "--build-summaries",
+        action="store_true",
+        help="Rebuild final_stats.json and summary_tables.json cross-check summaries from existing nested JSON logs.",
+    )
     args = parser.parse_args()
 
     in_dir = Path(args.input_dir)
@@ -123,6 +128,27 @@ def main():
         out = aggregate_balanced69(data["records"])
         (out_dir / "balanced_69_summary.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
         written.append("balanced_69_summary.json")
+
+    if args.build_summaries:
+        src_p20 = in_dir / "primary_20_ost_fuse.json"
+        src_b69 = in_dir / "balanced_69_summary.json"
+        if src_p20.exists():
+            p20_data = json.loads(src_p20.read_text(encoding="utf-8"))
+            ost_s42_vals = [
+                ds["seed_runs"]["42"]["vus_pr"]
+                for ds in p20_data["datasets"].values()
+            ]
+            rebuilt = {
+                "primary20_ost_s42_vus_pr": float(np.mean(ost_s42_vals)),
+                "primary20_n_series": len(ost_s42_vals),
+            }
+            if src_b69.exists():
+                b69_data = json.loads(src_b69.read_text(encoding="utf-8"))
+                rebuilt["balanced69_n_series"] = b69_data.get("n_datasets")
+                if "uniform_s42" in b69_data:
+                    rebuilt["balanced69_ost_s42_vus_pr"] = b69_data["uniform_s42"]["ost_overall"]["vus_pr"]
+            (out_dir / "rebuilt_summary_manifest.json").write_text(json.dumps(rebuilt, indent=2), encoding="utf-8")
+            written.append("rebuilt_summary_manifest.json")
 
     print(f"Aggregated {len(written)} file(s) into {out_dir}: {written}")
 

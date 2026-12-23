@@ -110,6 +110,17 @@ def print_balanced_69(b69: dict):
         f"Friedman VUS-PR (N=69, K=9 verbatim): chi2_F={fr_pr['chi2_F']:.2f}, p={fr_pr['p_value']:.3e}, "
         f"CD_0.05={fr_pr['nemenyi_cd_005']:.3f}"
     )
+    if "uniform_s42" in b69:
+        u = b69["uniform_s42"]
+        uo, ufm = u["ost_overall"], u["ost_fammacro17"]
+        print(
+            f"Balanced-69 OST-Fuse (seed=42, symmetric): PR={uo['vus_pr']:.4f} (Fam17={ufm['vus_pr']:.4f}) "
+            f"ROC={uo['vus_roc']:.4f} (Fam17={ufm['vus_roc']:.4f}) AP={uo['auc_pr']:.4f} F1={uo['standard_f1']:.4f}"
+        )
+        ufr = u["friedman_official_9"]["vus_pr"]
+        ufr_z = u["friedman_zscore_substituted_9"]["vus_pr"]
+        print(f"Symmetric seed=42 Friedman Official-9 PR: chi2_F={ufr['chi2_f']:.2f}, p={ufr['p_value']:.3e}")
+        print(f"Symmetric seed=42 Friedman ZScore-9 PR:   chi2_F={ufr_z['chi2_f']:.2f}, p={ufr_z['p_value']:.3e}")
     if "friedman_zscore_substituted_9" in b69:
         z9 = b69["friedman_zscore_substituted_9"]["vus_pr"]
         print(
@@ -133,7 +144,7 @@ def print_balanced_69(b69: dict):
 
 
 def print_ablations_and_stiefel(results_dir: Path, summary_tables: dict, b69: dict, stiefel_ablation: dict, sens: dict, decoupling: dict):
-    print("\n[Single-Axis Ablations on All-20 (3-seed mean ± s.d., Lean Core)]")
+    print("\n[Single-Axis Ablations on All-20 (3-seed mean ± s.d., Core Model)]")
     ab_sum = summary_tables["ablation_summary"]
     ost_pr_3s = ab_sum["OST_Fuse"]["all_20"]["vus_pr"]
     for name, block in ab_sum.items():
@@ -188,16 +199,16 @@ def print_ablations_and_stiefel(results_dir: Path, summary_tables: dict, b69: di
     assert abs(ost_s42 - sens_def) < 1e-6, "Mismatch between seed=42 ablation Full and sensitivity default!"
     assert abs(ost_s42 - sens_nu1) < 1e-6, "Mismatch between seed=42 ablation Full and sensitivity nu=1.0!"
     assert abs(g_rms_s42 - sens_inf) < 1e-6, "Mismatch between seed=42 Gaussian RMS and sensitivity nu->inf!"
-    # Verify F1 algebraic consistency on Balanced-69 ablations
+    # Check Balanced-69 subset algebraic consistency
     b69_all = b69["ablations_69_3seed"]
     b69_d4 = b69["ablations_d_ge_4"]
     for ab in ("OST_Fuse", "ab_UnprojFusion", "ab_GaussianRMS", "ab_FrozenU0", "ab_NoStopGrad"):
         imp_d3 = (69 * b69_all[ab]["vus_pr"] - 46 * b69_d4[ab]["vus_pr"]) / 23.0
         ost_d3 = (69 * b69_all["OST_Fuse"]["vus_pr"] - 46 * b69_d4["OST_Fuse"]["vus_pr"]) / 23.0
-        assert abs(imp_d3 - ost_d3) < 1e-5, f"F1 mismatch on D<=3 for {ab}: {imp_d3} vs {ost_d3}"
-    print("  F1 Balanced-69 D>=4 / Ex68 / All-69 consistency verified.")
+        assert abs(imp_d3 - ost_d3) < 1e-5, f"D<=3 consistency mismatch for {ab}: {imp_d3} vs {ost_d3}"
+    print("  Balanced-69 D>=4 / Ex68 / All-69 subset consistency verified.")
 
-    # Verify F2 raw 3-seed logs for AutoEncoder & LSTMAD
+    # Check 3-seed baseline raw logs for AutoEncoder & LSTMAD
     d1_path = results_dir / "primary_20_deep_part1.json"
     if d1_path.exists():
         d1 = json.loads(d1_path.read_text(encoding="utf-8"))
@@ -207,8 +218,16 @@ def print_ablations_and_stiefel(results_dir: Path, summary_tables: dict, b69: di
                 for ds in d1["datasets"].values()
             ]
             got = sum(vals) / len(vals)
-            assert abs(got - exp_mean) < 1e-3, f"F2 mismatch for {m}: {got:.4f} vs {exp_mean}"
-            print(f"  F2 {m} 3-seed raw log verified: {got:.4f}")
+            assert abs(got - exp_mean) < 1e-3, f"3-seed dispersion mismatch for {m}: {got:.4f} vs {exp_mean}"
+            print(f"  {m} 3-seed raw log verified: {got:.4f}")
+
+    if "primary20_dedup18_s42" in summary_tables:
+        d18 = summary_tables["primary20_dedup18_s42"]
+        print(
+            f"  Primary-20 Dedup-18 (seed=42): OST={d18['OST_Fuse']['dedup18_vus_pr']:.4f}, "
+            f"CNN(Z)={d18['CNN_ZScore']['dedup18_vus_pr']:.4f}, "
+            f"CATCH={d18['CATCH']['dedup18_vus_pr']:.4f}"
+        )
 
     eff = summary_tables["ost_efficiency_clean"]
     print(

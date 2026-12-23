@@ -74,7 +74,25 @@ def main():
     parser.add_argument("--work-dir", default="./data_cache")
     parser.add_argument("--manifest", default="./results/balanced_69_manifest.json")
     parser.add_argument("--output-dir", default="./results")
-    parser.add_argument("--seeds", nargs="+", type=int, default=[42, 1024, 2025])
+    parser.add_argument(
+        "--seeds",
+        nargs="+",
+        type=int,
+        default=[42],
+        help="Random seeds applied symmetrically to all models (default: [42]).",
+    )
+    parser.add_argument(
+        "--ost-seeds",
+        nargs="+",
+        type=int,
+        default=None,
+        help="Optional separate seed list for OST-Fuse dispersion reporting.",
+    )
+    parser.add_argument(
+        "--run-ablations",
+        action="store_true",
+        help="Run all Table 7 Balanced-69 ablation variants (UnprojTemporal, TemporalOnly, GaussianRMS, UnprojFusion, FrozenU0, NoStopGrad, ForcedRank1, SubspaceOnly).",
+    )
     parser.add_argument("--timeout-sec", type=int, default=180)
     parser.add_argument("--metric-workers", type=int, default=4)
     parser.add_argument(
@@ -119,7 +137,8 @@ def main():
 
             for m in args.models:
                 if m == "OST_Fuse":
-                    for seed in args.seeds:
+                    ost_seeds = args.ost_seeds if args.ost_seeds else args.seeds
+                    for seed in ost_seeds:
                         cfg = OSTConfig(seed=seed)
                         out = score_ost_fuse(tr_norm, hold_norm, eval_norm, cfg, device)
                         if metric_pool is not None:
@@ -127,6 +146,36 @@ def main():
                         else:
                             fut = evaluate_metrics(out["score"], eval_y, tsbad_fn=tsbad_get_metrics, sw=sw)
                         pending.append((m, seed, out["runtime_sec"], out["peak_vram_mb"], "ok", fut))
+                    if args.run_ablations:
+                        b69_ablations = [
+                            ("ab_UnprojTemporal", dict(project_temporal=False), "temporal", 1.0, False),
+                            ("ab_TemporalOnly", dict(), "temporal", 1.0, True),
+                            ("ab_GaussianRMS", dict(), "fused", float("inf"), True),
+                            ("ab_UnprojFusion", dict(project_temporal=False), "fused", 1.0, False),
+                            ("ab_FrozenU0", dict(trainable_u=False), "fused", 1.0, True),
+                            ("ab_NoStopGrad", dict(stop_grad_u=False), "fused", 1.0, True),
+                            ("ab_ForcedRank1", dict(force_min_rank1=True), "fused", 1.0, True),
+                            ("ab_SubspaceOnly", dict(), "subspace", 1.0, True),
+                        ]
+                        for ab_name, ab_kw, bmode, nu_val, use_ortho in b69_ablations:
+                            for seed in ost_seeds:
+                                cfg_ab = OSTConfig(seed=seed, **ab_kw)
+                                out_ab = score_ost_fuse(
+                                    tr_norm,
+                                    hold_norm,
+                                    eval_norm,
+                                    cfg_ab,
+                                    device,
+                                    branch_mode=bmode,
+                                    nu=nu_val,
+                                    use_orthogonal_projection=use_ortho,
+                                )
+                                fut_ab = (
+                                    metric_pool.submit(_eval_metrics_task, (out_ab["score"], eval_y, sw))
+                                    if metric_pool is not None
+                                    else evaluate_metrics(out_ab["score"], eval_y, tsbad_fn=tsbad_get_metrics, sw=sw)
+                                )
+                                pending.append((ab_name, seed, out_ab["runtime_sec"], out_ab["peak_vram_mb"], "ok", fut_ab))
                 elif m in TRANSDUCTIVE_ALGOS:
                     status, payload, sec = _run_classical_with_timeout(m, eval_raw, timeout_sec=args.timeout_sec)
                     if status == "ok":

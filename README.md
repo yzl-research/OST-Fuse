@@ -29,9 +29,10 @@ OST-Fuse/
 │   ├── run_large69.py       # Deduplicated Balanced-69 (all 17 TSB-AD-M domains) benchmark runner
 │   ├── run_sensitivity.py   # 14-configuration x 20-series hyperparameter sweep
 │   ├── run_decoupling.py    # Orthogonality, 3-seed Stiefel/stop-grad controls, & calibration decoupling
+│   ├── build_balanced69_manifest.py # Deduplicates TSB-AD-M and builds Balanced-69 manifest
 │   ├── aggregate_runs.py    # Converts flat *_run.json logs into nested summary JSON schemas
 │   ├── analyze_results.py   # Reproduces all manuscript tables & cross-table checks from results/ JSON logs
-│   └── plot_figures.py      # Reproduces all 7 publication figures (PNG + PDF) from results/ JSON logs
+│   └── plot_figures.py      # Reproduces publication figures 2-7 (PNG + PDF; Fig. 1 is native LaTeX TikZ)
 ├── results/                 # Verbatim evaluation JSON logs (Primary-20, Balanced-69, Z-score controls, ablations)
 ├── requirements.txt
 └── LICENSE
@@ -88,31 +89,32 @@ All evaluations use strictly causal zero-leakage preprocessing and official TSB-
 - **Balanced Six-Family Macro-Average (`FamMacro-6`, uniform `seed=42`)**: OST-Fuse **0.5393 VUS-PR / 0.8860 VUS-ROC** vs. CNN (Z-score) (`0.4918 / 0.8589`), CATCH (`0.4855 / 0.8200`), and PCA (`0.4641 / 0.7757`).
 - **Exathlon-Excluded 15-Series Subset (`NoEx-15`, uniform `seed=42`)**: OST-Fuse **0.4655 / 0.8617** vs. CATCH (`0.4658 / 0.8282`), IForest (`0.4153 / 0.8272`), and CNN (Z-score) (`0.4020 / 0.8308`).
 - **Uniform `seed=42` Friedman Test (`N=20, K=16`)**: VUS-PR $\chi^2_F = 77.94, p = 1.662 \times 10^{-10}$; VUS-ROC $\chi^2_F = 98.00, p = 3.121 \times 10^{-14}$; Standard-F1 $\chi^2_F = 91.06, p = 6.290 \times 10^{-13}$.
-- **Compute Footprint**: `20,220` mean stored params (`20,179` effective DOF); default chunked-channel mode (`channel_chunk_size=512`): `9.11 s` (`7.48 + 1.63 s`, `65x` faster than CATCH), **`90.7 MB` mean / `145.8 MB` max peak VRAM** (`seed=42` VUS-PR `0.5978` vs. `0.5977` unchunked); unchunked fast mode (`seed=42`): `5.06 s` (`3.85 + 1.21 s`, `118x` faster than CATCH), `462.1 MB` mean / `934.5 MB` max peak VRAM (3-seed mean: `5.35 s`, max `934.6 MB`). Training basis update via Householder dynamic trivialization costs $O(D^2 r / B) = O(D^3 / B)$ per sample; inference complexity is $O(D L_{\mathrm{h}} d_m + D d_m^2 + Dr)$ ($O(D^2)$ under proportional rank $r = \lfloor 0.25 D \rfloor$). Z-score controls: `CNN (Z-score)` `6.76 s` (`21.8 / 23.1 MB` VRAM; 3-seed `6.47 s`), `LSTMAD (Z-score)` `12.20 s` (`76.0 / 90.6 MB` VRAM; 3-seed `12.72 s`).
+- **Compute Footprint**: `20,220` mean stored params (`20,179` effective DOF); default chunked-channel mode (`channel_chunk_size=512`): `9.11 s` (`7.48 + 1.63 s`, `65x` faster than CATCH), **`90.7 MB` mean / `145.8 MB` max peak VRAM** (`seed=42` VUS-PR `0.5978` vs. `0.5977` unchunked, pass `--channel-chunk-size 0` for unchunked mode); unchunked fast mode (`seed=42`): `5.06 s` (`3.85 + 1.21 s`, `118x` faster than CATCH), `462.1 MB` mean / `934.5 MB` max peak VRAM (3-seed mean: `5.35 s`, max `934.6 MB`). Training basis update via Householder dynamic trivialization costs $O(D^2 r / B) = O(D^3 / B)$ per sample; inference complexity is $O(D L_{\mathrm{h}} d_m^2 + Dr)$ ($O(D L_{\mathrm{h}} d_m^2 + D^2)$ under proportional rank $r = \lfloor 0.25 D \rfloor$). Z-score controls: `CNN (Z-score)` `6.76 s` (`21.8 / 23.1 MB` VRAM; 3-seed `6.47 s`), `LSTMAD (Z-score)` `12.20 s` (`76.0 / 90.6 MB` VRAM; 3-seed `12.72 s`).
+- **Primary-20 `Dedup-18` (removing channel-subset twins `Exathlon_3`, `Exathlon_5`, `seed=42`)**: OST-Fuse `0.5537 / 0.8846` vs. `CNN (Z-score)` `0.5012 / 0.8589` (`p_PR=0.3247`), `CATCH` `0.4943 / 0.8140` (`p_PR=0.3927`), `PCA` `0.4943 / 0.7915`.
 
-### 2. Deduplicated Balanced-69 Benchmark (All 17 / 17 TSB-AD-M Domain Families)
+### 2. Deduplicated Balanced-69 Benchmark (All 17 / 17 TSB-AD-M Domain Families, Uniform `seed=42`)
 
-- Official 9-inductive Friedman ($N=69, K=9, \mathrm{CD}_{0.05} = 1.446$): VUS-PR $\chi^2_F = 54.31$, $p = 6.01 \times 10^{-9}$; VUS-ROC $\chi^2_F = 55.30$, $p = 3.87 \times 10^{-9}$.
-- Z-score-substituted 9-inductive Friedman: VUS-PR $\chi^2_F = 62.13$, $p = 1.78 \times 10^{-10}$; VUS-ROC $\chi^2_F = 66.88$, $p = 2.05 \times 10^{-11}$.
+- Official 9-inductive Friedman (`seed=42`, $N=69, K=9, \mathrm{CD}_{0.05} = 1.446$): VUS-PR $\chi^2_F = 55.88$, $p = 2.98 \times 10^{-9}$; VUS-ROC $\chi^2_F = 58.26$, $p = 1.02 \times 10^{-9}$.
+- Z-score-substituted 9-inductive Friedman (`seed=42`): VUS-PR $\chi^2_F = 63.78$, $p = 8.42 \times 10^{-11}$; VUS-ROC $\chi^2_F = 68.86$, $p = 8.30 \times 10^{-12}$.
 
 | Model | $N_{\mathrm{ok}}$ | VUS-PR | FamMacro-17 PR | VUS-ROC | FamMacro-17 ROC | Rank (PR / ROC) | $p$ (PR / ROC) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **OST-Fuse (3-seed)** | **69/69** | 0.3542 | **0.3294** | **0.7572** | **0.7864** | **3.84 / 3.45** | --- |
-| Inductive PCA | 69/69 | 0.3201 | 0.2769 | 0.7111 | 0.7284 | 4.46 / 4.62 | 0.4130 / **0.0045** |
-| CNN (verbatim) | 69/69 | 0.3142 | 0.2688 | 0.7370 | 0.7424 | 3.96 / 3.96 | 0.6388 / 0.6595 |
-| LSTMAD (verbatim) | 69/69 | 0.2994 | 0.2530 | 0.6917 | 0.6813 | 4.51 / 4.68 | 0.4130 / 0.0770 |
-| AutoEncoder | 69/69 | 0.2865 | 0.2548 | 0.6773 | 0.6971 | 5.70 / 5.78 | **1.02e-3** / **4.86e-5** |
-| OmniAnomaly | 69/69 | 0.2761 | 0.2347 | 0.6284 | 0.6038 | 5.30 / 5.72 | 0.3013 / **0.0055** |
-| USAD | 69/69 | 0.2589 | 0.2244 | 0.6198 | 0.6019 | 5.31 / 5.80 | 0.2348 / **0.0055** |
-| TranAD | 69/69 | 0.2120 | 0.1921 | 0.6448 | 0.6446 | 5.52 / 5.52 | **2.10e-3** / **2.90e-3** |
-| FITS | 69/69 | 0.2076 | 0.1935 | 0.6525 | 0.6834 | 6.41 / 5.48 | **1.12e-6** / **4.86e-5** |
-| CNN (Z-score control) | 69/69 | **0.3597** | 0.3056 | 0.7417 | 0.7560 | 3.72 / 3.48† | 0.5439* / 0.5127* |
-| LSTMAD (Z-score control) | 69/69 | 0.3350 | 0.2890 | 0.7250 | 0.7447 | 4.29 / 4.58† | 0.9642* / **0.0394*** |
-| PCA (transductive, 180 s cap) | 63/69 | 0.4133 | 0.3609 (15/17) | 0.7989 | 0.7868 | --- | 0.4130 / 0.6595 |
-| IForest (transductive, 180 s cap) | 54/69 | 0.3451 | 0.3019 (14/17) | 0.7922 | 0.7904 | --- | 0.3013 / 0.6595 |
-| KNN (transductive, 180 s cap) | 63/69 | 0.2286 | 0.2043 (16/17) | 0.6122 | 0.6367 | --- | **1.76e-6** / **8.31e-8** |
+| **OST-Fuse (`seed=42`)** | **69/69** | 0.3554 | **0.3301** | **0.7585** | **0.7873** | **3.78 / 3.35** | --- |
+| PCA (Inductive) | 69/69 | 0.3201 | 0.2769 | 0.7111 | 0.7284 | 4.47 / 4.64 | 0.3932 / **0.0025** |
+| CNN (verbatim) | 69/69 | 0.3142 | 0.2688 | 0.7370 | 0.7424 | 3.96 / 3.96 | 0.5400 / 0.6896 |
+| LSTMAD (verbatim) | 69/69 | 0.2994 | 0.2530 | 0.6917 | 0.6813 | 4.51 / 4.72 | 0.3932 / **0.0477** |
+| AutoEncoder | 69/69 | 0.2865 | 0.2548 | 0.6773 | 0.6971 | 5.69 / 5.78 | **1.13e-3** / **4.50e-5** |
+| OmniAnomaly | 69/69 | 0.2761 | 0.2347 | 0.6284 | 0.6038 | 5.33 / 5.75 | 0.2365 / **0.0045** |
+| USAD | 69/69 | 0.2589 | 0.2244 | 0.6198 | 0.6019 | 5.33 / 5.80 | 0.1816 / **0.0045** |
+| TranAD | 69/69 | 0.2120 | 0.1921 | 0.6448 | 0.6446 | 5.52 / 5.54 | **1.58e-3** / **2.20e-3** |
+| FITS | 69/69 | 0.2076 | 0.1935 | 0.6525 | 0.6834 | 6.42 / 5.46 | **5.55e-7** / **4.46e-5** |
+| CNN (Z-score control) | 69/69 | **0.3597** | 0.3056 | 0.7417 | 0.7560 | 3.74 / 3.48† | 0.7220* / 0.4459* |
+| LSTMAD (Z-score control) | 69/69 | 0.3350 | 0.2890 | 0.7250 | 0.7447 | 4.29 / 4.58† | 0.8179* / **0.0311*** |
+| PCA (transductive, 180 s cap) | 63/69 | 0.4133 | 0.3609 (15/17) | 0.7989 | 0.7868 | --- | 0.3932 / 0.6896 |
+| IForest (transductive, 180 s cap) | 54/69 | 0.3451 | 0.3019 (14/17) | 0.7922 | 0.7904 | --- | 0.2365 / 0.6215 |
+| KNN (transductive, 180 s cap) | 63/69 | 0.2286 | 0.2043 (16/17) | 0.6122 | 0.6367 | --- | **1.69e-6** / **8.66e-8** |
 
-*† Ranks from Z-score-substituted 9-inductive Friedman test (OST-Fuse: 3.88 / 3.55). \* Unadjusted two-sided Wilcoxon $p_{\mathrm{raw}}$ vs. OST-Fuse. Overall vs. CNN (Z-score): OST-Fuse wins `37/0/32` series. On $D \ge 3$ (53/69), OST-Fuse scores `0.3967 / 0.7644` vs. CNN (Z-score) `0.3865 / 0.7374`; on $D \ge 4$ (46/69), `0.3222 / 0.7372` vs. `0.3109 / 0.7065`. Compute footprint: `21,392` mean params; default chunked-channel mode (`channel_chunk_size=512`): `17.26 s` mean runtime, **`84.3 MB` mean / `247.7 MB` max peak VRAM**; unchunked fast mode: `11.47 s`, `268.6 MB` mean / `1,218.0 MB` max peak VRAM.*
+*† Ranks from uniform `seed=42` Z-score-substituted 9-inductive Friedman test (OST-Fuse: 3.81 / 3.49; 3-seed dispersion: `0.3542 ± 0.0015`). \* Unadjusted two-sided Wilcoxon $p_{\mathrm{raw}}$ vs. OST-Fuse (`seed=42`). Overall vs. CNN (Z-score): OST-Fuse wins `38/0/31` series. On $D \ge 3$ (53/69), OST-Fuse scores `0.3968 / 0.7649` vs. CNN (Z-score) `0.3865 / 0.7374`; on $D \ge 4$ (46/69), `0.3223 / 0.7375` vs. `0.3109 / 0.7065`. Compute footprint: `21,392` mean params; default chunked-channel mode (`channel_chunk_size=512`): `17.26 s` mean runtime, **`84.3 MB` mean / `247.7 MB` max peak VRAM**; unchunked fast mode: `11.47 s`, `268.6 MB` mean / `1,218.0 MB` max peak VRAM.*
 
 ### 3. 3-Seed Ablations on Primary-20 & Balanced-69 (`float64` Calibration & Retrained Unprojected Controls)
 

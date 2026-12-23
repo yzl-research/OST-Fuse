@@ -163,8 +163,8 @@ def _draw_cd_panel(ax, avg_ranks: dict, cd: float, title: str, left_elbow: float
 
     cliques = find_maximal_cliques(s_ranks, cd)
     if cliques:
-        c_top = y_axis - (0.048 if dense else 0.055)
-        c_bot = 0.50 if dense else 0.56
+        c_top = y_axis - (0.044 if dense else 0.055)
+        c_bot = 0.455 if dense else 0.56
         bar_ys = np.linspace(c_top, c_bot, len(cliques))
         for c_i, (c_y, (ci, cj)) in enumerate(zip(bar_ys, cliques)):
             # Highlight top clique containing rank-1 OST-Fuse distinctly
@@ -172,13 +172,13 @@ def _draw_cd_panel(ax, avg_ranks: dict, cd: float, title: str, left_elbow: float
             ax.plot(
                 [s_ranks[ci] - 0.09, s_ranks[cj] + 0.09], [c_y, c_y],
                 color=OI["vermillion"] if (dense and is_top) else "#333333",
-                linewidth=2.6 if dense else 2.8, solid_capstyle="round", zorder=5,
+                linewidth=2.3 if dense else 2.8, solid_capstyle="round", zorder=5,
                 alpha=0.92 if is_top else 0.72,
             )
 
     n_left = (k + 1) // 2
     n_right = k - n_left
-    y_top_lbl = 0.43 if dense else 0.50
+    y_top_lbl = 0.40 if dense else 0.50
     y_bot_lbl = 0.01 if dense else 0.06
     left_ys = np.linspace(y_top_lbl, y_bot_lbl, n_left)
     right_ys = np.linspace(y_top_lbl, y_bot_lbl, n_right)
@@ -202,106 +202,16 @@ def _draw_cd_panel(ax, avg_ranks: dict, cd: float, title: str, left_elbow: float
     ax.set_title(title, loc="left", pad=8)
 
 
-def plot_fig1_architecture(out_dir: Path) -> None:
-    apply_style()
-    fig, ax = plt.subplots(figsize=(15.0, 5.4))
-    ax.set_xlim(-0.01, 1.02)
-    ax.set_ylim(0.02, 1.02)
-    ax.axis("off")
-
-    # Subtle shaded phase zones for crisp visual hierarchy
-    ax.add_patch(FancyBboxPatch((0.165, 0.03), 0.495, 0.90, boxstyle="round,pad=0.008,rounding_size=0.018",
-                                facecolor="#FAFBFC", edgecolor="#CBD5E1", linewidth=1.0, zorder=0))
-    ax.add_patch(FancyBboxPatch((0.680, 0.03), 0.328, 0.90, boxstyle="round,pad=0.008,rounding_size=0.018",
-                                facecolor="#F4FBF8", edgecolor="#86CBB3", linewidth=1.0, zorder=0))
-
-    # Top stage headers
-    ax.text(0.412, 0.972, "I. Orthogonal Residual Extraction  (Train: Homoscedastic MSE, FP16 AMP  |  Eval: Strict FP32)",
-            ha="center", va="center", fontsize=9.6, fontweight="bold", color="#1E293B", zorder=5)
-    ax.text(0.844, 0.972, "II. Calibration & Fusion  (float64, Frozen Stats)",
-            ha="center", va="center", fontsize=9.6, fontweight="bold", color="#065F46", zorder=5)
-
-    # Branch guide labels (clean, minimal)
-    ax.add_patch(FancyBboxPatch((0.180, 0.565), 0.466, 0.325, boxstyle="round,pad=0.006,rounding_size=0.014",
-                                facecolor="#F2F7FC", edgecolor=OI["blue"], linewidth=1.0, linestyle="--", zorder=1))
-    ax.add_patch(FancyBboxPatch((0.180, 0.065), 0.466, 0.360, boxstyle="round,pad=0.006,rounding_size=0.014",
-                                facecolor="#FEF6F0", edgecolor=OI["vermillion"], linewidth=1.0, linestyle="--", zorder=1))
-    ax.text(0.194, 0.866, "Subspace Branch ($\\mathcal{S}^\\perp$, cross-channel deviations)",
-            ha="left", va="center", fontsize=9.1, fontweight="bold", color=OI["blue"], zorder=4)
-    ax.text(0.194, 0.400, "Temporal Branch ($\\mathcal{S}$, channel-independent)",
-            ha="left", va="center", fontsize=9.1, fontweight="bold", color=OI["vermillion"], zorder=4)
-
-    # Clean, well-padded nodes
-    draw_box(ax, 0.006, 0.355, 0.132, 0.270, "Input Window",
-             "$W_t \\in \\mathbb{R}^{L\\times D}$\n$L=100$ (causal pad)\nTrain-only z-score",
-             "#F1F5F9", "#475569", "#0F172A", lw=1.2, title_size=9.8, body_size=8.6)
-
-    draw_box(ax, 0.198, 0.602, 0.206, 0.228, "Householder Stiefel Basis",
-             "$U(V) = Q_0 H(V)_{:,1:r}(-I_r)$\n$r = \\min(D{-}1,\\lfloor 0.25D\\rfloor)$\neigh init; $r{=}0$ for $D{\\leq}3$",
-             OI["light_blue"], OI["blue"], "#004F7C", lw=1.25, title_size=9.5, body_size=8.6)
-
-    draw_box(ax, 0.434, 0.602, 0.196, 0.228, "Off-Manifold Residual",
-             "$e_\\perp(t) = (I_D - U U^\\top)(x_t - \\mu)$\nLies strictly in $\\mathcal{S}^\\perp$\n$O(Dr)$ projection",
-             OI["light_blue"], OI["blue"], "#004F7C", lw=1.25, title_size=9.5, body_size=8.6)
-
-    draw_box(ax, 0.198, 0.100, 0.214, 0.262, "Causal Dilated Conv",
-             "Window mean centering\n3x Conv1d ($k{=}5, d{=}1,3,9$)\nMLP($64{\\to}64{\\to}1$) $\\to e_{\\mathrm{raw}}(t)$",
-             OI["light_orange"], OI["vermillion"], "#9A3F00", lw=1.25, title_size=9.5, body_size=8.6)
-
-    draw_box(ax, 0.438, 0.114, 0.192, 0.234, "In-Manifold Projection",
-             "$e_\\parallel(t) = U_{\\mathrm{det}} U_{\\mathrm{det}}^\\top e_{\\mathrm{raw}}(t)$\nStop-grad $U_{\\mathrm{det}}$ isolates $U$\nLies strictly in $\\mathcal{S}$",
-             OI["light_orange"], OI["vermillion"], "#9A3F00", lw=1.25, title_size=9.5, body_size=8.6)
-
-    # Central orthogonality pill placed clearly on the right away from the U_det tap
-    draw_box(ax, 0.188, 0.470, 0.276, 0.056,
-             "Direct Sum $\\mathbb{R}^D = \\mathcal{S} \\oplus \\mathcal{S}^\\perp$:  $\\langle e_\\perp, e_\\parallel \\rangle = 0$ (FP32)",
-             "", "#F5ECF2", OI["purple"], "#6E1E4F", lw=1.15, title_size=8.6)
-
-    # Calibration boxes
-    draw_box(ax, 0.698, 0.602, 0.130, 0.228, "Subspace Calib.",
-             "$|e_\\perp(t)| \\to$ ReLU\n$\\ell_2$ pool + IQR\n$\\rightarrow \\tilde{z}_\\perp(t)$",
-             OI["light_green"], OI["green"], "#005F45", lw=1.25, title_size=9.4, body_size=8.4)
-
-    draw_box(ax, 0.698, 0.114, 0.130, 0.234, "Temporal Calib.",
-             "$|e_\\parallel(t)| \\to$ ReLU\n$\\ell_2$ pool + IQR\n$\\rightarrow \\tilde{z}_\\parallel(t)$",
-             OI["light_green"], OI["green"], "#005F45", lw=1.25, title_size=9.4, body_size=8.4)
-
-    # Fusion box
-    draw_box(ax, 0.858, 0.282, 0.136, 0.416, "Cauchy Fusion\n($\\nu = 1$)",
-             "$S_{\\mathrm{OST}}(t) =$\n$\\log(1 + \\tilde{z}_{\\perp}^{\\,2})$\n$+\\;\\log(1 + \\tilde{z}_{\\parallel}^{\\,2})$\n\nfloat64; spike-safe",
-             "#FFF8E7", OI["orange"], "#8C5200", lw=1.55, title_size=9.8, body_size=8.4)
-
-    # Clean orthogonal connectors
-    draw_arrow(ax, (0.138, 0.540), (0.198, 0.716), color=OI["blue"], rad=-0.10, lw=1.45)
-    draw_arrow(ax, (0.138, 0.440), (0.198, 0.235), color=OI["vermillion"], rad=0.10, lw=1.45)
-    draw_arrow(ax, (0.404, 0.716), (0.434, 0.716), color=OI["blue"], lw=1.45)
-    draw_arrow(ax, (0.412, 0.231), (0.438, 0.231), color=OI["vermillion"], lw=1.45)
-
-    # Route U_det (stop-grad) directly from bottom-center of Householder Stiefel Basis (x=0.301, y=0.592)
-    ax.plot([0.301, 0.301, 0.534, 0.534], [0.592, 0.548, 0.548, 0.362], color=OI["purple"], linewidth=1.6, zorder=5)
-    ax.scatter([0.301], [0.592], color=OI["purple"], s=22, zorder=6)
-    draw_arrow(ax, (0.534, 0.382), (0.534, 0.354), color=OI["purple"], lw=1.6)
-    ax.text(0.534, 0.498, "$U_{\\mathrm{det}}$ (stop-grad)\nfrom basis $U(V)$", ha="center", va="center", fontsize=8.0, fontweight="bold",
-            color="#6E1E4F", bbox=dict(boxstyle="round,pad=0.20", facecolor="white", edgecolor=OI["purple"], lw=0.85), zorder=6)
-
-    draw_arrow(ax, (0.630, 0.716), (0.698, 0.716), color=OI["blue"], lw=1.45)
-    draw_arrow(ax, (0.630, 0.231), (0.698, 0.231), color=OI["vermillion"], lw=1.45)
-    draw_arrow(ax, (0.828, 0.710), (0.858, 0.560), color=OI["green"], rad=-0.08, lw=1.45)
-    draw_arrow(ax, (0.828, 0.240), (0.858, 0.415), color=OI["green"], rad=0.08, lw=1.45)
-
-    save_both(fig, out_dir, "fig1_architecture", pad_inches=0.10)
-
-
 def plot_fig2_sota_and_cd(final_stats: dict, summary_tables: dict, out_dir: Path) -> None:
     apply_style()
     tbl = summary_tables["primary20_s42_table"]
     s42_vus_pr = {m: float(v["vus_pr"]) for m, v in tbl.items()}
     z_controls = {m for m, v in tbl.items() if v.get("is_zscore_control")}
     ordered = sorted(s42_vus_pr.keys(), key=lambda m: s42_vus_pr[m], reverse=True)
-    fn = final_stats["equal_seed_s42"]["friedman_vus_pr_zscore_sub16"]
+    fn = final_stats["equal_seed_s42"]["friedman_vus_pr"]
 
-    fig = plt.figure(figsize=(12.0, 9.9))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.10, 1.28], hspace=0.44)
+    fig = plt.figure(figsize=(12.2, 10.6))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.05, 1.38], hspace=0.42)
     ax1 = fig.add_subplot(gs[0])
     x = np.arange(len(ordered))
     vals = [s42_vus_pr[m] for m in ordered]
@@ -331,7 +241,7 @@ def plot_fig2_sota_and_cd(final_stats: dict, summary_tables: dict, out_dir: Path
 
     ax2 = fig.add_subplot(gs[1])
     mant, exp = f"{fn['p_value']:.2e}".split("e")
-    title_b = f"(b) Friedman-Nemenyi CD (seed=42, $N=20, k=16$, Z-score controls, $\\chi^2_F={fn['chi2_F']:.2f}, p={mant}\\times 10^{{{int(exp)}}}$)"
+    title_b = f"(b) Friedman-Nemenyi CD (seed=42, $N=20, k=16$, official Table 2 ranks, $\\chi^2_F={fn['chi2_F']:.2f}, p={mant}\\times 10^{{{int(exp)}}}$)"
     _draw_cd_panel(ax2, fn["avg_ranks"], float(fn["nemenyi_cd_005"]), title_b, left_elbow=0.70, right_elbow=16.05)
     save_both(fig, out_dir, "fig2_sota_comparison_and_cd")
 
@@ -501,9 +411,9 @@ def plot_fig6_efficiency(summary_tables: dict, out_dir: Path) -> None:
         "CNN_ZScore": (16, 4),
         "LSTMAD_ZScore": (22, -16),
         "PCA": (16, 12),
-        "PCA_Inductive": (8, -56),
-        "AutoEncoder": (-18, 12),
-        "LSTMAD": (22, 0),
+        "PCA_Inductive": (0, -48),
+        "AutoEncoder": (18, 14),
+        "LSTMAD": (26, -12),
         "CNN": (-18, -14),
         "IForest": (18, 4),
         "OmniAnomaly": (-18, -26),
@@ -550,15 +460,29 @@ def plot_fig6_efficiency(summary_tables: dict, out_dir: Path) -> None:
             zorder=7,
         )
 
-    # Zoomed inset placed strictly in empty upper-left quadrant [x: ~0.02..2.2, y: ~0.43..0.67]
-    axins = ax.inset_axes([0.145, 0.605, 0.340, 0.345])
+    # Zoomed inset placed strictly in empty upper-left quadrant with generous clearance from PCA (Ind.) & AutoEncoder
+    axins = ax.inset_axes([0.165, 0.560, 0.385, 0.385])
     inset_keys = ("OST_Fuse_Chunked", "OST_Fuse", "CNN_ZScore", "PCA", "LSTMAD_ZScore")
     ins_offsets = {
-        "OST_Fuse_Chunked": (10, 10),
-        "OST_Fuse": (-20, 18),
-        "CNN_ZScore": (10, -14),
-        "PCA": (-10, -10),
-        "LSTMAD_ZScore": (-8, -12),
+        "OST_Fuse_Chunked": (8, 18),
+        "OST_Fuse": (0, 26),
+        "CNN_ZScore": (10, -4),
+        "PCA": (-8, -14),
+        "LSTMAD_ZScore": (10, -14),
+    }
+    ins_ha = {
+        "OST_Fuse_Chunked": "left",
+        "OST_Fuse": "center",
+        "CNN_ZScore": "left",
+        "PCA": "right",
+        "LSTMAD_ZScore": "left",
+    }
+    ins_va = {
+        "OST_Fuse_Chunked": "bottom",
+        "OST_Fuse": "bottom",
+        "CNN_ZScore": "center",
+        "PCA": "top",
+        "LSTMAD_ZScore": "top",
     }
     for m in inset_keys:
         sec, vus, vram, is_zc = eff_table[m]
@@ -576,16 +500,17 @@ def plot_fig6_efficiency(summary_tables: dict, out_dir: Path) -> None:
             txt += f"\n({vram:.1f} MB)"
         axins.annotate(
             txt, xy=(sec, vus), xytext=(dx, dy), textcoords="offset points",
-            ha="center" if m == "OST_Fuse" else ("left" if dx > 0 else "right"),
-            va="top" if dy < 0 else "bottom",
-            fontsize=6.2, fontweight="bold" if m == "OST_Fuse_Chunked" else "normal",
+            ha=ins_ha[m],
+            va=ins_va[m],
+            fontsize=6.3, fontweight="bold" if m == "OST_Fuse_Chunked" else "normal",
             color=OI["vermillion"] if m == "OST_Fuse_Chunked" else ("#7A2A5B" if is_zc else "#222222"),
-            arrowprops=dict(arrowstyle="-", color="#777777", lw=0.6, shrinkA=0, shrinkB=5),
+            bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.88),
+            arrowprops=dict(arrowstyle="-", color="#777777", lw=0.6, shrinkA=1, shrinkB=5),
             zorder=7,
         )
     axins.set_xscale("log")
-    axins.set_xlim(3.2, 26.0)
-    axins.set_ylim(0.475, 0.675)
+    axins.set_xlim(3.2, 26.5)
+    axins.set_ylim(0.468, 0.692)
     axins.set_xticks([4, 6, 10, 15, 20])
     axins.get_xaxis().set_major_formatter(mpl.ticker.ScalarFormatter())
     axins.tick_params(labelsize=6.5, pad=2)
@@ -697,70 +622,85 @@ def plot_fig5_sensitivity(sens: dict, out_dir: Path) -> None:
 
 def plot_fig3_balanced69(b69: dict, out_dir: Path) -> None:
     apply_style()
-    official_9 = sorted(list(b69["complete_models"]), key=lambda m: b69["overall"][m]["vus_pr"], reverse=True)
-    controls_2 = sorted(["CNN_ZScore", "LSTMAD_ZScore"], key=lambda m: b69["overall"][m]["vus_pr"], reverse=True)
-    ordered = official_9 + controls_2
-    overall = b69["overall"]
-    fam17 = b69["fammacro17"]
-    fr = b69["friedman_zscore_substituted_9"]["vus_pr"]
+    use_u = "uniform_s42" in b69
+    overall = dict(b69["overall"])
+    fam17 = dict(b69["fammacro17"])
+    if use_u:
+        u = b69["uniform_s42"]
+        overall["OST_Fuse"] = u["ost_overall"]
+        fam17["OST_Fuse"] = u["ost_fammacro17"]
+        fr = u["friedman_zscore_substituted_9"]["vus_pr"]
+        cd_val = float(fr["cd_005"])
+        chi2_val = float(fr["chi2_f"])
+    else:
+        fr = b69["friedman_zscore_substituted_9"]["vus_pr"]
+        cd_val = float(fr["nemenyi_cd_005"])
+        chi2_val = float(fr["chi2_F"])
 
-    fig = plt.figure(figsize=(14.2, 5.7))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.34, 1.0], wspace=0.22, left=0.065, right=0.98, bottom=0.25, top=0.88)
+    official_9 = sorted(list(b69["complete_models"]), key=lambda m: overall[m]["vus_pr"], reverse=True)
+    controls_2 = sorted(["CNN_ZScore", "LSTMAD_ZScore"], key=lambda m: overall[m]["vus_pr"], reverse=True)
+    # Horizontal bar chart (top-to-bottom: Official 9, separator, Z-score Controls 2)
+    ordered = official_9 + controls_2
+
+    fig = plt.figure(figsize=(14.4, 6.2))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.25, 1.0], wspace=0.26, left=0.125, right=0.98, bottom=0.16, top=0.86)
     ax1 = fig.add_subplot(gs[0])
-    gap = 0.55
-    x = np.array([float(i) for i in range(len(official_9))] + [float(i) + gap for i in range(len(official_9), len(ordered))])
-    w = 0.36
+    gap = 0.65
+    y = np.array([float(i) for i in range(len(official_9))] + [float(i) + gap for i in range(len(official_9), len(ordered))])
+    h = 0.37
     v_all = [overall[m]["vus_pr"] for m in ordered]
     v_fam = [fam17[m]["vus_pr"] for m in ordered]
     c_all = [OI["vermillion"] if m == "OST_Fuse" else (OI["purple"] if m.endswith("_ZScore") else OI["blue"]) for m in ordered]
     c_fam = [OI["orange"] if m == "OST_Fuse" else ("#DFB0CC" if m.endswith("_ZScore") else OI["sky"]) for m in ordered]
-    ax1.bar(x - w / 2, v_all, width=w, color=c_all, edgecolor="#222222", linewidth=0.6, label="Overall VUS-PR ($N=69$)", zorder=3)
-    ax1.bar(x + w / 2, v_fam, width=w, color=c_fam, edgecolor="#222222", linewidth=0.6, label="FamMacro-17 VUS-PR (17 domains)", zorder=3)
-    for xi, m, va, vf in zip(x, ordered, v_all, v_fam):
-        ax1.text(xi - w / 2, va + 0.0055, f"{va:.3f}", ha="center", va="bottom", fontsize=6.0, rotation=90, fontweight="bold" if m == "OST_Fuse" else "normal", color=OI["vermillion"] if m == "OST_Fuse" else "#222222")
-        ax1.text(xi + w / 2, vf + 0.0055, f"{vf:.3f}", ha="center", va="bottom", fontsize=6.0, rotation=90, fontweight="bold" if m == "OST_Fuse" else "normal", color="#945600" if m == "OST_Fuse" else "#333333")
-    sep_x = (len(official_9) - 1 + len(official_9) + gap) / 2.0
-    ax1.axvline(sep_x, color="#666666", linestyle="--", linewidth=0.9, alpha=0.8, zorder=2)
-    ax1.text(len(official_9) / 2.0 - 0.5, 0.422, "Official Inductive (9)", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#333333")
-    ax1.text((x[len(official_9)] + x[-1]) / 2.0, 0.422, "Z-score\nControls (2)", ha="center", va="center", fontsize=7.2, fontweight="bold", color=OI["purple"])
-    ax1.set_xticks(x)
-    ax1.set_xticklabels([DISPLAY_NAMES.get(m, m) for m in ordered], rotation=32, ha="right", fontsize=7.8)
-    for lbl, m in zip(ax1.get_xticklabels(), ordered):
+
+    ax1.barh(y - h / 2, v_all, height=h, color=c_all, edgecolor="#222222", linewidth=0.55, zorder=3)
+    ax1.barh(y + h / 2, v_fam, height=h, color=c_fam, edgecolor="#222222", linewidth=0.55, zorder=3)
+    for yi, m, va, vf in zip(y, ordered, v_all, v_fam):
+        ax1.text(va + 0.006, yi - h / 2, f"{va:.4f}", ha="left", va="center", fontsize=7.0,
+                 fontweight="bold" if m == "OST_Fuse" else "normal",
+                 color=OI["vermillion"] if m == "OST_Fuse" else "#222222")
+        ax1.text(vf + 0.006, yi + h / 2, f"{vf:.4f}", ha="left", va="center", fontsize=7.0,
+                 fontweight="bold" if m == "OST_Fuse" else "normal",
+                 color="#945600" if m == "OST_Fuse" else "#444444")
+
+    sep_y = (len(official_9) - 1 + len(official_9) + gap) / 2.0
+    ax1.axhline(sep_y, color="#666666", linestyle="--", linewidth=0.9, alpha=0.8, zorder=2)
+    ax1.set_yticks(y)
+    ax1.set_yticklabels([DISPLAY_NAMES.get(m, m) for m in ordered], fontsize=8.0)
+    for lbl, m in zip(ax1.get_yticklabels(), ordered):
         if m == "OST_Fuse":
             lbl.set_fontweight("bold")
             lbl.set_color(OI["vermillion"])
-    ax1.set_ylabel("Mean VUS-PR")
-    ax1.set_xlim(-0.62, float(x[-1]) + 0.62)
-    ax1.set_ylim(0.0, 0.455)
-    ax1.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-    ax1.set_title("(a) Balanced-69 Overall and 17-Domain Macro VUS-PR", loc="left", pad=10)
+        elif m.endswith("_ZScore"):
+            lbl.set_color("#7A2A5B")
+    ax1.invert_yaxis()
+    ax1.set_xlabel("Mean VUS-PR (uniform seed=42)")
+    ax1.set_xlim(0.0, 0.435)
+    ax1.set_ylim(float(y[-1]) + 0.65, -0.65)
+    ax1.xaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
+    ax1.set_title("(a) Balanced-69 Overall and 17-Domain Macro VUS-PR (seed=42)", loc="left", pad=10)
     handles = [
-        Patch(facecolor=OI["blue"], edgecolor="#222222", label="Overall VUS-PR ($N=69$)"),
-        Patch(facecolor=OI["sky"], edgecolor="#222222", label="FamMacro-17 (17 domains)"),
-        Patch(facecolor=OI["purple"], edgecolor="#222222", label="Z-score Control (Overall)"),
-        Patch(facecolor="#DFB0CC", edgecolor="#222222", label="Z-score Control (FamMacro-17)"),
+        Patch(facecolor=OI["blue"], edgecolor="#222222", label="Overall ($N=69$)"),
+        Patch(facecolor=OI["sky"], edgecolor="#222222", label="FamMacro-17"),
+        Patch(facecolor=OI["purple"], edgecolor="#222222", label="Z-score Overall"),
+        Patch(facecolor="#DFB0CC", edgecolor="#222222", label="Z-score FamMacro-17"),
     ]
-    ax1.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.43, 0.90), ncol=2, frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=6.8)
+    ax1.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.48, -0.22), ncol=4, frameon=False, fontsize=7.6)
 
     ax2 = fig.add_subplot(gs[1])
     mant, exp = f"{fr['p_value']:.2e}".split("e")
-    title_b = f"(b) Friedman-Nemenyi CD ($N=69, k=9$, Z-score controls)\n$\\chi^2_F={fr['chi2_F']:.2f},\\; p={mant}\\times 10^{{{int(exp)}}}$"
-    _draw_cd_panel(ax2, fr["avg_ranks"], float(fr["nemenyi_cd_005"]), title_b, left_elbow=1.85, right_elbow=7.25)
+    title_b = f"(b) Friedman-Nemenyi CD (seed=42, $N=69, k=9$, Z-score ctrl.)\n$\\chi^2_F={chi2_val:.2f},\\; p={mant}\\times 10^{{{int(exp)}}}$"
+    _draw_cd_panel(ax2, fr["avg_ranks"], cd_val, title_b, left_elbow=1.85, right_elbow=7.25)
     save_both(fig, out_dir, "fig3_balanced69_generalization")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate all 7 OST-Fuse publication figures from results JSON logs.")
+    parser = argparse.ArgumentParser(description="Generate OST-Fuse publication figures 2-7 from results JSON logs (Fig. 1 is native LaTeX TikZ).")
     parser.add_argument("--results-dir", default="./results", help="Directory containing JSON result logs.")
     parser.add_argument("--out-dir", default="./figures", help="Output directory for PNG and PDF figures.")
-    parser.add_argument("--fig1-only", action="store_true", help="Render only Figure 1 architecture diagram.")
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir)
-    plot_fig1_architecture(out_dir)
-    if args.fig1_only:
-        return
-
     res_dir = Path(args.results_dir)
     final_stats = json.loads((res_dir / "final_stats.json").read_text(encoding="utf-8"))
     summary_tables = json.loads((res_dir / "summary_tables.json").read_text(encoding="utf-8"))
@@ -775,7 +715,7 @@ def main():
     plot_fig5_sensitivity(sens, out_dir)
     plot_fig6_efficiency(summary_tables, out_dir)
     plot_fig7_case_studies(traces, out_dir)
-    print(f"Generated all 7 figure pairs in {out_dir}")
+    print(f"Generated figure pairs 2-7 in {out_dir}")
 
 
 if __name__ == "__main__":
