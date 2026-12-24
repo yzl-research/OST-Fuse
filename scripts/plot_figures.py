@@ -6,7 +6,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch, Rectangle
 
 OI = {
     "orange": "#E69F00",
@@ -202,7 +202,7 @@ def _draw_cd_panel(ax, avg_ranks: dict, cd: float, title: str, left_elbow: float
     ax.set_title(title, loc="left", pad=8)
 
 
-def plot_fig2_sota_and_cd(final_stats: dict, summary_tables: dict, out_dir: Path) -> None:
+def plot_fig3_primary20_sota_and_cd(final_stats: dict, summary_tables: dict, out_dir: Path) -> None:
     apply_style()
     tbl = summary_tables["primary20_s42_table"]
     s42_vus_pr = {m: float(v["vus_pr"]) for m, v in tbl.items()}
@@ -224,7 +224,7 @@ def plot_fig2_sota_and_cd(final_stats: dict, summary_tables: dict, out_dir: Path
     ax1.set_xticklabels([DISPLAY_NAMES.get(m, m) for m in ordered], rotation=32, ha="right", fontsize=8.0)
     ax1.set_ylabel("Mean VUS-PR (All-20, seed=42)")
     ax1.set_ylim(0.0, max(vals) * 1.24)
-    ax1.set_title("(a) Uniform seed=42 VUS-PR: 16 Official Models + 2 Z-Score Controls (Primary 20-Series)", loc="left", pad=8)
+    ax1.set_title("(a) Primary-20 VUS-PR: OST-Fuse + 15 Official Baselines + 2 Z-Score Controls (seed=42)", loc="left", pad=8)
     ax1.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
     for xi, (m, vi) in enumerate(zip(ordered, vals)):
         ax1.text(
@@ -241,9 +241,9 @@ def plot_fig2_sota_and_cd(final_stats: dict, summary_tables: dict, out_dir: Path
 
     ax2 = fig.add_subplot(gs[1])
     mant, exp = f"{fn['p_value']:.2e}".split("e")
-    title_b = f"(b) Friedman-Nemenyi CD (seed=42, $N=20, k=16$, official Table 2 ranks, $\\chi^2_F={fn['chi2_F']:.2f}, p={mant}\\times 10^{{{int(exp)}}}$)"
+    title_b = f"(b) Friedman-Nemenyi CD (seed=42, $N=20, k=16$, Table 3 ranks, $\\chi^2_F={fn['chi2_F']:.2f}, p={mant}\\times 10^{{{int(exp)}}}$)"
     _draw_cd_panel(ax2, fn["avg_ranks"], float(fn["nemenyi_cd_005"]), title_b, left_elbow=0.70, right_elbow=16.05)
-    save_both(fig, out_dir, "fig2_sota_comparison_and_cd")
+    save_both(fig, out_dir, "fig3_primary20_sota_and_cd")
 
 
 def plot_fig4_ablation(summary_tables: dict, stiefel_ablation: dict, out_dir: Path) -> None:
@@ -396,7 +396,6 @@ def plot_fig7_case_studies(traces_json: dict, out_dir: Path) -> None:
 def plot_fig6_efficiency(summary_tables: dict, out_dir: Path) -> None:
     apply_style()
     eff_raw = summary_tables["primary20_efficiency_s42"]
-    # Plot both chunked default (0.5978) and unchunked fast mode (0.5977) explicitly from JSON
     eff_table = {
         k: (float(v["sec_mean"]), float(v["vus_pr_s42"]), float(v["vram_max_mb"]), bool(v.get("is_zscore_control")))
         for k, v in eff_raw.items()
@@ -405,148 +404,143 @@ def plot_fig6_efficiency(summary_tables: dict, out_dir: Path) -> None:
         "OST_Fuse_Chunked": f"OST-Fuse\n(chunk=512, {eff_raw['OST_Fuse_Chunked']['vus_pr_s42']:.4f})",
         "OST_Fuse": f"OST-Fuse\n(unchunked, {eff_raw['OST_Fuse']['vus_pr_s42']:.4f})",
     }
+    cluster_keys = ("OST_Fuse_Chunked", "OST_Fuse", "CNN_ZScore", "PCA", "LSTMAD_ZScore")
     offsets = {
-        "OST_Fuse_Chunked": (20, 18),
-        "OST_Fuse": (-14, 16),
-        "CNN_ZScore": (16, 4),
-        "LSTMAD_ZScore": (22, -16),
-        "PCA": (16, 12),
-        "PCA_Inductive": (0, -48),
-        "AutoEncoder": (18, 14),
-        "LSTMAD": (26, -12),
-        "CNN": (-18, -14),
-        "IForest": (18, 4),
-        "OmniAnomaly": (-18, -26),
-        "USAD": (-18, -10),
-        "FITS": (-12, -20),
-        "TimesNet": (20, 2),
-        "RobustPCA": (16, -20),
-        "KNN": (-10, -18),
-        "TranAD": (-16, -16),
-        "AnomalyTransformer": (24, 0),
-        "CATCH": (-18, 38),
+        "PCA_Inductive": (12, 16),
+        "AutoEncoder": (14, 0),
+        "LSTMAD": (18, -8),
+        "CNN": (-12, -10),
+        "IForest": (16, 4),
+        "OmniAnomaly": (-16, -16),
+        "USAD": (-12, -2),
+        "FITS": (-12, -26),
+        "TimesNet": (14, -2),
+        "RobustPCA": (14, -14),
+        "KNN": (-10, -14),
+        "TranAD": (-10, -12),
+        "AnomalyTransformer": (20, 0),
+        "CATCH": (-20, -28),
     }
 
     def vram_to_area(mb: float) -> float:
-        return 28.0 + 0.14 * mb
+        return 26.0 + 0.12 * mb
 
-    fig, ax = plt.subplots(figsize=(10.6, 7.2))
+    fig = plt.figure(figsize=(14.0, 6.2))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.22, 1.0], wspace=0.22, left=0.065, right=0.985, top=0.88, bottom=0.23)
+    ax = fig.add_subplot(gs[0])
+    axz = fig.add_subplot(gs[1])
+
+    # Panel (a): full log-scale overview with non-occluding zoom rectangle
+    zoom_rect = Rectangle(
+        (3.0, 0.470), 29.0 - 3.0, 0.672 - 0.470,
+        facecolor="#FFF6EF", edgecolor="#555555", linestyle="--", linewidth=0.95, zorder=1,
+    )
+    ax.add_patch(zoom_rect)
+    ax.text(3.0, 0.676, "Zoom: Panel (b)", fontsize=7.2, color="#444444", style="italic", ha="left", va="bottom")
+
     for m, (sec, vus, vram, is_zc) in eff_table.items():
         if m == "OST_Fuse_Chunked":
-            ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["vermillion"], edgecolor="#111111", linewidth=1.6, alpha=0.95, zorder=6)
+            ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["vermillion"], edgecolor="#111111", linewidth=1.4, alpha=0.95, zorder=6)
         elif m == "OST_Fuse":
-            ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["orange"], edgecolor="#111111", linewidth=1.2, alpha=0.72, zorder=5)
+            ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["orange"], edgecolor="#111111", linewidth=1.1, alpha=0.72, zorder=5)
         elif is_zc:
-            ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["purple"], edgecolor="#222222", linewidth=1.1, alpha=0.92, zorder=5)
+            ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["purple"], edgecolor="#222222", linewidth=1.0, alpha=0.92, zorder=5)
         elif vram <= 0.5:
             ax.scatter(sec, vus, s=vram_to_area(0.0), marker="D", color=OI["sky"], edgecolor="#222222", linewidth=0.9, alpha=0.95, zorder=5)
         else:
             ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["green"], edgecolor="#222222", linewidth=0.8, alpha=0.72, zorder=4)
 
+        if m in cluster_keys:
+            continue
         dx, dy = offsets.get(m, (10, 6))
         base_lbl = labels_override.get(m, DISPLAY_NAMES.get(m, m))
-        suffix = f"\n({vram:.1f} MB)" if m in ("OST_Fuse_Chunked", "CNN_ZScore", "CATCH") else ""
-        # Defer top-right dense labels cleanly via inset
-        if m in ("OST_Fuse_Chunked", "OST_Fuse", "CNN_ZScore", "PCA", "LSTMAD_ZScore"):
-            continue
+        suffix = f"\n({vram:.1f} MB)" if m == "CATCH" else ""
         shrink_b = 18 if m == "CATCH" else (11 if m == "AnomalyTransformer" else 5)
         ax.annotate(
             f"{base_lbl}{suffix}",
             xy=(sec, vus), xytext=(dx, dy), textcoords="offset points",
             ha="right" if dx < 0 else "left",
             va="center" if dy == 0 else ("top" if dy < 0 else "bottom"),
-            fontsize=7.6, color="#7A2A5B" if is_zc else "#222222",
-            arrowprops=dict(arrowstyle="-", color="#777777", lw=0.65, shrinkA=0, shrinkB=shrink_b),
+            fontsize=7.3, color="#222222",
+            arrowprops=dict(arrowstyle="-", color="#777777", lw=0.6, shrinkA=0, shrinkB=shrink_b),
             zorder=7,
         )
 
-    # Zoomed inset placed strictly in empty upper-left quadrant with generous clearance from PCA (Ind.) & AutoEncoder
-    axins = ax.inset_axes([0.165, 0.560, 0.385, 0.385])
-    inset_keys = ("OST_Fuse_Chunked", "OST_Fuse", "CNN_ZScore", "PCA", "LSTMAD_ZScore")
-    ins_offsets = {
-        "OST_Fuse_Chunked": (8, 18),
-        "OST_Fuse": (0, 26),
-        "CNN_ZScore": (10, -4),
-        "PCA": (-8, -14),
-        "LSTMAD_ZScore": (10, -14),
+    ax.set_xscale("log")
+    ax.set_xlim(0.0055, 1300.0)
+    ax.set_ylim(0.06, 0.70)
+    ax.set_xlabel("Mean Train + Infer Runtime per Series (s, $\\log_{10}$ scale)")
+    ax.set_ylabel("Primary-20 VUS-PR (seed=42)")
+    ax.grid(True, which="major", linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
+    ax.set_title("(a) Full Accuracy–Runtime–VRAM Trade-Off (seed=42)", loc="left", pad=10)
+    handles = [
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["vermillion"], markeredgecolor="#111111", markersize=8.0, label="OST-Fuse (chunk=512, default)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["orange"], markeredgecolor="#111111", markersize=7.6, alpha=0.8, label="OST-Fuse (unchunked fast)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["purple"], markeredgecolor="#222222", markersize=7.2, alpha=0.9, label="Z-Score Controls (GPU)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["green"], markeredgecolor="#222222", markersize=7.2, alpha=0.8, label="Official Deep Baselines (GPU)"),
+        Line2D([0], [0], marker="D", color="w", markerfacecolor=OI["sky"], markeredgecolor="#222222", markersize=4.6, label="CPU Classical (0 MB)"),
+    ]
+    ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=7.0)
+
+    # Panel (b): side-by-side high-accuracy cluster zoom (zero occlusion)
+    zoom_specs = {
+        "OST_Fuse": ((3.25, 0.635), "left", "bottom"),
+        "OST_Fuse_Chunked": ((10.6, 0.625), "left", "bottom"),
+        "CNN_ZScore": ((3.28, 0.518), "left", "center"),
+        "LSTMAD_ZScore": ((12.2, 0.483), "center", "center"),
+        "PCA": ((27.0, 0.576), "right", "center"),
     }
-    ins_ha = {
-        "OST_Fuse_Chunked": "left",
-        "OST_Fuse": "center",
-        "CNN_ZScore": "left",
-        "PCA": "right",
-        "LSTMAD_ZScore": "left",
-    }
-    ins_va = {
-        "OST_Fuse_Chunked": "bottom",
-        "OST_Fuse": "bottom",
-        "CNN_ZScore": "center",
-        "PCA": "top",
-        "LSTMAD_ZScore": "top",
-    }
-    for m in inset_keys:
+    for m in cluster_keys:
         sec, vus, vram, is_zc = eff_table[m]
         if m == "OST_Fuse_Chunked":
-            axins.scatter(sec, vus, s=vram_to_area(vram), color=OI["vermillion"], edgecolor="#111111", linewidth=1.4, alpha=0.95, zorder=6)
+            axz.scatter(sec, vus, s=vram_to_area(vram), color=OI["vermillion"], edgecolor="#111111", linewidth=1.6, alpha=0.95, zorder=6)
         elif m == "OST_Fuse":
-            axins.scatter(sec, vus, s=vram_to_area(vram), color=OI["orange"], edgecolor="#111111", linewidth=1.1, alpha=0.72, zorder=5)
+            axz.scatter(sec, vus, s=vram_to_area(vram), color=OI["orange"], edgecolor="#111111", linewidth=1.2, alpha=0.72, zorder=5)
         elif is_zc:
-            axins.scatter(sec, vus, s=vram_to_area(vram), color=OI["purple"], edgecolor="#222222", linewidth=1.0, alpha=0.92, zorder=5)
+            axz.scatter(sec, vus, s=vram_to_area(vram), color=OI["purple"], edgecolor="#222222", linewidth=1.1, alpha=0.92, zorder=5)
         else:
-            axins.scatter(sec, vus, s=vram_to_area(0.0), marker="D", color=OI["sky"], edgecolor="#222222", linewidth=0.9, alpha=0.95, zorder=5)
-        dx, dy = ins_offsets[m]
+            axz.scatter(sec, vus, s=vram_to_area(0.0), marker="D", color=OI["sky"], edgecolor="#222222", linewidth=0.9, alpha=0.95, zorder=5)
+        (tx, ty), ha_lbl, va_lbl = zoom_specs[m]
         txt = labels_override.get(m, DISPLAY_NAMES.get(m, m))
         if m in ("OST_Fuse_Chunked", "CNN_ZScore", "OST_Fuse"):
             txt += f"\n({vram:.1f} MB)"
-        axins.annotate(
-            txt, xy=(sec, vus), xytext=(dx, dy), textcoords="offset points",
-            ha=ins_ha[m],
-            va=ins_va[m],
-            fontsize=6.3, fontweight="bold" if m == "OST_Fuse_Chunked" else "normal",
+        elif m == "PCA":
+            txt += f" ({vus:.4f}, CPU)"
+        else:
+            txt += f" ({vus:.4f}, {vram:.1f} MB)"
+        axz.annotate(
+            txt, xy=(sec, vus), xytext=(tx, ty), textcoords="data",
+            ha=ha_lbl, va=va_lbl,
+            fontsize=7.6, fontweight="bold" if m == "OST_Fuse_Chunked" else "normal",
             color=OI["vermillion"] if m == "OST_Fuse_Chunked" else ("#7A2A5B" if is_zc else "#222222"),
-            bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.88),
-            arrowprops=dict(arrowstyle="-", color="#777777", lw=0.6, shrinkA=1, shrinkB=5),
+            bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#CCCCCC", lw=0.5, alpha=0.92),
+            arrowprops=dict(arrowstyle="-", color="#666666", lw=0.75, shrinkA=2, shrinkB=7),
             zorder=7,
         )
-    axins.set_xscale("log")
-    axins.set_xlim(3.2, 26.5)
-    axins.set_ylim(0.468, 0.692)
-    axins.set_xticks([4, 6, 10, 15, 20])
-    axins.get_xaxis().set_major_formatter(mpl.ticker.ScalarFormatter())
-    axins.tick_params(labelsize=6.5, pad=2)
-    axins.set_facecolor("#FAFAFA")
-    axins.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.6)
-    axins.set_title("Cluster zoom (3.2–26 s)", fontsize=7.3, fontweight="bold", loc="left", pad=3)
-    ax.indicate_inset_zoom(axins, edgecolor="#555555", linewidth=0.85, linestyle="--")
 
-    ax.set_xscale("log")
-    ax.set_xlim(0.006, 1200.0)
-    ax.set_ylim(0.06, 0.68)
-    ax.set_xlabel("Mean Training/Inference Runtime per Series (s, $\\log_{10}$ scale)")
-    ax.set_ylabel("All-20 VUS-PR (seed=42)")
-    ax.grid(True, which="major", linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-    ax.set_title("Accuracy-Runtime-VRAM Trade-off (16 Official Models + 2 Z-Score Controls, seed=42)", loc="left", pad=10)
-    handles = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["vermillion"], markeredgecolor="#111111", markersize=8.5, label="OST-Fuse (chunk=512, default)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["orange"], markeredgecolor="#111111", markersize=8.0, alpha=0.8, label="OST-Fuse (unchunked fast)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["purple"], markeredgecolor="#222222", markersize=7.5, alpha=0.9, label="Z-Score Controls (GPU)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["green"], markeredgecolor="#222222", markersize=7.5, alpha=0.8, label="Official Deep Baselines (GPU)"),
-        Line2D([0], [0], marker="D", color="w", markerfacecolor=OI["sky"], markeredgecolor="#222222", markersize=4.6, label="CPU Classical (0 MB)"),
-    ]
-    ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=7.4)
+    axz.set_xscale("log")
+    axz.set_xlim(3.0, 29.0)
+    axz.set_ylim(0.470, 0.672)
+    axz.set_xticks([4, 6, 10, 15, 20, 25])
+    axz.get_xaxis().set_major_formatter(mpl.ticker.ScalarFormatter())
+    axz.set_xlabel("Mean Train + Infer Runtime per Series (s, $\\log_{10}$ scale)")
+    axz.set_ylabel("Primary-20 VUS-PR (seed=42)")
+    axz.set_facecolor("#FAFAFA")
+    axz.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
+    axz.set_title("(b) High-Accuracy Cluster Zoom (3–29 s)", loc="left", pad=10)
+
     size_refs = [50, 500, 2000, 7600]
     size_handles = [
         Line2D([0], [0], marker="o", color="w", markerfacecolor="#DDDDDD", markeredgecolor="#333333",
                markeredgewidth=0.7, markersize=float(np.sqrt(vram_to_area(mb))), label=f"{mb:,} MB")
         for mb in size_refs
     ]
-    fig.subplots_adjust(left=0.09, right=0.97, top=0.92, bottom=0.25)
-    fig.text(0.53, 0.125, "Bubble Area: Max Peak GPU VRAM", ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#333333")
+    fig.text(0.525, 0.115, "Bubble Area: Max Peak GPU VRAM", ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#333333")
     fig.legend(
         handles=size_handles,
-        loc="center", bbox_to_anchor=(0.53, 0.065), ncol=4,
-        columnspacing=2.6, handletextpad=1.6,
-        frameon=False, fontsize=7.8,
+        loc="center", bbox_to_anchor=(0.525, 0.058), ncol=4,
+        columnspacing=2.8, handletextpad=1.6,
+        frameon=False, fontsize=7.9,
     )
     save_both(fig, out_dir, "fig6_efficiency_pareto")
 
@@ -620,7 +614,7 @@ def plot_fig5_sensitivity(sens: dict, out_dir: Path) -> None:
     save_both(fig, out_dir, "fig5_sensitivity")
 
 
-def plot_fig3_balanced69(b69: dict, out_dir: Path) -> None:
+def plot_fig2_balanced69(b69: dict, out_dir: Path) -> None:
     apply_style()
     use_u = "uniform_s42" in b69
     overall = dict(b69["overall"])
@@ -639,11 +633,10 @@ def plot_fig3_balanced69(b69: dict, out_dir: Path) -> None:
 
     official_9 = sorted(list(b69["complete_models"]), key=lambda m: overall[m]["vus_pr"], reverse=True)
     controls_2 = sorted(["CNN_ZScore", "LSTMAD_ZScore"], key=lambda m: overall[m]["vus_pr"], reverse=True)
-    # Horizontal bar chart (top-to-bottom: Official 9, separator, Z-score Controls 2)
     ordered = official_9 + controls_2
 
-    fig = plt.figure(figsize=(14.4, 6.2))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.25, 1.0], wspace=0.26, left=0.125, right=0.98, bottom=0.16, top=0.86)
+    fig = plt.figure(figsize=(14.0, 6.2))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.12, 1.0], wspace=0.28, left=0.115, right=0.98, bottom=0.20, top=0.86)
     ax1 = fig.add_subplot(gs[0])
     gap = 0.65
     y = np.array([float(i) for i in range(len(official_9))] + [float(i) + gap for i in range(len(official_9), len(ordered))])
@@ -685,17 +678,17 @@ def plot_fig3_balanced69(b69: dict, out_dir: Path) -> None:
         Patch(facecolor=OI["purple"], edgecolor="#222222", label="Z-score Overall"),
         Patch(facecolor="#DFB0CC", edgecolor="#222222", label="Z-score FamMacro-17"),
     ]
-    ax1.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.48, -0.22), ncol=4, frameon=False, fontsize=7.6)
+    ax1.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.48, -0.18), ncol=4, frameon=False, fontsize=7.5)
 
     ax2 = fig.add_subplot(gs[1])
     mant, exp = f"{fr['p_value']:.2e}".split("e")
     title_b = f"(b) Friedman-Nemenyi CD (seed=42, $N=69, k=9$, Z-score ctrl.)\n$\\chi^2_F={chi2_val:.2f},\\; p={mant}\\times 10^{{{int(exp)}}}$"
     _draw_cd_panel(ax2, fr["avg_ranks"], cd_val, title_b, left_elbow=1.85, right_elbow=7.25)
-    save_both(fig, out_dir, "fig3_balanced69_generalization")
+    save_both(fig, out_dir, "fig2_balanced69_generalization")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate OST-Fuse publication figures 2-7 from results JSON logs (Fig. 1 is native LaTeX TikZ).")
+    parser = argparse.ArgumentParser(description="Generate OST-Fuse publication figures 2-7 from results JSON logs (Fig. 1 is drawn in LaTeX TikZ).")
     parser.add_argument("--results-dir", default="./results", help="Directory containing JSON result logs.")
     parser.add_argument("--out-dir", default="./figures", help="Output directory for PNG and PDF figures.")
     args = parser.parse_args()
@@ -709,8 +702,8 @@ def main():
     sens = json.loads((res_dir / "sensitivity_280.json").read_text(encoding="utf-8"))
     b69 = json.loads((res_dir / "balanced_69_summary.json").read_text(encoding="utf-8"))
 
-    plot_fig2_sota_and_cd(final_stats, summary_tables, out_dir)
-    plot_fig3_balanced69(b69, out_dir)
+    plot_fig2_balanced69(b69, out_dir)
+    plot_fig3_primary20_sota_and_cd(final_stats, summary_tables, out_dir)
     plot_fig4_ablation(summary_tables, stiefel_ablation, out_dir)
     plot_fig5_sensitivity(sens, out_dir)
     plot_fig6_efficiency(summary_tables, out_dir)
