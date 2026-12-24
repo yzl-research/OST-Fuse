@@ -131,6 +131,8 @@ def score_ost_fuse(
 
     basis_params = [p for n, p in model.named_parameters() if "subspace.basis" in n]
     other_params = [p for n, p in model.named_parameters() if "subspace.basis" not in n]
+    if model.subspace.rank > 0 and cfg.trainable_u:
+        assert len(basis_params) > 0, "Expected trainable Stiefel basis parameters in subspace.basis"
     param_groups = []
     if basis_params:
         param_groups.append({"params": basis_params, "weight_decay": 0.0})

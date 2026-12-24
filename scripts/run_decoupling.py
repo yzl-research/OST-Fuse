@@ -64,7 +64,7 @@ def measure_orthogonality_amp_vs_fp32(tr_norm: np.ndarray, hold_norm: np.ndarray
                 batch = np.stack([eval_norm[j : j + cfg.window_size] for j in range(i, min(i + 256, len(eval_norm) - cfg.window_size + 1))])
                 xb = torch.from_numpy(batch).to(device)
                 with torch.amp.autocast(device_type=device.type, enabled=amp_eval):
-                    _, e_perp, e_par, _ = model(xb)
+                    _, _, _, (e_perp, e_par, _) = model(xb)
                 ep = e_perp.double()
                 ea = e_par.double()
                 dots = (ep * ea).sum(dim=1).abs()
