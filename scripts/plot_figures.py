@@ -6,7 +6,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch, Rectangle
+from matplotlib.patches import Patch, Rectangle
 
 OI = {
     "orange": "#E69F00",
@@ -78,51 +78,37 @@ def apply_style() -> None:
             "mathtext.fontset": "stix",
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
-            "savefig.dpi": 300,
+            "svg.fonttype": "none",
+            "savefig.dpi": 600,
             "figure.facecolor": "white",
             "savefig.facecolor": "white",
         }
     )
 
 
-def save_both(fig, out_dir: Path, stem: str, pad_inches: float = 0.14) -> None:
+def save_both(fig, out_dir: Path, stem: str, pad_inches: float = 0.14, write_svg: bool = False) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    for ext in ("png", "pdf"):
+    fig.savefig(
+        out_dir / f"{stem}.pdf",
+        bbox_inches="tight",
+        pad_inches=pad_inches,
+        facecolor="white",
+    )
+    fig.savefig(
+        out_dir / f"{stem}.png",
+        dpi=600,
+        bbox_inches="tight",
+        pad_inches=pad_inches,
+        facecolor="white",
+    )
+    if write_svg:
         fig.savefig(
-            out_dir / f"{stem}.{ext}",
-            dpi=300,
+            out_dir / f"{stem}.svg",
             bbox_inches="tight",
             pad_inches=pad_inches,
             facecolor="white",
         )
     plt.close(fig)
-
-
-def draw_box(
-    ax, x, y, w, h, title, body, facecolor, edgecolor, title_color="#111111", lw=1.4,
-    title_size=9.8, body_size=8.8,
-):
-    patch = FancyBboxPatch(
-        (x, y), w, h, boxstyle="round,pad=0.011,rounding_size=0.018",
-        facecolor=facecolor, edgecolor=edgecolor, linewidth=lw, zorder=3,
-    )
-    ax.add_patch(patch)
-    cx = x + w / 2.0
-    if body:
-        ax.text(cx, y + h * 0.74, title, ha="center", va="center", fontsize=title_size, fontweight="bold", color=title_color, zorder=4)
-        ax.text(cx, y + h * 0.35, body, ha="center", va="center", fontsize=body_size, color="#222222", linespacing=1.28, zorder=4)
-    else:
-        ax.text(cx, y + h * 0.50, title, ha="center", va="center", fontsize=title_size - 0.3, fontweight="bold", color=title_color, zorder=4)
-
-
-def draw_arrow(ax, start, end, color="#333333", rad=0.0, lw=1.5):
-    ax.add_patch(
-        FancyArrowPatch(
-            start, end, connectionstyle=f"arc3,rad={rad}",
-            arrowstyle="-|>,head_length=5.8,head_width=3.3",
-            color=color, linewidth=lw, zorder=5,
-        )
-    )
 
 
 def find_maximal_cliques(ranks: list[float], cd: float) -> list[tuple[int, int]]:
@@ -221,14 +207,14 @@ def plot_fig3_primary20_sota_and_cd(final_stats: dict, summary_tables: dict, out
     ]
     ax1.bar(x, vals, color=colors, edgecolor="#222222", linewidth=0.6, zorder=3)
     ax1.set_xticks(x)
-    ax1.set_xticklabels([DISPLAY_NAMES.get(m, m) for m in ordered], rotation=32, ha="right", fontsize=8.0)
+    ax1.set_xticklabels([DISPLAY_NAMES.get(m, m) for m in ordered], rotation=32, ha="right", rotation_mode="anchor", fontsize=8.1)
     ax1.set_ylabel("Mean VUS-PR (All-20, seed=42)")
     ax1.set_ylim(0.0, max(vals) * 1.24)
     ax1.set_title("(a) Primary-20 VUS-PR: OST-Fuse + 15 Official Baselines + 2 Z-Score Controls (seed=42)", loc="left", pad=8)
     ax1.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
     for xi, (m, vi) in enumerate(zip(ordered, vals)):
         ax1.text(
-            xi, vi + 0.012, f"{vi:.3f}", ha="center", va="bottom", fontsize=6.8, rotation=90,
+            xi, vi + 0.014, f"{vi:.3f}", ha="left", va="center", fontsize=7.4, rotation=90, rotation_mode="anchor",
             fontweight="bold" if m == "OST_Fuse" else "normal",
             color=OI["vermillion"] if m == "OST_Fuse" else ("#7A2A5B" if m in z_controls else "#222222"),
         )
@@ -277,7 +263,7 @@ def plot_fig4_ablation(summary_tables: dict, stiefel_ablation: dict, out_dir: Pa
         sig_mark = "*" if pv < 0.05 else ""
         ax1.text(d - 0.0025 if d < 0 else d + 0.0025, yi, f"{d:+.4f}{sig_mark}", va="center", ha="right" if d < 0 else "left", fontsize=7.4, fontweight="bold" if pv < 0.05 else "normal")
     ax1.set_yticks(y)
-    ax1.set_yticklabels([r[1] for r in rows], fontsize=7.8)
+    ax1.set_yticklabels([r[1] for r in rows], fontsize=8.0)
     ax1.set_xlabel(f"$\\Delta$ All-20 VUS-PR vs. OST-Fuse ({ost_pr:.4f})")
     ax1.set_title("(a) Single-Axis Ablations (All-20, 3-seed mean)", loc="left", pad=10)
     ax1.xaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
@@ -285,7 +271,7 @@ def plot_fig4_ablation(summary_tables: dict, stiefel_ablation: dict, out_dir: Pa
         Patch(facecolor=OI["vermillion"], edgecolor="#222222", alpha=0.95, label="* $p < 0.05$ (Wilcoxon)"),
         Patch(facecolor="#BBBBBB", edgecolor="#222222", alpha=0.58, hatch="///", label="n.s. ($p \\geq 0.05$)"),
     ]
-    ax1.legend(handles=sig_handles, loc="upper left", frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=6.9)
+    ax1.legend(handles=sig_handles, loc="upper left", frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=7.5)
 
     oc = stiefel_ablation["summary_variants"]
     spec = [
@@ -303,9 +289,9 @@ def plot_fig4_ablation(summary_tables: dict, stiefel_ablation: dict, out_dir: Pa
     ax2.bar(xb, means, yerr=stds, width=0.58, color=[c for _, _, c in spec], edgecolor="#222222", linewidth=0.6, capsize=3.5, zorder=3)
     ax2.axhline(means[0], color=OI["blue"], linestyle="--", linewidth=0.9, alpha=0.55, zorder=2)
     for xi, mv, sv in zip(xb, means, stds):
-        ax2.text(xi, mv + sv + 0.0085, f"{mv:.4f}\n±{sv:.4f}", ha="center", va="bottom", fontsize=6.5, fontweight="bold" if xi == 0 else "normal", color=OI["blue"] if xi == 0 else "#222222")
+        ax2.text(xi, mv + sv + 0.0085, f"{mv:.4f}\n±{sv:.4f}", ha="center", va="bottom", fontsize=7.1, fontweight="bold" if xi == 0 else "normal", color=OI["blue"] if xi == 0 else "#222222")
     ax2.set_xticks(xb)
-    ax2.set_xticklabels([lbl for _, lbl, _ in spec], rotation=0, ha="center", fontsize=7.2)
+    ax2.set_xticklabels([lbl for _, lbl, _ in spec], rotation=0, ha="center", rotation_mode="anchor", fontsize=7.6)
     ax2.set_ylim(0.44, 0.652)
     ax2.set_ylabel("All-20 Mean VUS-PR (3-seed ± s.d.)")
     ax2.set_title("(b) 3-Seed Stiefel Adaptation & Stop-Gradient", loc="left", pad=10)
