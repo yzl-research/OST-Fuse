@@ -6,7 +6,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
-from matplotlib.patches import Patch, Rectangle
+from matplotlib.patches import Patch
 
 OI = {
     "orange": "#E69F00",
@@ -17,15 +17,12 @@ OI = {
     "purple": "#CC79A7",
     "black": "#111111",
     "dark": "#2B2B2B",
-    "light_blue": "#EAF3FA",
-    "light_orange": "#FDF1E8",
-    "light_green": "#EAF7F2",
+    "gray": "#8C939D",
     "light_gray": "#F4F5F7",
-    "light_purple": "#F8EEF4",
 }
 
 DISPLAY_NAMES = {
-    "OST_Fuse": "OST-Fuse (Ours)",
+    "OST_Fuse": "OST-Fuse (Probe)",
     "PCA": "PCA (trans.)",
     "PCA_Inductive": "PCA (Inductive)",
     "CNN_ZScore": "CNN (Z-score)",
@@ -45,33 +42,16 @@ DISPLAY_NAMES = {
     "AnomalyTransformer": "AnomalyTrans.",
 }
 
-ABLATION_LABELS = {
-    "ab_UnprojTemporal": "Unprojected Temporal (no $\\mathcal{S}$)",
-    "ab_SubspaceOnly": "Subspace Branch Only ($e_{\\perp}$)",
-    "ab_TemporalOnly": "Temporal Branch Only ($e_{\\parallel}$)",
-    "ab_GaussianRMS": "Gaussian RMS Fusion ($\\nu\\to\\infty$)",
-    "ab_UnprojFusion": "Unprojected Dual Fusion",
-    "ab_NoDilation": "Unit Dilation (3-Layer, RF=13)",
-    "ab_PlusStaticMah_3Branch": "+ Static Mahalanobis (3-Branch)",
-    "ab_RandInit": "Random Stiefel Init.",
-    "ab_PlusFFT": "+ rFFT Spectral Add-on",
-    "ab_PlusHeteroNLL": "+ Heteroscedastic NLL Add-on",
-    "ab_NarrowConv_RF7": "2-Layer Narrow Conv (RF=7)",
-    "ab_FrozenU0": "Frozen PCA Basis ($U_0$)",
-    "ab_NoStopGrad": "w/o Stop-Gradient ($U$)",
-    "ab_ForcedRank1": "Forced $r=1$ (no bypass)",
-}
-
 
 def apply_style() -> None:
     mpl.rcParams.update(
         {
             "font.family": "sans-serif",
             "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-            "font.size": 8.8,
-            "axes.titlesize": 10.0,
+            "font.size": 8.6,
+            "axes.titlesize": 9.8,
             "axes.titleweight": "bold",
-            "axes.labelsize": 9.2,
+            "axes.labelsize": 8.9,
             "axes.labelweight": "bold",
             "axes.spines.top": False,
             "axes.spines.right": False,
@@ -86,28 +66,10 @@ def apply_style() -> None:
     )
 
 
-def save_both(fig, out_dir: Path, stem: str, pad_inches: float = 0.14, write_svg: bool = False) -> None:
+def save_both(fig, out_dir: Path, stem: str, pad_inches: float = 0.14) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(
-        out_dir / f"{stem}.pdf",
-        bbox_inches="tight",
-        pad_inches=pad_inches,
-        facecolor="white",
-    )
-    fig.savefig(
-        out_dir / f"{stem}.png",
-        dpi=600,
-        bbox_inches="tight",
-        pad_inches=pad_inches,
-        facecolor="white",
-    )
-    if write_svg:
-        fig.savefig(
-            out_dir / f"{stem}.svg",
-            bbox_inches="tight",
-            pad_inches=pad_inches,
-            facecolor="white",
-        )
+    fig.savefig(out_dir / f"{stem}.pdf", bbox_inches="tight", pad_inches=pad_inches, facecolor="white")
+    fig.savefig(out_dir / f"{stem}.png", dpi=600, bbox_inches="tight", pad_inches=pad_inches, facecolor="white")
     plt.close(fig)
 
 
@@ -128,573 +90,491 @@ def _draw_cd_panel(ax, avg_ranks: dict, cd: float, title: str, left_elbow: float
     s_names = [kv[0] for kv in items]
     s_ranks = [float(kv[1]) for kv in items]
     k = len(s_names)
-    dense = k > 12
-
-    ax.set_xlim(-3.8 if dense else -1.4, k + (4.9 if dense else 3.2))
-    y_axis = 0.80 if dense else 0.78
+    ax.set_xlim(-1.8, k + 3.4)
+    y_axis = 0.78
     ax.set_ylim(-0.02, 1.09)
     ax.axis("off")
 
     ax.plot([1, k], [y_axis, y_axis], color="#222222", linewidth=1.35, zorder=3)
     for tick in range(1, k + 1):
         ax.plot([tick, tick], [y_axis, y_axis + 0.022], color="#222222", linewidth=1.0)
-        ax.text(tick, y_axis + 0.033, str(tick), ha="center", va="bottom", fontsize=7.8 if dense else 8.0, color="#222222")
+        ax.text(tick, y_axis + 0.033, str(tick), ha="center", va="bottom", fontsize=8.0, color="#222222")
     ax.text((1 + k) / 2.0, y_axis + 0.095, "Average Rank (1 = Best)", ha="center", va="bottom", fontsize=8.8, fontweight="bold")
 
     cd_x0, cd_y = 1.0, 0.995
     ax.plot([cd_x0, cd_x0 + cd], [cd_y, cd_y], color=OI["vermillion"], linewidth=2.2)
     ax.plot([cd_x0, cd_x0], [cd_y - 0.018, cd_y + 0.018], color=OI["vermillion"], linewidth=1.8)
     ax.plot([cd_x0 + cd, cd_x0 + cd], [cd_y - 0.018, cd_y + 0.018], color=OI["vermillion"], linewidth=1.8)
-    ax.text(cd_x0 + cd / 2.0 + (0.25 if dense else 0.35), cd_y + 0.020, f"CD = {cd:.3f} (Nemenyi, $\\alpha=0.05$)", ha="center", va="bottom", fontsize=8.1, fontweight="bold", color=OI["vermillion"])
+    ax.text(cd_x0 + cd / 2.0 + 0.35, cd_y + 0.022, f"CD = {cd:.3f} (Nemenyi, $\\alpha=0.05$)", ha="center", va="bottom", fontsize=8.1, fontweight="bold", color=OI["vermillion"])
 
     cliques = find_maximal_cliques(s_ranks, cd)
     if cliques:
-        c_top = y_axis - (0.044 if dense else 0.055)
-        c_bot = 0.455 if dense else 0.56
-        bar_ys = np.linspace(c_top, c_bot, len(cliques))
-        for c_i, (c_y, (ci, cj)) in enumerate(zip(bar_ys, cliques)):
-            # Highlight top clique containing rank-1 OST-Fuse distinctly
-            is_top = (ci == 0)
-            ax.plot(
-                [s_ranks[ci] - 0.09, s_ranks[cj] + 0.09], [c_y, c_y],
-                color=OI["vermillion"] if (dense and is_top) else "#333333",
-                linewidth=2.3 if dense else 2.8, solid_capstyle="round", zorder=5,
-                alpha=0.92 if is_top else 0.72,
-            )
+        bar_ys = np.linspace(0.72, 0.56, len(cliques))
+        for c_y, (ci, cj) in zip(bar_ys, cliques):
+            ax.plot([s_ranks[ci] - 0.08, s_ranks[cj] + 0.08], [c_y, c_y], color=OI["vermillion"] if ci == 0 else "#333333", linewidth=2.6, solid_capstyle="round", zorder=5, alpha=0.88 if ci == 0 else 0.72)
 
     n_left = (k + 1) // 2
     n_right = k - n_left
-    y_top_lbl = 0.40 if dense else 0.50
-    y_bot_lbl = 0.01 if dense else 0.06
-    left_ys = np.linspace(y_top_lbl, y_bot_lbl, n_left)
-    right_ys = np.linspace(y_top_lbl, y_bot_lbl, n_right)
+    left_ys = np.linspace(0.48, 0.05, n_left)
+    right_ys = np.linspace(0.48, 0.05, n_right)
 
     for idx in range(n_left):
         r_val, m_key = s_ranks[idx], s_names[idx]
-        is_ours = m_key == "OST_Fuse"
-        col = OI["vermillion"] if is_ours else "#333333"
+        col = OI["vermillion"] if m_key == "OST_Fuse" else (OI["blue"] if m_key == "CNN" else "#333333")
         y_l = float(left_ys[idx])
-        ax.plot([r_val, r_val, left_elbow], [y_axis, y_l, y_l], color=col, linewidth=1.7 if is_ours else 0.85, alpha=1.0 if is_ours else 0.72, zorder=2)
-        ax.scatter([r_val], [y_axis], color=col, s=28 if is_ours else 14, zorder=4)
-        ax.text(left_elbow - 0.12, y_l, f"{DISPLAY_NAMES.get(m_key, m_key)} ({r_val:.2f})", ha="right", va="center", fontsize=8.0 if dense else 7.9, fontweight="bold" if is_ours else "normal", color=col)
+        ax.plot([r_val, r_val, left_elbow], [y_axis, y_l, y_l], color=col, linewidth=1.5 if m_key in ("OST_Fuse", "CNN") else 0.85, alpha=0.95, zorder=2)
+        ax.scatter([r_val], [y_axis], color=col, s=24 if m_key in ("OST_Fuse", "CNN") else 14, zorder=4)
+        ax.text(left_elbow - 0.12, y_l, f"{DISPLAY_NAMES.get(m_key, m_key)} ({r_val:.2f})", ha="right", va="center", fontsize=8.0, fontweight="bold" if m_key in ("OST_Fuse", "CNN") else "normal", color=col)
 
     for j_idx, idx in enumerate(range(k - 1, n_left - 1, -1)):
         r_val, m_key = s_ranks[idx], s_names[idx]
         y_r = float(right_ys[n_right - 1 - j_idx])
-        ax.plot([r_val, r_val, right_elbow], [y_axis, y_r, y_r], color="#333333", linewidth=0.85, alpha=0.72, zorder=2)
+        ax.plot([r_val, r_val, right_elbow], [y_axis, y_r, y_r], color="#333333", linewidth=0.85, alpha=0.75, zorder=2)
         ax.scatter([r_val], [y_axis], color="#333333", s=14, zorder=4)
-        ax.text(right_elbow + 0.12, y_r, f"({r_val:.2f}) {DISPLAY_NAMES.get(m_key, m_key)}", ha="left", va="center", fontsize=8.0 if dense else 7.9, color="#333333")
-
+        ax.text(right_elbow + 0.12, y_r, f"({r_val:.2f}) {DISPLAY_NAMES.get(m_key, m_key)}", ha="left", va="center", fontsize=8.0, color="#333333")
     ax.set_title(title, loc="left", pad=8)
 
 
-def plot_fig3_primary20_sota_and_cd(final_stats: dict, summary_tables: dict, out_dir: Path) -> None:
+def plot_fig2_zscore_paradox(ds: dict, wd: dict, out_dir: Path) -> None:
     apply_style()
-    tbl = summary_tables["primary20_s42_table"]
-    s42_vus_pr = {m: float(v["vus_pr"]) for m, v in tbl.items()}
-    z_controls = {m for m, v in tbl.items() if v.get("is_zscore_control")}
-    ordered = sorted(s42_vus_pr.keys(), key=lambda m: s42_vus_pr[m], reverse=True)
-    fn = final_stats["equal_seed_s42"]["friedman_vus_pr"]
+    fig = plt.figure(figsize=(13.0, 5.1))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.12, 1.0, 1.08], wspace=0.33)
 
-    fig = plt.figure(figsize=(12.2, 10.6))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.05, 1.38], hspace=0.42)
-    ax1 = fig.add_subplot(gs[0])
-    x = np.arange(len(ordered))
-    vals = [s42_vus_pr[m] for m in ordered]
-    colors = [
-        OI["vermillion"] if m == "OST_Fuse" else (OI["purple"] if m in z_controls else OI["blue"])
-        for m in ordered
-    ]
-    ax1.bar(x, vals, color=colors, edgecolor="#222222", linewidth=0.6, zorder=3)
-    ax1.set_xticks(x)
-    ax1.set_xticklabels([DISPLAY_NAMES.get(m, m) for m in ordered], rotation=32, ha="right", rotation_mode="anchor", fontsize=8.1)
-    ax1.set_ylabel("Mean VUS-PR (All-20, seed=42)")
-    ax1.set_ylim(0.0, max(vals) * 1.24)
-    ax1.set_title("(a) Primary-20 VUS-PR: OST-Fuse + 15 Official Baselines + 2 Z-Score Controls (seed=42)", loc="left", pad=8)
-    ax1.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-    for xi, (m, vi) in enumerate(zip(ordered, vals)):
-        ax1.text(
-            xi, vi + 0.014, f"{vi:.3f}", ha="left", va="center", fontsize=7.4, rotation=90, rotation_mode="anchor",
-            fontweight="bold" if m == "OST_Fuse" else "normal",
-            color=OI["vermillion"] if m == "OST_Fuse" else ("#7A2A5B" if m in z_controls else "#222222"),
-        )
-    leg_handles = [
-        Patch(facecolor=OI["vermillion"], edgecolor="#222222", linewidth=0.6, label="OST-Fuse (Ours)"),
-        Patch(facecolor=OI["blue"], edgecolor="#222222", linewidth=0.6, label="Official Baselines (15)"),
-        Patch(facecolor=OI["purple"], edgecolor="#222222", linewidth=0.6, label="Z-Score Controls (2)"),
-    ]
-    ax1.legend(handles=leg_handles, loc="upper right", frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=8.0, ncol=3)
-
-    ax2 = fig.add_subplot(gs[1])
-    mant, exp = f"{fn['p_value']:.2e}".split("e")
-    title_b = f"(b) Friedman-Nemenyi CD (seed=42, $N=20, k=16$, Table 3 ranks, $\\chi^2_F={fn['chi2_F']:.2f}, p={mant}\\times 10^{{{int(exp)}}}$)"
-    _draw_cd_panel(ax2, fn["avg_ranks"], float(fn["nemenyi_cd_005"]), title_b, left_elbow=0.70, right_elbow=16.05)
-    save_both(fig, out_dir, "fig3_primary20_sota_and_cd")
-
-
-def plot_fig4_ablation(summary_tables: dict, stiefel_ablation: dict, out_dir: Path) -> None:
-    apply_style()
-    ab = summary_tables["ablation_summary"]
-    ost_pr = ab["OST_Fuse"]["all_20"]["vus_pr"]
-    rows = []
-    for k, block in ab.items():
-        if k == "OST_Fuse":
-            continue
-        mv = float(block["all_20"]["vus_pr"])
-        pv = block.get("p20")
-        rows.append((k, ABLATION_LABELS.get(k, k), mv, mv - ost_pr, float(pv) if pv is not None else 1.0))
-    rows.sort(key=lambda r: r[3])
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.6, 5.4), gridspec_kw={"width_ratios": [1.18, 1.18], "wspace": 0.28})
-    y = np.arange(len(rows))
-    deltas = [r[3] for r in rows]
-    pvals = [r[4] for r in rows]
-    cols = [OI["vermillion"] if d <= -0.014 else (OI["orange"] if d < 0 else OI["green"]) for d in deltas]
-    ax1.axvline(0.0, color="#222222", linewidth=1.2, zorder=3)
-    ax1.axvspan(-0.005, 0.005, color=OI["light_gray"], alpha=0.5, zorder=1)
-    for yi, d, c, pv in zip(y, deltas, cols, pvals):
-        sig = pv < 0.05
-        ax1.barh(
-            yi, d, height=0.62, color=c, edgecolor="#222222", linewidth=0.7 if sig else 0.55,
-            alpha=0.95 if sig else 0.58, hatch="" if sig else "///", zorder=3,
-        )
-    ax1.set_xlim(min(deltas) - 0.050, max(0.044, max(deltas) + 0.044))
-    for yi, (_, _, _, d, pv) in enumerate(rows):
-        sig_mark = "*" if pv < 0.05 else ""
-        ax1.text(d - 0.0025 if d < 0 else d + 0.0025, yi, f"{d:+.4f}{sig_mark}", va="center", ha="right" if d < 0 else "left", fontsize=7.4, fontweight="bold" if pv < 0.05 else "normal")
-    ax1.set_yticks(y)
-    ax1.set_yticklabels([r[1] for r in rows], fontsize=8.0)
-    ax1.set_xlabel(f"$\\Delta$ All-20 VUS-PR vs. OST-Fuse ({ost_pr:.4f})")
-    ax1.set_title("(a) Single-Axis Ablations (All-20, 3-seed mean)", loc="left", pad=10)
-    ax1.xaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-    sig_handles = [
-        Patch(facecolor=OI["vermillion"], edgecolor="#222222", alpha=0.95, label="* $p < 0.05$ (Wilcoxon)"),
-        Patch(facecolor="#BBBBBB", edgecolor="#222222", alpha=0.58, hatch="///", label="n.s. ($p \\geq 0.05$)"),
-    ]
-    ax1.legend(handles=sig_handles, loc="upper left", frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=7.5)
-
-    oc = stiefel_ablation["summary_variants"]
-    spec = [
-        ("OST_Lean", "OST-Fuse\n(Core)", OI["blue"]),
-        ("ab_NoStopGrad", "w/o\nStop-Grad", OI["orange"]),
-        ("ab_PlusHeteroNLL", "+ Hetero.\nNLL", OI["green"]),
-        ("ab_PlusFFT", "+ rFFT\nAdd-on", OI["green"]),
-        ("OST_FrozenU0", "Frozen\nPCA (MSE)", OI["vermillion"]),
-        ("OST_FrozenU0_Hetero", "Frozen\nPCA (NLL)", OI["vermillion"]),
-        ("OST_FrozenU0_Narrow2L", "Frozen\nPCA (2L)", OI["sky"]),
-    ]
-    xb = np.arange(len(spec))
-    means = [oc[k]["all20_vus_pr_mean"] for k, _, _ in spec]
-    stds = [oc[k]["all20_vus_pr_std_ddof1"] for k, _, _ in spec]
-    ax2.bar(xb, means, yerr=stds, width=0.58, color=[c for _, _, c in spec], edgecolor="#222222", linewidth=0.6, capsize=3.5, zorder=3)
-    ax2.axhline(means[0], color=OI["blue"], linestyle="--", linewidth=0.9, alpha=0.55, zorder=2)
-    for xi, mv, sv in zip(xb, means, stds):
-        ax2.text(xi, mv + sv + 0.0085, f"{mv:.4f}\n±{sv:.4f}", ha="center", va="bottom", fontsize=7.1, fontweight="bold" if xi == 0 else "normal", color=OI["blue"] if xi == 0 else "#222222")
-    ax2.set_xticks(xb)
-    ax2.set_xticklabels([lbl for _, lbl, _ in spec], rotation=0, ha="center", rotation_mode="anchor", fontsize=7.6)
-    ax2.set_ylim(0.44, 0.652)
-    ax2.set_ylabel("All-20 Mean VUS-PR (3-seed ± s.d.)")
-    ax2.set_title("(b) 3-Seed Stiefel Adaptation & Stop-Gradient", loc="left", pad=10)
-    ax2.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-    fig.subplots_adjust(left=0.22)
-    save_both(fig, out_dir, "fig4_ablation_delta", pad_inches=0.18)
-
-
-def _extract_spans(label: np.ndarray):
-    padded = np.concatenate([[0], label, [0]])
-    starts = np.where((padded[:-1] == 0) & (padded[1:] == 1))[0]
-    ends = np.where((padded[:-1] == 1) & (padded[1:] == 0))[0]
-    return list(zip(starts.tolist(), ends.tolist()))
-
-
-def plot_fig7_case_studies(traces_json: dict, out_dir: Path) -> None:
-    apply_style()
-    traces = traces_json["datasets"] if "datasets" in traces_json else traces_json
-    case_specs = [
-        ("SMAP", "(a) SMAP — Temporal Dominance", (3000, 4400)),
-        ("Daphnet", "(b) Daphnet — Balanced Dual Cueing", (7800, 11800)),
-        ("SMD_2", "(c) SMD_2 — Joint Subspace-Temporal Cueing", (17500, 22500)),
-    ]
-    fig, axes = plt.subplots(3, 2, figsize=(13.0, 8.2), gridspec_kw={"width_ratios": [1.35, 1.0], "wspace": 0.18, "hspace": 0.44})
-    for row_i, (key, title_prefix, z_default) in enumerate(case_specs):
-        d = traces[key]
-        t = np.asarray(d["t"], dtype=np.int32)
-        ep = np.asarray(d["e_perp_log"], dtype=np.float64)
-        et = np.asarray(d["e_par_log"], dtype=np.float64)
-        so = np.asarray(d["score"], dtype=np.float64)
-        lbl = np.asarray(d["label"], dtype=np.int32)
-        spans = _extract_spans(lbl)
-        ymax = float(max(ep.max(), et.max(), so.max())) * 1.15
-
-        # Pick an informative anomaly window containing a visible span
-        if spans:
-            best_span = max(spans, key=lambda sp: sp[1] - sp[0])
-            t0_s, t1_s = int(t[best_span[0]]), int(t[min(best_span[1], len(t) - 1)])
-            pad = max(250, int(0.6 * (t1_s - t0_s)))
-            z0 = max(int(t[0]), t0_s - pad)
-            z1 = min(int(t[-1]), t1_s + pad)
-        else:
-            z0, z1 = z_default
-
-        ax_full, ax_zoom = axes[row_i, 0], axes[row_i, 1]
-        for st_i, en_i in spans:
-            en_idx = min(en_i, len(t) - 1)
-            ax_full.axvspan(t[st_i], t[en_idx], color=OI["vermillion"], alpha=0.14, zorder=1)
-            ax_zoom.axvspan(t[st_i], t[en_idx], color=OI["vermillion"], alpha=0.14, zorder=1)
-
-        # Full timeline (thin semi-transparent curves so macroscopic regimes stay legible)
-        ax_full.plot(t, ep, color=OI["blue"], linewidth=0.65, alpha=0.78, label="Spatial $\\log(1+\\tilde{z}_{\\perp}^2)$", zorder=3)
-        ax_full.plot(t, et, color=OI["green"], linewidth=0.65, linestyle="--", alpha=0.78, label="Temporal $\\log(1+\\tilde{z}_{\\parallel}^2)$", zorder=4)
-        ax_full.plot(t, so, color=OI["vermillion"], linewidth=0.65, alpha=0.40, label="Fused $S_{\\mathrm{OST}}(t)$", zorder=2)
-        ax_full.axvspan(z0, z1, facecolor="none", edgecolor="#333333", linewidth=1.1, linestyle=":", zorder=5)
-        ax_full.set_xlim(int(t[0]), int(t[-1]))
-        ax_full.set_ylim(0.0, ymax)
-        ax_full.set_ylabel("Marginal Log-Energy")
-        ax_full.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-        ax_full.set_title(f"{title_prefix}  |  VUS-PR={d['full_vus_pr_s42']:.4f} (3-seed: {d['full_vus_pr_3seed']:.4f})", loc="left", pad=5, fontsize=9.2)
-
-        # Zoomed window clearly exposing branch separation
-        mask = (t >= z0) & (t <= z1)
-        if mask.sum() > 2:
-            tz = t[mask]
-            epz, etz, soz = ep[mask], et[mask], so[mask]
-            ymz = float(max(epz.max(), etz.max(), soz.max(), 1.0)) * 1.16
-        else:
-            tz, epz, etz, soz, ymz = t, ep, et, so, ymax
-        ax_zoom.plot(tz, epz, color=OI["blue"], linewidth=1.35, alpha=0.95, zorder=3)
-        ax_zoom.plot(tz, etz, color=OI["green"], linewidth=1.30, linestyle="--", alpha=0.95, zorder=4)
-        ax_zoom.plot(tz, soz, color=OI["vermillion"], linewidth=1.25, alpha=0.72, zorder=2)
-        ax_zoom.set_xlim(z0, z1)
-        ax_zoom.set_ylim(0.0, ymz)
-        ax_zoom.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-        ax_zoom.set_title(f"Zoomed window: $t \\in [{z0:,}, {z1:,}]$", loc="left", pad=5, fontsize=9.0, color="#333333")
-
-    axes[-1, 0].set_xlabel("Test Time Step ($t$)")
-    axes[-1, 1].set_xlabel("Test Time Step ($t$, zoomed)")
-    handles, labels = axes[0, 0].get_legend_handles_labels()
-    handles.append(Patch(facecolor=OI["vermillion"], alpha=0.22, edgecolor="none"))
-    labels.append("Ground-truth anomaly span")
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.985), ncol=4, frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=8.4)
-    fig.subplots_adjust(top=0.91, left=0.065, right=0.98, bottom=0.07)
-    save_both(fig, out_dir, "fig7_orthogonal_case_studies")
-
-
-def plot_fig6_efficiency(summary_tables: dict, out_dir: Path) -> None:
-    apply_style()
-    eff_raw = summary_tables["primary20_efficiency_s42"]
-    eff_table = {
-        k: (float(v["sec_mean"]), float(v["vus_pr_s42"]), float(v["vram_max_mb"]), bool(v.get("is_zscore_control")))
-        for k, v in eff_raw.items()
-    }
-    labels_override = {
-        "OST_Fuse_Chunked": f"OST-Fuse\n(chunk=512, {eff_raw['OST_Fuse_Chunked']['vus_pr_s42']:.4f})",
-        "OST_Fuse": f"OST-Fuse\n(unchunked, {eff_raw['OST_Fuse']['vus_pr_s42']:.4f})",
-    }
-    cluster_keys = ("OST_Fuse_Chunked", "OST_Fuse", "CNN_ZScore", "PCA", "LSTMAD_ZScore")
-    offsets = {
-        "PCA_Inductive": (12, 16),
-        "AutoEncoder": (14, 0),
-        "LSTMAD": (18, -8),
-        "CNN": (-12, -10),
-        "IForest": (16, 4),
-        "OmniAnomaly": (-16, -16),
-        "USAD": (-12, -2),
-        "FITS": (-12, -26),
-        "TimesNet": (14, -2),
-        "RobustPCA": (14, -14),
-        "KNN": (-10, -14),
-        "TranAD": (-10, -12),
-        "AnomalyTransformer": (20, 0),
-        "CATCH": (-20, -28),
-    }
-
-    def vram_to_area(mb: float) -> float:
-        return 26.0 + 0.12 * mb
-
-    fig = plt.figure(figsize=(14.0, 6.2))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.22, 1.0], wspace=0.22, left=0.065, right=0.985, top=0.88, bottom=0.23)
-    ax = fig.add_subplot(gs[0])
-    axz = fig.add_subplot(gs[1])
-
-    # Panel (a): full log-scale overview with non-occluding zoom rectangle
-    zoom_rect = Rectangle(
-        (3.0, 0.470), 29.0 - 3.0, 0.672 - 0.470,
-        facecolor="#FFF6EF", edgecolor="#555555", linestyle="--", linewidth=0.95, zorder=1,
+    # Panel (a): Dedup-17 9-architecture Before vs After Z-score (dumbbell)
+    ax_a = fig.add_subplot(gs[0, 0])
+    d17_order = ["CNN", "OmniAnomaly", "USAD", "TranAD", "LSTMAD", "TimesNet", "FITS", "AutoEncoder", "AnomalyTransformer"]
+    y = np.arange(len(d17_order))[::-1]
+    pca_ref = ds["p20_all16_before_after_z"]["dedup17"]["models"]["PCA"]["raw_pr"]
+    ost_ref = ds["p20_all16_before_after_z"]["dedup17"]["models"]["OST_Fuse"]["raw_pr"]
+    ax_a.axvline(pca_ref, color=OI["gray"], linestyle="--", linewidth=1.1, label=f"PCA (trans.) {pca_ref:.3f}")
+    ax_a.axvline(ost_ref, color=OI["vermillion"], linestyle=":", linewidth=1.2, label=f"OST-Fuse {ost_ref:.3f}")
+    for yi, m in zip(y, d17_order):
+        r = ds["p20_zscore_9arch"][m]["dedup17"]["raw_pr"]
+        z = ds["p20_zscore_9arch"][m]["dedup17"]["z_pr"]
+        col = OI["vermillion"] if z < r else OI["blue"]
+        ax_a.plot([r, z], [yi, yi], color=col, linewidth=2.2, zorder=2)
+        ax_a.scatter([r], [yi], color="white", edgecolor="#444444", s=44, linewidth=1.2, zorder=3)
+        ax_a.scatter([z], [yi], color=col, edgecolor="white", s=50, linewidth=0.6, zorder=4)
+        dx = 0.012 if z >= r else -0.012
+        ha = "left" if z >= r else "right"
+        ax_a.text(z + dx, yi, f"{z - r:+.3f}", va="center", ha=ha, fontsize=7.0, fontweight="bold", color=col,
+                  zorder=5, bbox=dict(facecolor="white", edgecolor="none", pad=0.7, alpha=0.90))
+    ax_a.set_yticks(y)
+    ax_a.set_yticklabels([DISPLAY_NAMES.get(m, m) for m in d17_order], fontsize=7.9)
+    ax_a.set_xlim(0.06, 0.655)
+    ax_a.set_ylim(-0.9, len(d17_order) - 0.3)
+    ax_a.set_xlabel("Mean VUS-PR (Dedup-17, s=42)")
+    ax_a.set_title("(a) 9-Arch. Z-Score Shift (Dedup-17)", loc="left", pad=8)
+    ax_a.grid(axis="x", linestyle=":", alpha=0.4)
+    ax_a.legend(
+        handles=[
+            Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor="#444444", markersize=6, label="Official raw"),
+            Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["blue"], markersize=6.5, label="+ Z-score (gain)"),
+            Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["vermillion"], markersize=6.5, label="+ Z-score (drop)"),
+            Line2D([0], [0], color=OI["gray"], linestyle="--", linewidth=1.1, label=f"PCA (trans.) {pca_ref:.3f}"),
+            Line2D([0], [0], color=OI["vermillion"], linestyle=":", linewidth=1.2, label=f"OST-Fuse {ost_ref:.3f}"),
+        ],
+        fontsize=6.6, frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="lower right",
     )
-    ax.add_patch(zoom_rect)
-    ax.text(3.0, 0.676, "Zoom: Panel (b)", fontsize=7.2, color="#444444", style="italic", ha="left", va="bottom")
 
-    for m, (sec, vus, vram, is_zc) in eff_table.items():
-        if m == "OST_Fuse_Chunked":
-            ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["vermillion"], edgecolor="#111111", linewidth=1.4, alpha=0.95, zorder=6)
-        elif m == "OST_Fuse":
-            ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["orange"], edgecolor="#111111", linewidth=1.1, alpha=0.72, zorder=5)
-        elif is_zc:
-            ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["purple"], edgecolor="#222222", linewidth=1.0, alpha=0.92, zorder=5)
-        elif vram <= 0.5:
-            ax.scatter(sec, vus, s=vram_to_area(0.0), marker="D", color=OI["sky"], edgecolor="#222222", linewidth=0.9, alpha=0.95, zorder=5)
-        else:
-            ax.scatter(sec, vus, s=vram_to_area(vram), color=OI["green"], edgecolor="#222222", linewidth=0.8, alpha=0.72, zorder=4)
-
-        if m in cluster_keys:
-            continue
-        dx, dy = offsets.get(m, (10, 6))
-        base_lbl = labels_override.get(m, DISPLAY_NAMES.get(m, m))
-        suffix = f"\n({vram:.1f} MB)" if m == "CATCH" else ""
-        shrink_b = 18 if m == "CATCH" else (11 if m == "AnomalyTransformer" else 5)
-        ax.annotate(
-            f"{base_lbl}{suffix}",
-            xy=(sec, vus), xytext=(dx, dy), textcoords="offset points",
-            ha="right" if dx < 0 else "left",
-            va="center" if dy == 0 else ("top" if dy < 0 else "bottom"),
-            fontsize=7.3, color="#222222",
-            arrowprops=dict(arrowstyle="-", color="#777777", lw=0.6, shrinkA=0, shrinkB=shrink_b),
-            zorder=7,
-        )
-
-    ax.set_xscale("log")
-    ax.set_xlim(0.0055, 1300.0)
-    ax.set_ylim(0.06, 0.70)
-    ax.set_xlabel("Mean Train + Infer Runtime per Series (s, $\\log_{10}$ scale)")
-    ax.set_ylabel("Primary-20 VUS-PR (seed=42)")
-    ax.grid(True, which="major", linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-    ax.set_title("(a) Full Accuracy–Runtime–VRAM Trade-Off (seed=42)", loc="left", pad=10)
-    handles = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["vermillion"], markeredgecolor="#111111", markersize=8.0, label="OST-Fuse (chunk=512, default)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["orange"], markeredgecolor="#111111", markersize=7.6, alpha=0.8, label="OST-Fuse (unchunked fast)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["purple"], markeredgecolor="#222222", markersize=7.2, alpha=0.9, label="Z-Score Controls (GPU)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["green"], markeredgecolor="#222222", markersize=7.2, alpha=0.8, label="Official Deep Baselines (GPU)"),
-        Line2D([0], [0], marker="D", color="w", markerfacecolor=OI["sky"], markeredgecolor="#222222", markersize=4.6, label="CPU Classical (0 MB)"),
-    ]
-    ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=7.0)
-
-    # Panel (b): side-by-side high-accuracy cluster zoom (zero occlusion)
-    zoom_specs = {
-        "OST_Fuse": ((3.25, 0.635), "left", "bottom"),
-        "OST_Fuse_Chunked": ((10.6, 0.625), "left", "bottom"),
-        "CNN_ZScore": ((3.28, 0.518), "left", "center"),
-        "LSTMAD_ZScore": ((12.2, 0.483), "center", "center"),
-        "PCA": ((27.0, 0.576), "right", "center"),
-    }
-    for m in cluster_keys:
-        sec, vus, vram, is_zc = eff_table[m]
-        if m == "OST_Fuse_Chunked":
-            axz.scatter(sec, vus, s=vram_to_area(vram), color=OI["vermillion"], edgecolor="#111111", linewidth=1.6, alpha=0.95, zorder=6)
-        elif m == "OST_Fuse":
-            axz.scatter(sec, vus, s=vram_to_area(vram), color=OI["orange"], edgecolor="#111111", linewidth=1.2, alpha=0.72, zorder=5)
-        elif is_zc:
-            axz.scatter(sec, vus, s=vram_to_area(vram), color=OI["purple"], edgecolor="#222222", linewidth=1.1, alpha=0.92, zorder=5)
-        else:
-            axz.scatter(sec, vus, s=vram_to_area(0.0), marker="D", color=OI["sky"], edgecolor="#222222", linewidth=0.9, alpha=0.95, zorder=5)
-        (tx, ty), ha_lbl, va_lbl = zoom_specs[m]
-        txt = labels_override.get(m, DISPLAY_NAMES.get(m, m))
-        if m in ("OST_Fuse_Chunked", "CNN_ZScore", "OST_Fuse"):
-            txt += f"\n({vram:.1f} MB)"
-        elif m == "PCA":
-            txt += f" ({vus:.4f}, CPU)"
-        else:
-            txt += f" ({vus:.4f}, {vram:.1f} MB)"
-        axz.annotate(
-            txt, xy=(sec, vus), xytext=(tx, ty), textcoords="data",
-            ha=ha_lbl, va=va_lbl,
-            fontsize=7.6, fontweight="bold" if m == "OST_Fuse_Chunked" else "normal",
-            color=OI["vermillion"] if m == "OST_Fuse_Chunked" else ("#7A2A5B" if is_zc else "#222222"),
-            bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#CCCCCC", lw=0.5, alpha=0.92),
-            arrowprops=dict(arrowstyle="-", color="#666666", lw=0.75, shrinkA=2, shrinkB=7),
-            zorder=7,
-        )
-
-    axz.set_xscale("log")
-    axz.set_xlim(3.0, 29.0)
-    axz.set_ylim(0.470, 0.672)
-    axz.set_xticks([4, 6, 10, 15, 20, 25])
-    axz.get_xaxis().set_major_formatter(mpl.ticker.ScalarFormatter())
-    axz.set_xlabel("Mean Train + Infer Runtime per Series (s, $\\log_{10}$ scale)")
-    axz.set_ylabel("Primary-20 VUS-PR (seed=42)")
-    axz.set_facecolor("#FAFAFA")
-    axz.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-    axz.set_title("(b) High-Accuracy Cluster Zoom (3–29 s)", loc="left", pad=10)
-
-    size_refs = [50, 500, 2000, 7600]
-    size_handles = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="#DDDDDD", markeredgecolor="#333333",
-               markeredgewidth=0.7, markersize=float(np.sqrt(vram_to_area(mb))), label=f"{mb:,} MB")
-        for mb in size_refs
-    ]
-    fig.text(0.525, 0.115, "Bubble Area: Max Peak GPU VRAM", ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#333333")
-    fig.legend(
-        handles=size_handles,
-        loc="center", bbox_to_anchor=(0.525, 0.058), ncol=4,
-        columnspacing=2.8, handletextpad=1.6,
-        frameon=False, fontsize=7.9,
+    # Panel (b): Balanced-69 7-architecture Before vs After Z-score
+    ax_b = fig.add_subplot(gs[0, 1])
+    b69_order = ["CNN", "LSTMAD", "USAD", "OmniAnomaly", "TranAD", "FITS", "AutoEncoder"]
+    yb = np.arange(len(b69_order))[::-1]
+    pca_ind_ref = ds["b69_all9_after_z"]["models"]["PCA_Inductive"]["vus_pr"]
+    ost_b_ref = ds["b69_all9_after_z"]["models"]["OST_Fuse"]["vus_pr"]
+    ax_b.axvline(pca_ind_ref, color=OI["gray"], linestyle="--", linewidth=1.1, label=f"PCA-I {pca_ind_ref:.3f}")
+    ax_b.axvline(ost_b_ref, color=OI["vermillion"], linestyle=":", linewidth=1.2, label=f"OST-Fuse {ost_b_ref:.3f}")
+    for yi, m in zip(yb, b69_order):
+        r = ds["b69_zscore_7arch"][m]["raw_pr"]
+        z = ds["b69_zscore_7arch"][m]["z_pr"]
+        col = OI["vermillion"] if z < r else OI["green"]
+        ax_b.plot([r, z], [yi, yi], color=col, linewidth=2.2, zorder=2)
+        ax_b.scatter([r], [yi], color="white", edgecolor="#444444", s=44, linewidth=1.2, zorder=3)
+        ax_b.scatter([z], [yi], color=col, edgecolor="white", s=50, linewidth=0.6, zorder=4)
+        dx = 0.008 if z >= r else -0.008
+        ha = "left" if z >= r else "right"
+        ax_b.text(z + dx, yi, f"{z - r:+.3f}", va="center", ha=ha, fontsize=7.0, fontweight="bold", color=col,
+                  zorder=5, bbox=dict(facecolor="white", edgecolor="none", pad=0.7, alpha=0.90))
+    ax_b.set_yticks(yb)
+    ax_b.set_yticklabels([DISPLAY_NAMES.get(m, m) for m in b69_order], fontsize=7.9)
+    ax_b.set_xlim(0.11, 0.465)
+    ax_b.set_ylim(-0.9, len(b69_order) - 0.3)
+    ax_b.set_xlabel("Mean VUS-PR (Balanced-69, s=42)")
+    ax_b.set_title("(b) 7-Arch. Z-Score Shift (Balanced-69)", loc="left", pad=8)
+    ax_b.grid(axis="x", linestyle=":", alpha=0.4)
+    ax_b.legend(
+        handles=[
+            Line2D([0], [0], color=OI["gray"], linestyle="--", linewidth=1.1, label=f"PCA (Ind.) {pca_ind_ref:.3f}"),
+            Line2D([0], [0], color=OI["vermillion"], linestyle=":", linewidth=1.2, label=f"OST-Fuse {ost_b_ref:.3f}"),
+        ],
+        fontsize=6.9, frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="lower right",
     )
+
+    # Panel (c): Standardization Paradox scatter on Balanced-69 (TranAD vs AutoEncoder)
+    ax_c = fig.add_subplot(gs[0, 2])
+    reg = wd["block_1e_dedup200"]["regime_b69"]
+    fnames = sorted(reg.keys())
+    xs = np.array([np.log10(max(reg[fn]["channel_scale_ratio"], 1.0)) for fn in fnames])
+    y_tr = np.array([ds["b69_zscore_7arch"]["TranAD"]["per_series_delta_pr"][fn] for fn in fnames])
+    y_ae = np.array([ds["b69_zscore_7arch"]["AutoEncoder"]["per_series_delta_pr"][fn] for fn in fnames])
+    ax_c.axhline(0.0, color="#666666", linestyle="--", linewidth=0.9, zorder=1)
+    ax_c.scatter(xs, y_tr, color=OI["blue"], alpha=0.72, s=28, edgecolor="white", linewidth=0.4, label="TranAD ($r_s$=+0.426, $p_{\\mathrm{holm}}$=0.0019)")
+    ax_c.scatter(xs, y_ae, color=OI["vermillion"], alpha=0.72, s=28, marker="s", edgecolor="white", linewidth=0.4, label="AutoEncoder ($r_s$=$-$0.335, $p_{\\mathrm{holm}}$=0.030)")
+    x_line = np.linspace(xs.min(), xs.max(), 100)
+    mt, bt = np.polyfit(xs, y_tr, 1)
+    ma, ba = np.polyfit(xs, y_ae, 1)
+    ax_c.plot(x_line, mt * x_line + bt, color=OI["blue"], linewidth=1.6, alpha=0.9)
+    ax_c.plot(x_line, ma * x_line + ba, color=OI["vermillion"], linewidth=1.6, alpha=0.9, linestyle="-.")
+    ax_c.set_xlabel("$\\log_{10}$(Channel Scale Ratio)")
+    ax_c.set_ylabel("$\\Delta$ VUS-PR (Z-score $-$ Raw)")
+    ax_c.set_ylim(-1.05, 1.28)
+    ax_c.set_title("(c) Standardization Paradox ($n$=69)", loc="left", pad=8)
+    ax_c.grid(linestyle=":", alpha=0.35)
+    ax_c.legend(fontsize=7.4, frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="upper left")
+
+    save_both(fig, out_dir, "fig2_zscore_paradox")
+
+
+def plot_fig3_balanced69_generalization(ds: dict, out_dir: Path) -> None:
+    apply_style()
+    models = ds["b69_all9_after_z"]["models"]
+    order = sorted(models.keys(), key=lambda m: models[m]["vus_pr"], reverse=True)
+    fig = plt.figure(figsize=(11.8, 7.6))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.05, 1.15], hspace=0.40)
+
+    ax_a = fig.add_subplot(gs[0, 0])
+    x = np.arange(len(order))
+    w = 0.36
+    overall = [models[m]["vus_pr"] for m in order]
+    fam17 = [
+        models[m]["fam17_pr"] if m == "OST_Fuse" else ds["b69_zscore_7arch"][m]["fam17_z_pr"]
+        if m in ds["b69_zscore_7arch"] else 0.2769
+        for m in order
+    ]
+    colors_o = [OI["vermillion"] if m == "OST_Fuse" else (OI["blue"] if m == "CNN" else (OI["gray"] if m == "PCA_Inductive" else "#6FA8DC")) for m in order]
+    colors_f = [OI["orange"] if m == "OST_Fuse" else "#B4D2E7" for m in order]
+    b1 = ax_a.bar(x - w / 2, overall, width=w, color=colors_o, edgecolor="white", linewidth=0.5, label="Overall Mean (n=69)")
+    b2 = ax_a.bar(x + w / 2, fam17, width=w, color=colors_f, edgecolor="#555555", linewidth=0.4, hatch="//", label="FamMacro-17 (17 domains)")
+    for rect, val in zip(b1, overall):
+        ax_a.text(rect.get_x() + rect.get_width() / 2, val + 0.008, f"{val:.3f}", ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#222222")
+    for rect, val in zip(b2, fam17):
+        ax_a.text(rect.get_x() + rect.get_width() / 2, val + 0.008, f"{val:.3f}", ha="center", va="bottom", fontsize=6.7, color="#444444")
+    ax_a.set_xticks(x)
+    ax_a.set_xticklabels([f"{DISPLAY_NAMES.get(m, m)}\n(+Z)" if m not in ("OST_Fuse", "PCA_Inductive") else DISPLAY_NAMES.get(m, m) for m in order], fontsize=7.6)
+    ax_a.set_ylim(0, 0.44)
+    ax_a.set_ylabel("Mean VUS-PR")
+    ax_a.set_title("(a) Balanced-69 Complete 9-Model Comparison After Uniform Train-Only Z-Score (s=42)", loc="left", pad=8)
+    ax_a.grid(axis="y", linestyle=":", alpha=0.4)
+    ax_a.legend(fontsize=7.6, frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="upper right")
+
+    ax_b = fig.add_subplot(gs[1, 0])
+    fr = ds["b69_all9_after_z"]["friedman_pr"]
+    ranks = {m: models[m]["rank_pr"] for m in order}
+    _draw_cd_panel(
+        ax_b, ranks, fr["cd_005"],
+        f"(b) Friedman-Nemenyi CD Diagram (n=69, k=9, $\\chi^2_F$={fr['chi2']:.2f}, $p$={fr['p']:.2e})",
+        left_elbow=-0.1, right_elbow=9.15,
+    )
+    save_both(fig, out_dir, "fig3_balanced69_generalization")
+
+
+def plot_fig4_precision_and_decoupling(ds: dict, db: dict, out_dir: Path) -> None:
+    apply_style()
+    fig = plt.figure(figsize=(13.2, 4.9))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.0, 1.12, 1.05], wspace=0.33)
+
+    # Panel (a): FP16 vs FP32 max |cos| sorted across Balanced-69
+    ax_a = fig.add_subplot(gs[0, 0])
+    c2 = db["block_2c_ost_b69"]
+    c16 = np.array([max(v["fp16_amp_eval"]["max_abs_cos"], 1e-8) for v in c2.values()])
+    c32 = np.array([max(v["fp32_eval"]["max_abs_cos"], 1e-8) for v in c2.values()])
+    idx_s = np.argsort(c16)[::-1]
+    c16_s, c32_s = c16[idx_s], c32[idx_s]
+    xs = np.arange(len(c16_s))
+    ax_a.semilogy(xs, c16_s, color=OI["vermillion"], linewidth=1.8, label="FP16 AMP eval (max 1.00)")
+    ax_a.semilogy(xs, c32_s, color=OI["blue"], linewidth=1.5, linestyle="--", label="Strict FP32 eval (max 0.0027)")
+    ax_a.fill_between(xs, c32_s, c16_s, where=(c16_s > c32_s), color=OI["vermillion"], alpha=0.10)
+    ax_a.annotate("SMAP_23: cos=1.00\n($\\Delta$PR +0.043)", xy=(0, 1.0), xytext=(12, 0.32),
+                  fontsize=6.9, color=OI["vermillion"], fontweight="bold",
+                  arrowprops=dict(arrowstyle="->", color=OI["vermillion"], lw=0.9))
+    ax_a.set_ylim(5e-9, 2.5)
+    ax_a.set_xlabel("Balanced-69 Series Rank (sorted by FP16)")
+    ax_a.set_ylabel("Max $|\\cos(e_\\perp, e_\\parallel)|$ (log scale)")
+    ax_a.set_title("(a) Orthogonality Leakage (n=69)", loc="left", pad=8)
+    ax_a.grid(axis="y", linestyle=":", alpha=0.4)
+    ax_a.legend(fontsize=6.9, frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="lower left")
+
+    # Panel (b): Precision x Damping Interaction on Primary-20
+    ax_b = fig.add_subplot(gs[0, 1])
+    pt = ds["precision_and_timing"]["p20_chunk512"]
+    cats = ["Cauchy\n(float64)", "Cauchy\n(float32)", "Gaussian\n(float64)", "Gaussian\n(float32)"]
+    v32 = [pt["fp32_cauchy_f64"], pt["fp32_cauchy_f64"], pt["fp32_grms_f64"], pt["fp32_grms_f32"]]
+    v16 = [pt["fp16_cauchy_f64"], pt["fp16_cauchy_f64"], pt["fp16_grms_f64"], pt["fp16_grms_f32"]]
+    x = np.arange(len(cats))
+    w = 0.36
+    b1 = ax_b.bar(x - w / 2, v32, width=w, color=OI["blue"], edgecolor="white", label="Strict FP32 eval")
+    b2 = ax_b.bar(x + w / 2, v16, width=w, color=OI["vermillion"], edgecolor="white", label="FP16 AMP eval")
+    for r, v in zip(b1, v32):
+        ax_b.text(r.get_x() + r.get_width() / 2, v + 0.006, f"{v:.3f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
+    for r, v in zip(b2, v16):
+        ax_b.text(r.get_x() + r.get_width() / 2, v + 0.006, f"{v:.3f}", ha="center", va="bottom", fontsize=6.9)
+    ax_b.set_xticks(x)
+    ax_b.set_xticklabels(cats, fontsize=7.6)
+    ax_b.set_ylim(0.46, 0.675)
+    ax_b.set_ylabel("Mean VUS-PR (Primary-20)")
+    ax_b.set_title("(b) Precision $\\times$ Damping (n=20)", loc="left", pad=8)
+    ax_b.grid(axis="y", linestyle=":", alpha=0.4)
+    ax_b.legend(fontsize=7.0, frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="upper right", ncol=1)
+
+    # Panel (c): Fair Z-Score Decoupling (80/20 split, seed=42)
+    ax_c = fig.add_subplot(gs[0, 2])
+    fd = ds["fair_decoupling_p20"]
+    ms = ["CNN", "LSTMAD", "AutoEncoder"]
+    x_c = np.arange(len(ms))
+    wc = 0.25
+    nat = [fd[m]["native_pr"] for m in ms]
+    c1d = [fd[m]["cal1d_pr"] for m in ms]
+    fus = [fd[m]["pca2d_fused_pr"] for m in ms]
+    ost_p = fd["OST_Fuse_s42"]["vus_pr"]
+    ax_c.axhline(ost_p, color=OI["vermillion"], linestyle="--", linewidth=1.3, label=f"OST-Fuse ({ost_p:.3f})")
+    r1 = ax_c.bar(x_c - wc, nat, width=wc, color=OI["gray"], label="Native (+Z)")
+    r2 = ax_c.bar(x_c, c1d, width=wc, color=OI["sky"], label="+ 1D Cal.")
+    r3 = ax_c.bar(x_c + wc, fus, width=wc, color=OI["green"], label="PCA(2D) + Model (+Z)")
+    for bars in (r1, r2, r3):
+        for rect in bars:
+            v = rect.get_height()
+            ax_c.text(rect.get_x() + rect.get_width() / 2, v + 0.008, f"{v:.2f}", ha="center", va="bottom", fontsize=6.5)
+    ax_c.set_xticks(x_c)
+    ax_c.set_xticklabels(["CNN\n(Z-score)", "LSTMAD\n(Z-score)", "AutoEncoder\n(Z-score)"], fontsize=7.6)
+    ax_c.set_ylim(0.0, 0.78)
+    ax_c.set_ylabel("Mean VUS-PR (80/20 Split)")
+    ax_c.set_title("(c) Fair Z-Score Decoupling (n=20)", loc="left", pad=8)
+    ax_c.grid(axis="y", linestyle=":", alpha=0.4)
+    ax_c.legend(fontsize=6.6, frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="upper center", ncol=2)
+
+    save_both(fig, out_dir, "fig4_precision_and_decoupling")
+
+
+def plot_fig5_ablation_and_sensitivity(ds: dict, sens: dict, out_dir: Path) -> None:
+    apply_style()
+    fig = plt.figure(figsize=(13.0, 4.8))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.25, 0.95, 0.95], wspace=0.33)
+
+    # Panel (a): Holm-corrected 3-seed Ablations (Dedup-17 vs Balanced-69)
+    ax_a = fig.add_subplot(gs[0, 0])
+    keys = ["UnprojTemporal_Retrained_f64", "GaussianRMS_f64", "UnprojFusion_Retrained_f64"]
+    lbls = ["Unproj. Temporal\n(retrained)", "Gaussian RMS\n($\\nu\\to\\infty$, f64)", "Unproj. Dual\nFusion (retrained)"]
+    d17 = [ds["ablations_dedup17_holm"][k]["delta_vs_ost"] for k in keys]
+    p17 = [ds["ablations_dedup17_holm"][k]["p_holm"] for k in keys]
+    b69 = [ds["ablations_b69_holm"][k]["delta_vs_ost"] for k in keys]
+    p69 = [ds["ablations_b69_holm"][k]["p_holm"] for k in keys]
+    y = np.arange(len(keys))[::-1]
+    h = 0.34
+    for yi, dv17, pv17, dv69, pv69 in zip(y, d17, p17, b69, p69):
+        ax_a.barh(yi + h / 2, dv17, height=h, color=OI["blue"], hatch="" if pv17 < 0.05 else "//", edgecolor="#222222", linewidth=0.5)
+        ax_a.barh(yi - h / 2, dv69, height=h, color=OI["orange"], hatch="" if pv69 < 0.05 else "//", edgecolor="#222222", linewidth=0.5)
+        ax_a.text(dv17 - 0.003, yi + h / 2, f"{dv17:+.3f} (p={pv17:.3f}{'*' if pv17<0.05 else ''})", ha="right", va="center", fontsize=6.7, fontweight="bold" if pv17 < 0.05 else "normal")
+        ax_a.text(dv69 - 0.003, yi - h / 2, f"{dv69:+.3f} (p={pv69:.3f})", ha="right", va="center", fontsize=6.7)
+    ax_a.axvline(0.0, color="#222222", linewidth=1.0)
+    ax_a.set_yticks(y)
+    ax_a.set_yticklabels(lbls, fontsize=7.9)
+    ax_a.set_xlim(-0.20, 0.015)
+    ax_a.set_xticks([-0.18, -0.12, -0.06, 0.00])
+    ax_a.set_xlabel("$\\Delta$ VUS-PR vs. Full Probe (3-seed)")
+    ax_a.set_title("(a) Holm-Corrected Ablations", loc="left", pad=8)
+    ax_a.grid(axis="x", linestyle=":", alpha=0.4)
+    ax_a.legend(
+        handles=[
+            Patch(facecolor=OI["blue"], edgecolor="#222222", label="Dedup-17"),
+            Patch(facecolor=OI["orange"], edgecolor="#222222", label="Balanced-69"),
+            Patch(facecolor="white", edgecolor="#222222", label="Solid: $p_{\\mathrm{holm}} < 0.05$"),
+            Patch(facecolor="white", edgecolor="#222222", hatch="//", label="Hatched: n.s."),
+        ],
+        fontsize=7.3, frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="lower left",
+    )
+
+    # Panel (b) & (c): Sensitivity nu and rho from sensitivity_280.json
+    def sweep_means(cfg_list):
+        d_m, u_m, a_m = [], [], []
+        for ck in cfg_list:
+            dv = [v["sweeps"][ck]["vus_pr"] for v in sens["datasets"].values() if v["split_group"] == "dev_10"]
+            uv = [v["sweeps"][ck]["vus_pr"] for v in sens["datasets"].values() if v["split_group"] == "unseen_10"]
+            av = [v["sweeps"][ck]["vus_pr"] for v in sens["datasets"].values()]
+            d_m.append(float(np.mean(dv)))
+            u_m.append(float(np.mean(uv)))
+            a_m.append(float(np.mean(av)))
+        return d_m, u_m, a_m
+
+    ax_b = fig.add_subplot(gs[0, 1])
+    nu_keys = ["nu_0.5", "nu_1.0", "nu_2.0", "nu_5.0", "nu_inf_Gaussian"]
+    dm, um, am = sweep_means(nu_keys)
+    xb = np.arange(len(nu_keys))
+    ax_b.plot(xb, am, marker="o", color=OI["vermillion"], linewidth=2.0, label="All-20")
+    ax_b.plot(xb, dm, marker="s", color=OI["blue"], linewidth=1.4, linestyle="--", label="Dev-10")
+    ax_b.plot(xb, um, marker="^", color=OI["green"], linewidth=1.4, linestyle=":", label="Unseen-10")
+    ax_b.set_xticks(xb)
+    ax_b.set_xticklabels(["0.5", "1.0", "2.0", "5.0", "$\\infty$"], fontsize=8.0)
+    ax_b.set_ylim(0.40, 0.68)
+    ax_b.set_xlabel("Student-$t$ degrees of freedom $\\nu$")
+    ax_b.set_ylabel("Mean VUS-PR (s=42)")
+    ax_b.set_title("(b) Tail Damping Sensitivity", loc="left", pad=8)
+    ax_b.grid(linestyle=":", alpha=0.4)
+    ax_b.legend(fontsize=6.9, frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="lower left")
+
+    ax_c = fig.add_subplot(gs[0, 2])
+    r_keys = ["rank_0.10", "default_r0.25_L100_d64", "rank_0.50", "rank_0.75"]
+    dm, um, am = sweep_means(r_keys)
+    xc = np.arange(len(r_keys))
+    ax_c.plot(xc, am, marker="o", color=OI["vermillion"], linewidth=2.0, label="All-20")
+    ax_c.plot(xc, dm, marker="s", color=OI["blue"], linewidth=1.4, linestyle="--", label="Dev-10")
+    ax_c.plot(xc, um, marker="^", color=OI["green"], linewidth=1.4, linestyle=":", label="Unseen-10")
+    ax_c.set_xticks(xc)
+    ax_c.set_xticklabels(["0.10", "0.25", "0.50", "0.75"], fontsize=8.0)
+    ax_c.set_ylim(0.40, 0.68)
+    ax_c.set_xlabel("Subspace rank ratio $\\rho = r/D$")
+    ax_c.set_title("(c) Rank Ratio Sensitivity", loc="left", pad=8)
+    ax_c.grid(linestyle=":", alpha=0.4)
+
+    save_both(fig, out_dir, "fig5_ablation_and_sensitivity")
+
+
+def plot_fig6_efficiency_pareto(ds: dict, summary_tables: dict, out_dir: Path) -> None:
+    apply_style()
+    eff_old = summary_tables["primary20_efficiency_s42"]
+    pt = ds["precision_and_timing"]
+    points = [
+        ("OST-Fuse (chunk=512)", pt["p20_chunk512"]["total_sec_fp32_mean"], pt["p20_chunk512"]["fp32_cauchy_f64"], pt["p20_chunk512"]["vram_max_mb"], OI["vermillion"], "o"),
+        ("OST-Fuse (unchunked)", pt["p20_chunk0_total_sec_fp32"], pt["p20_chunk512"]["fp32_cauchy_f64"], pt["p20_chunk0_vram_max_mb"], OI["orange"], "o"),
+    ]
+    z_map = ds["p20_all16_before_after_z"]["all20"]["models"]
+    for m_key, disp, is_cpu, col in [
+        ("PCA_Inductive", "PCA (Ind.)", True, OI["gray"]),
+        ("CNN_ZScore", "CNN (+Z)", False, OI["blue"]),
+        ("LSTMAD_ZScore", "LSTMAD (+Z)", False, OI["sky"]),
+        ("USAD", "USAD", False, "#7A8B99"),
+        ("AutoEncoder", "AE", False, "#7A8B99"),
+        ("OmniAnomaly", "Omni", False, "#7A8B99"),
+        ("TranAD", "TranAD", False, "#7A8B99"),
+        ("PCA", "PCA (trans.)", True, OI["green"]),
+        ("FITS", "FITS", False, "#7A8B99"),
+        ("TimesNet", "TimesNet", False, "#7A8B99"),
+        ("AnomalyTransformer", "AT", False, "#999999"),
+        ("CATCH", "CATCH", False, OI["purple"]),
+    ]:
+        if m_key not in eff_old:
+            continue
+        e = eff_old[m_key]
+        pr_val = float(summary_tables["primary20_s42_table"][m_key]["vus_pr"])
+        points.append((disp, float(e["sec_mean"]), pr_val, 0.0 if is_cpu else float(e["vram_max_mb"]), col, "D" if is_cpu else "o"))
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.9), gridspec_kw={"width_ratios": [1.08, 1.0], "wspace": 0.25})
+    for ax, xlim, ylim, title in [
+        (ax1, (0.006, 950), (0.08, 0.67), "(a) Full Log-Scale Overview (Primary-20, s=42)"),
+        (ax2, (2.4, 24.0), (0.44, 0.65), "(b) Zoom: High-Accuracy Cluster (2.4-24 s)"),
+    ]:
+        for name, t, pr, vr, col, mk in points:
+            sz = 55 if mk == "D" else max(42, min(420, 32 + 0.12 * vr))
+            ax.scatter([t], [pr], s=sz, c=col, marker=mk, edgecolor="#222222", linewidth=0.7, alpha=0.88, zorder=4)
+        ax.set_xscale("log")
+        ax.set_xlim(*xlim)
+        ax.set_ylim(*ylim)
+        ax.set_xlabel("Mean Per-Series Runtime (s, log scale)")
+        ax.set_ylabel("Mean VUS-PR (All-20)")
+        ax.set_title(title, loc="left", pad=8)
+        ax.grid(True, which="major", linestyle=":", alpha=0.45)
+
+    # Non-overlapping annotations on (a)
+    offs_a = {
+        "OST-Fuse (chunk=512)": (12, 16), "OST-Fuse (unchunked)": (-88, 12),
+        "PCA (Ind.)": (6, 8), "PCA (trans.)": (9, -15), "CATCH": (-44, 12),
+        "CNN (+Z)": (-64, -22), "LSTMAD (+Z)": (10, -14), "AT": (-14, 12),
+        "TimesNet": (7, -11), "FITS": (-12, -20),
+    }
+    for name, t, pr, vr, col, mk in points:
+        if name in offs_a:
+            ax1.annotate(
+                name, (t, pr), xytext=offs_a[name], textcoords="offset points", fontsize=6.9,
+                color=OI["vermillion"] if "OST-Fuse" in name else "#222222",
+                fontweight="bold" if "OST-Fuse" in name or name == "CNN (+Z)" else "normal",
+                arrowprops=dict(arrowstyle="-", color="#777777", lw=0.6, alpha=0.7),
+            )
+    # Zoom labels on (b)
+    offs_b = {
+        "OST-Fuse (chunk=512)": (10, 10), "OST-Fuse (unchunked)": (-105, -6),
+        "CNN (+Z)": (-8, -20), "LSTMAD (+Z)": (9, -11), "PCA (trans.)": (-48, -16), "AE": (7, -5),
+    }
+    for name, t, pr, vr, col, mk in points:
+        if 2.4 <= t <= 24.0 and 0.44 <= pr <= 0.65 and name in offs_b:
+            ax2.annotate(
+                name, (t, pr), xytext=offs_b[name], textcoords="offset points", fontsize=7.6,
+                color=OI["vermillion"] if "OST-Fuse" in name else "#222222",
+                fontweight="bold" if "OST-Fuse" in name or name == "CNN (+Z)" else "normal",
+                arrowprops=dict(arrowstyle="-", color="#777777", lw=0.6, alpha=0.7),
+            )
+
     save_both(fig, out_dir, "fig6_efficiency_pareto")
 
 
-def plot_fig5_sensitivity(sens: dict, out_dir: Path) -> None:
+def plot_fig7_case_studies(traces: dict, out_dir: Path) -> None:
     apply_style()
-    ds_dict = sens["datasets"]
-    ds_order = list(ds_dict.keys())
-    dev_10 = [k for k, v in ds_dict.items() if v.get("split_group") == "dev_10"]
-    unseen_10 = [k for k, v in ds_dict.items() if v.get("split_group") == "unseen_10"]
-    sweep_keys = list(next(iter(ds_dict.values()))["sweeps"].keys())
-    split_means = {
-        k: {
-            "all20": float(np.mean([ds_dict[ds]["sweeps"][k]["vus_pr"] for ds in ds_order])),
-            "dev10": float(np.mean([ds_dict[ds]["sweeps"][k]["vus_pr"] for ds in dev_10])),
-            "unseen10": float(np.mean([ds_dict[ds]["sweeps"][k]["vus_pr"] for ds in unseen_10])),
-        }
-        for k in sweep_keys
-    }
-    panels = [
-        ("(a) Subspace Rank Ratio ($r / D$)", "Rank Ratio $r / D$", [("0.10", "rank_0.10", False), ("0.25*", "default_r0.25_L100_d64", True), ("0.50", "rank_0.50", False), ("0.75", "rank_0.75", False)]),
-        ("(b) Causal Window Length ($L$)", "Window Length $L$", [("50", "win_50", False), ("100*", "default_r0.25_L100_d64", True), ("150", "win_150", False), ("200", "win_200", False)]),
-        ("(c) Temporal Hidden Width ($d_m$)", "Hidden Dimension $d_m$", [("32", "dmodel_32", False), ("64*", "default_r0.25_L100_d64", True), ("128", "dmodel_128", False)]),
-        ("(d) Student-$t$ Tail Weight ($\\nu$ vs. Gaussian)", "Degrees of Freedom $\\nu$", [("0.5", "nu_0.5", False), ("1.0*", "nu_1.0", True), ("2.0", "nu_2.0", False), ("5.0", "nu_5.0", False), ("$\\infty$ (Gauss)", "nu_inf_Gaussian", False)]),
-    ]
-    fig, axes = plt.subplots(2, 2, figsize=(9.8, 6.5), sharey=True)
-    fig.subplots_adjust(hspace=0.44, wspace=0.14, top=0.86, right=0.96, bottom=0.10, left=0.08)
-    def_all = split_means["default_r0.25_L100_d64"]["all20"]
-    for idx_p, (ax, (title, xlabel, pts)) in enumerate(zip(axes.ravel(), panels)):
-        xs = np.arange(len(pts))
-        y_all = [split_means[k]["all20"] for _, k, _ in pts]
-        y_dev = [split_means[k]["dev10"] for _, k, _ in pts]
-        y_uns = [split_means[k]["unseen10"] for _, k, _ in pts]
-        ax.axhline(def_all, color="#999999", linestyle=":", linewidth=0.9, zorder=1)
-        ax.plot(xs, y_dev, marker="s", markersize=5.0, linestyle="--", linewidth=1.3, color=OI["sky"], label="Dev-10 (n=10)")
-        ax.plot(xs, y_uns, marker="^", markersize=5.5, linestyle="-.", linewidth=1.3, color=OI["green"], label="Unseen-10 (n=10)")
-        ax.plot(xs, y_all, marker="o", markersize=6.0, linestyle="-", linewidth=2.0, color=OI["blue"], label="All-20 (n=20)")
-        for xi, (yi, (_, _, is_def)) in enumerate(zip(y_all, pts)):
-            if is_def:
-                ax.scatter([xi], [yi], marker="*", s=160, color=OI["vermillion"], edgecolor="#111111", linewidth=0.6, zorder=5)
-            # Align All-20 numeric labels in a clean band above Unseen-10 (max 0.6533) to prevent any curve/marker overlap.
-            ax.annotate(
-                f"{yi:.3f}",
-                xy=(xi, yi),
-                xytext=(xi, 0.676),
-                textcoords="data",
-                ha="center",
-                va="bottom",
-                fontsize=7.6,
-                fontweight="bold" if is_def else "normal",
-                color=OI["vermillion"] if is_def else OI["blue"],
-                bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=OI["vermillion"] if is_def else "#D5DEEE", lw=0.6 if is_def else 0.4, alpha=0.96),
-                zorder=6,
-            )
-        ax.set_xticks(xs)
-        ax.set_xticklabels([lbl for lbl, _, _ in pts])
-        ax.set_xlim(-0.42, len(pts) - 0.35 if idx_p == 3 else len(pts) - 0.58)
-        ax.set_ylim(0.35, 0.72)
-        ax.set_xlabel(xlabel)
-        if idx_p % 2 == 0:
-            ax.set_ylabel("Mean VUS-PR")
-        ax.set_title(title, loc="left", pad=6)
-        ax.yaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-        span_all = float(max(y_all) - min(y_all))
-        box_x, box_ha = (0.97, "right") if idx_p == 0 else (0.03, "left")
-        ax.text(box_x, 0.05, f"All-20 span: $\\Delta={span_all:.3f}$", transform=ax.transAxes, ha=box_ha, fontsize=8.0, color="#333333", bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="#CCCCCC", alpha=0.94), zorder=7)
-    handles, labels = axes.ravel()[0].get_legend_handles_labels()
-    handles.append(Line2D([0], [0], marker="*", color="w", markerfacecolor=OI["vermillion"], markeredgecolor="#111111", markersize=11, label="Default (*)"))
-    labels.append("Default (*)")
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.96), ncol=4, frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=8.4)
-    save_both(fig, out_dir, "fig5_sensitivity")
-
-
-def plot_fig2_balanced69(b69: dict, out_dir: Path) -> None:
-    apply_style()
-    use_u = "uniform_s42" in b69
-    overall = dict(b69["overall"])
-    fam17 = dict(b69["fammacro17"])
-    if use_u:
-        u = b69["uniform_s42"]
-        overall["OST_Fuse"] = u["ost_overall"]
-        fam17["OST_Fuse"] = u["ost_fammacro17"]
-        fr = u["friedman_zscore_substituted_9"]["vus_pr"]
-        cd_val = float(fr["cd_005"])
-        chi2_val = float(fr["chi2_f"])
-    else:
-        fr = b69["friedman_zscore_substituted_9"]["vus_pr"]
-        cd_val = float(fr["nemenyi_cd_005"])
-        chi2_val = float(fr["chi2_F"])
-
-    official_9 = sorted(list(b69["complete_models"]), key=lambda m: overall[m]["vus_pr"], reverse=True)
-    controls_2 = sorted(["CNN_ZScore", "LSTMAD_ZScore"], key=lambda m: overall[m]["vus_pr"], reverse=True)
-    ordered = official_9 + controls_2
-
-    fig = plt.figure(figsize=(14.0, 6.2))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.12, 1.0], wspace=0.28, left=0.115, right=0.98, bottom=0.20, top=0.86)
-    ax1 = fig.add_subplot(gs[0])
-    gap = 0.65
-    y = np.array([float(i) for i in range(len(official_9))] + [float(i) + gap for i in range(len(official_9), len(ordered))])
-    h = 0.37
-    v_all = [overall[m]["vus_pr"] for m in ordered]
-    v_fam = [fam17[m]["vus_pr"] for m in ordered]
-    c_all = [OI["vermillion"] if m == "OST_Fuse" else (OI["purple"] if m.endswith("_ZScore") else OI["blue"]) for m in ordered]
-    c_fam = [OI["orange"] if m == "OST_Fuse" else ("#DFB0CC" if m.endswith("_ZScore") else OI["sky"]) for m in ordered]
-
-    ax1.barh(y - h / 2, v_all, height=h, color=c_all, edgecolor="#222222", linewidth=0.55, zorder=3)
-    ax1.barh(y + h / 2, v_fam, height=h, color=c_fam, edgecolor="#222222", linewidth=0.55, zorder=3)
-    for yi, m, va, vf in zip(y, ordered, v_all, v_fam):
-        ax1.text(va + 0.006, yi - h / 2, f"{va:.4f}", ha="left", va="center", fontsize=7.0,
-                 fontweight="bold" if m == "OST_Fuse" else "normal",
-                 color=OI["vermillion"] if m == "OST_Fuse" else "#222222")
-        ax1.text(vf + 0.006, yi + h / 2, f"{vf:.4f}", ha="left", va="center", fontsize=7.0,
-                 fontweight="bold" if m == "OST_Fuse" else "normal",
-                 color="#945600" if m == "OST_Fuse" else "#444444")
-
-    sep_y = (len(official_9) - 1 + len(official_9) + gap) / 2.0
-    ax1.axhline(sep_y, color="#666666", linestyle="--", linewidth=0.9, alpha=0.8, zorder=2)
-    ax1.set_yticks(y)
-    ax1.set_yticklabels([DISPLAY_NAMES.get(m, m) for m in ordered], fontsize=8.0)
-    for lbl, m in zip(ax1.get_yticklabels(), ordered):
-        if m == "OST_Fuse":
-            lbl.set_fontweight("bold")
-            lbl.set_color(OI["vermillion"])
-        elif m.endswith("_ZScore"):
-            lbl.set_color("#7A2A5B")
-    ax1.invert_yaxis()
-    ax1.set_xlabel("Mean VUS-PR (uniform seed=42)")
-    ax1.set_xlim(0.0, 0.435)
-    ax1.set_ylim(float(y[-1]) + 0.65, -0.65)
-    ax1.xaxis.grid(True, linestyle=":", color="#CCCCCC", linewidth=0.7, zorder=0)
-    ax1.set_title("(a) Balanced-69 Overall and 17-Domain Macro VUS-PR (seed=42)", loc="left", pad=10)
-    handles = [
-        Patch(facecolor=OI["blue"], edgecolor="#222222", label="Overall ($N=69$)"),
-        Patch(facecolor=OI["sky"], edgecolor="#222222", label="FamMacro-17"),
-        Patch(facecolor=OI["purple"], edgecolor="#222222", label="Z-score Overall"),
-        Patch(facecolor="#DFB0CC", edgecolor="#222222", label="Z-score FamMacro-17"),
-    ]
-    ax1.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.48, -0.18), ncol=4, frameon=False, fontsize=7.5)
-
-    ax2 = fig.add_subplot(gs[1])
-    mant, exp = f"{fr['p_value']:.2e}".split("e")
-    title_b = f"(b) Friedman-Nemenyi CD (seed=42, $N=69, k=9$, Z-score ctrl.)\n$\\chi^2_F={chi2_val:.2f},\\; p={mant}\\times 10^{{{int(exp)}}}$"
-    _draw_cd_panel(ax2, fr["avg_ranks"], cd_val, title_b, left_elbow=1.85, right_elbow=7.25)
-    save_both(fig, out_dir, "fig2_balanced69_generalization")
+    cases = [("SMAP", "(a) SMAP (temporal-dominant)"), ("Daphnet", "(b) Daphnet (balanced trade-off)"), ("SMD_2", "(c) SMD_2 (joint cueing)")]
+    fig, axes = plt.subplots(3, 2, figsize=(12.0, 7.6), gridspec_kw={"width_ratios": [1.35, 1.0], "hspace": 0.46, "wspace": 0.22})
+    for r_i, (tag, title) in enumerate(cases):
+        tr = traces["datasets"][tag]
+        t = np.asarray(tr["t"])
+        y = np.asarray(tr["label"])
+        ep = np.asarray(tr["e_perp_log"])
+        ea = np.asarray(tr["e_par_log"])
+        sc = np.asarray(tr["score"])
+        pos = np.where(y > 0)[0]
+        if len(pos) > 0:
+            c = pos[len(pos) // 2]
+            span = max(80, len(t) // 8)
+            z0, z1 = max(0, c - span), min(len(t) - 1, c + span)
+        else:
+            z0, z1 = 0, len(t) - 1
+        for c_i, (sl, sub_t) in enumerate([(slice(None), "Full Test Stream"), (slice(z0, z1), "Zoomed Anomaly Window")]):
+            ax = axes[r_i, c_i]
+            tt = t[sl]
+            ax.fill_between(tt, 0, np.max(sc[sl]) * 1.08 + 1e-3, where=(y[sl] > 0), color=OI["orange"], alpha=0.22, step="mid", label="Ground-truth anomaly")
+            ax.plot(tt, ep[sl], color=OI["blue"], linewidth=1.0, alpha=0.9, label="Subspace branch ($\\mathcal{S}^\\perp$)")
+            ax.plot(tt, ea[sl], color=OI["green"], linewidth=1.0, alpha=0.9, label="Temporal branch ($\\mathcal{S}^\\parallel$)")
+            ax.plot(tt, sc[sl], color=OI["vermillion"], linewidth=1.25, label="Fused score $S_{\\mathrm{OST}}(t)$")
+            if c_i == 0:
+                ax.set_ylabel("Log-Energy Score", fontsize=8.0)
+                ax.set_title(f"{title} - {sub_t}", loc="left", fontsize=8.9, pad=5)
+            else:
+                ax.set_title(f"{tag} - {sub_t}", loc="left", fontsize=8.9, pad=5)
+            if r_i == 2:
+                ax.set_xlabel("Test Timestamp $t$", fontsize=8.2)
+            ax.grid(axis="y", linestyle=":", alpha=0.35)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, ncol=4, fontsize=8.0, loc="upper center", bbox_to_anchor=(0.5, 1.02), frameon=True, facecolor="white", edgecolor="#DDDDDD")
+    save_both(fig, out_dir, "fig7_orthogonal_case_studies")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate OST-Fuse publication figures 2-7 from results JSON logs (Fig. 1 is drawn in LaTeX TikZ).")
-    parser.add_argument("--results-dir", default="./results", help="Directory containing JSON result logs.")
-    parser.add_argument("--out-dir", default="./figures", help="Output directory for PNG and PDF figures.")
+    parser = argparse.ArgumentParser(description="Generate all diagnostic manuscript figures (PDF + 600 dpi PNG).")
+    parser.add_argument("--results-dir", default="./results")
+    parser.add_argument("--out-dir", default="../paper/figures")
     args = parser.parse_args()
+    rd, od = Path(args.results_dir), Path(args.out_dir)
 
-    out_dir = Path(args.out_dir)
-    res_dir = Path(args.results_dir)
-    final_stats = json.loads((res_dir / "final_stats.json").read_text(encoding="utf-8"))
-    summary_tables = json.loads((res_dir / "summary_tables.json").read_text(encoding="utf-8"))
-    stiefel_ablation = json.loads((res_dir / "stiefel_ablation_20.json").read_text(encoding="utf-8"))
-    traces = json.loads((res_dir / "primary_20_case_traces.json").read_text(encoding="utf-8"))
-    sens = json.loads((res_dir / "sensitivity_280.json").read_text(encoding="utf-8"))
-    b69 = json.loads((res_dir / "balanced_69_summary.json").read_text(encoding="utf-8"))
+    ds = json.loads((rd / "diagnostic_summary.json").read_text(encoding="utf-8"))
+    wd = json.loads((rd / "wrapper_audit_and_dedup200.json").read_text(encoding="utf-8"))
+    db = json.loads((rd / "diagnostic_b69_full.json").read_text(encoding="utf-8"))
+    sens = json.loads((rd / "sensitivity_280.json").read_text(encoding="utf-8"))
+    st = json.loads((rd / "summary_tables.json").read_text(encoding="utf-8"))
+    traces = json.loads((rd / "primary_20_case_traces.json").read_text(encoding="utf-8"))
 
-    plot_fig2_balanced69(b69, out_dir)
-    plot_fig3_primary20_sota_and_cd(final_stats, summary_tables, out_dir)
-    plot_fig4_ablation(summary_tables, stiefel_ablation, out_dir)
-    plot_fig5_sensitivity(sens, out_dir)
-    plot_fig6_efficiency(summary_tables, out_dir)
-    plot_fig7_case_studies(traces, out_dir)
-    print(f"Generated figure pairs 2-7 in {out_dir}")
+    plot_fig2_zscore_paradox(ds, wd, od)
+    plot_fig3_balanced69_generalization(ds, od)
+    plot_fig4_precision_and_decoupling(ds, db, od)
+    plot_fig5_ablation_and_sensitivity(ds, sens, od)
+    plot_fig6_efficiency_pareto(ds, st, od)
+    plot_fig7_case_studies(traces, od)
+    print("Generated all 6 diagnostic figures (PDF + 600 dpi PNG) in", od)
 
 
 if __name__ == "__main__":

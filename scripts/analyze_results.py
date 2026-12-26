@@ -278,6 +278,36 @@ def print_ablations_and_checks(
     print("  ALL CROSS-TABLE CHECKS PASSED")
 
 
+def print_diagnostic_summary(results_dir: Path):
+    ds_path = results_dir / "diagnostic_summary.json"
+    if not ds_path.exists():
+        return
+    ds = json.loads(ds_path.read_text(encoding="utf-8"))
+    print("\n[Diagnostic Suite Summary (9-Arch Z-Score, Signal Dedup, Precision, Fair Decoupling)]")
+    d200 = ds["dedup_200_summary"]
+    assert d200["total_csvs"] == 200 and d200["b69_exact_col_dups"] == 0 and d200["p20_confirmed_twins"] == 3
+    print(f"  200-File Dedup: valid={d200['valid_csvs']}/200, excl={d200['exclusions']}, meta_twins={d200['meta_twins']}, "
+          f"sig_twins_all200={d200['signal_twins_all200']}, B69_dups=0, P20_twins=3 (Dedup-17)")
+    print("  Balanced-69 7-Arch Z-Score Paradox:")
+    for mn, v in ds["b69_zscore_7arch"].items():
+        sr = v["spearman"]["log10_scale_ratio"]
+        print(f"    {mn:12s}: {v['raw_pr']:.4f} -> {v['z_pr']:.4f} ({v['delta_pr']:+.4f}, p_holm={v['p_holm_pr']:.4g}) | "
+              f"Ex6={v['ex6_mean_delta']:+.4f} NonEx63={v['nonex63_mean_delta']:+.4f} | rho_sr={sr['rho']:+.3f} (p={sr['p']:.3g})")
+    pt = ds["precision_and_timing"]
+    rt = pt["runtime_comparisons_exact"]
+    print(f"  Strict-FP32 Runtime: P20 OST={pt['p20_chunk512']['total_sec_fp32_mean']:.2f}s vs CNN(Z)={rt['p20_cnn_z_s42_sec']:.2f}s "
+          f"(OST +{rt['p20_ost_slower_pct']:.1f}% / CNN -{rt['p20_cnn_faster_pct']:.1f}%); "
+          f"B69 OST={pt['b69_chunk512']['total_sec_fp32_mean']:.2f}s vs CNN(Z)={rt['b69_cnn_z_s42_sec']:.2f}s "
+          f"(OST +{rt['b69_ost_slower_pct']:.1f}% / CNN -{rt['b69_cnn_faster_pct']:.1f}%)")
+    assert abs(pt["b69_chunk512"]["cos_max_fp16"] - 1.0) < 1e-3
+    print(f"  FP16 Orthogonality Collapse: B69 max|cos| FP16={pt['b69_chunk512']['cos_max_fp16']:.4f} vs FP32={pt['b69_chunk512']['cos_max_fp32']:.4f}")
+    print(f"  Fair Z-Score Decoupling (P20, 80/20): OST={ds['fair_decoupling_p20']['OST_Fuse_s42']['vus_pr']:.4f}, "
+          f"PCA2D+CNN(Z)={ds['fair_decoupling_p20']['CNN']['pca2d_fused_pr']:.4f}, "
+          f"PCA2D+LSTM(Z)={ds['fair_decoupling_p20']['LSTMAD']['pca2d_fused_pr']:.4f}, "
+          f"PCA2D+AE(Z)={ds['fair_decoupling_p20']['AutoEncoder']['pca2d_fused_pr']:.4f}")
+    print("  ALL DIAGNOSTIC SUMMARY CHECKS PASSED")
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Reproduce all paper tables and cross-table checks from results JSON files."
@@ -298,6 +328,7 @@ def main():
     print_main_benchmark(final_stats, summary_tables)
     print_family_summary(summary_tables)
     print_ablations_and_checks(results_dir, summary_tables, b69, stiefel_ablation, sens, decoupling, ortho_log)
+    print_diagnostic_summary(results_dir)
 
 
 if __name__ == "__main__":
