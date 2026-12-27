@@ -133,9 +133,9 @@ def check_ae_mechanism(results_dir: Path) -> None:
         print(f"  {vn:18s}: n={len(vals):2d}, mean VUS-PR={sum(vals)/len(vals):.4f}")
     par = data["parity_vs_gpu_balanced69"]
     print(f"  Parity vs Kaggle GPU B69: Raw diff={par['AE_Raw_diff']:+.4f}, Z diff={par['AE_Z_Unbounded_diff']:+.4f}")
-    dc = data["paired_wilcoxon_vs_AE_Z_Unbounded"]["AE_Z_DeepCopyOnly"]
+    dc = data["paired_wilcoxon_vs_AE_Z_DeepCopyOnly"]["AE_Z_Unbounded"]
     mm = data["paired_wilcoxon_vs_AE_Z_DeepCopyOnly"]["AE_Z_NoRowMinMax"]
-    print(f"  Single-factor isolation: deepcopy={dc['mean_diff']:+.4f} (pH={dc['p_holm']:.4f}), "
+    print(f"  Single-factor isolation (vs. AE_Z_DeepCopyOnly): AE_Z_Unb-Z_DC={dc['mean_diff']:+.4f} (pH={dc['p_holm']:.4f}), "
           f"row-MinMax removal={mm['mean_diff']:+.4f} (pH={mm['p_holm']:.5f})")
 
 
@@ -153,7 +153,7 @@ def main() -> None:
     check_balanced69_ranking(ds)
     check_precision_decoupling_ablations(ds)
     check_ae_mechanism(results_dir)
-    print("\nALL MANUSCRIPT CHECKS PASSED")
+    print("\nVerification complete.")
 
 
 if __name__ == "__main__":

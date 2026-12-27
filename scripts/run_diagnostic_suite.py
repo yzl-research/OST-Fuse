@@ -180,7 +180,7 @@ def _run_ae_no_row_minmax(tr_z: np.ndarray, ev_z: np.ndarray, hp: dict, device: 
 
 
 def _run_ae_early_stopping(tr_z: np.ndarray, ev_z: np.ndarray, hp: dict, device: torch.device, seed: int = 42):
-    """Mirror TSB_AD.models.AE pipeline (row-MinMax + col-Z) with chronological 80/20 early stopping (patience=3)."""
+    """Mirror AE_Z_DeepCopyOnly (full-train col-Z on row-MinMax, drop_last=True) adding only 80/20 early stopping."""
     from TSB_AD.models.AE import InnerAutoencoder
 
     hidden = list(hp.get("hidden_neurons", [128, 64]))
@@ -190,14 +190,13 @@ def _run_ae_early_stopping(tr_z: np.ndarray, ev_z: np.ndarray, hp: dict, device:
     d_ch = int(tr_z.shape[1])
 
     tr_mm, ev_mm = _row_minmax(tr_z), _row_minmax(ev_z)
-    sp = int(0.8 * len(tr_mm))
-    tr_part, va_part = tr_mm[:sp], tr_mm[sp:]
-    mu = np.mean(tr_part, axis=0)
-    sd = np.where(np.std(tr_part, axis=0) == 0, 1e-8, np.std(tr_part, axis=0))
+    mu = np.mean(tr_mm, axis=0)
+    sd = np.where(np.std(tr_mm, axis=0) == 0, 1e-8, np.std(tr_mm, axis=0))
 
-    tr_norm = np.ascontiguousarray((tr_part - mu) / sd, dtype=np.float32)
-    va_norm = np.ascontiguousarray((va_part - mu) / sd, dtype=np.float32)
+    tr_norm_all = np.ascontiguousarray((tr_mm - mu) / sd, dtype=np.float32)
     ev_norm = np.ascontiguousarray((ev_mm - mu) / sd, dtype=np.float32)
+    sp = int(0.8 * len(tr_norm_all))
+    tr_norm, va_norm = tr_norm_all[:sp], tr_norm_all[sp:]
 
     set_seed(seed)
     model = InnerAutoencoder(
@@ -209,7 +208,7 @@ def _run_ae_early_stopping(tr_z: np.ndarray, ev_z: np.ndarray, hp: dict, device:
         TensorDataset(torch.from_numpy(tr_norm)),
         batch_size=batch_size,
         shuffle=True,
-        drop_last=(len(tr_norm) % batch_size == 1),
+        drop_last=True,
     )
     dl_va = DataLoader(TensorDataset(torch.from_numpy(va_norm)), batch_size=max(256, batch_size), shuffle=False)
 
@@ -242,7 +241,7 @@ def _run_ae_early_stopping(tr_z: np.ndarray, ev_z: np.ndarray, hp: dict, device:
 
 
 def run_ae_mechanism_ablation(records: list, device: torch.device, seed: int = 42) -> dict:
-    """Evaluate 6 AutoEncoder scaling/early-stopping variants across the 21 high-collapse series."""
+    """Evaluate 7 AutoEncoder scaling/early-stopping variants across the 21 high-collapse series."""
     if run_Semisupervise_AD is None or tsbad_get_metrics is None:
         raise ImportError("TSB-AD is required to execute the AutoEncoder mechanism ablation.")
     hp = dict(Optimal_Multi_algo_HP_dict.get("AutoEncoder", {}))
