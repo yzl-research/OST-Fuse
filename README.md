@@ -7,9 +7,11 @@ Reference PyTorch implementation, TSB-AD-M wrapper audit, 200-file signal-level 
 ## Key Diagnostic Findings
 
 1. **Preprocessing Audit & Divergent Z-Score Effects**:
-   - Auditing 13 official TSB-AD v1.5 wrappers plus custom PyOD `PCA_Inductive` and external `CATCH` (15 baselines total) confirms 7 of 9 neural modules execute on raw unscaled inputs (`USAD`, `OmniAnomaly`, and `TranAD` contain unused `MinMaxScaler` imports).
+   - Auditing 13 official TSB-AD v1.5 wrappers plus custom PyOD `PCA_Inductive` and external `CATCH` (15 baselines total) splits the 9 neural modules into 6 raw-input (`CNN`, `LSTMAD`, `AnomalyTransformer`, plus `USAD`, `OmniAnomaly`, and `TranAD` with unused `MinMaxScaler` imports), 2 instance-normalized (`FITS`, `TimesNet`), and 1 double-scaled (`AutoEncoder` in `TSB_AD.models.AE`, which executes row-wise `MinMaxScaler((0,1)).fit_transform(X.T).T` plus default column-wise Z-scoring without early stopping).
+   - Exact `AnomalyTransformer` parameter counts measured across `D in {8, 25, 38, 55, 66}` include **`4,828,222` on `SMD` (`D=38`)**.
    - Uniform train-only Z-score standardization lifts **4 of 7** complete deep baselines numerically above inductive PCA (`0.3201`) on `Balanced-69` (`CNN` `0.3597` significantly surpasses it: Holm `p=0.0348` single-seed, `0.0127` 3-seed).
    - Raw-to-Z positive shifts are Holm-significant only for `TranAD` on `Dedup-17` (`+0.2647, p_holm=0.0059`; `Balanced-69` positive shifts `p_holm >= 0.098`). After Holm adjustment across 7 `Balanced-69` Spearman tests against `log10(channel_scale_ratio)`, `TranAD` (`r_s=+0.426, p_holm=0.0019`) and `LSTMAD` (`r_s=+0.314, p_holm=0.0432`) correlate positively while **`AutoEncoder` collapses significantly** (`0.2865 -> 0.2027, p_holm=0.0373, r_s=-0.335, p_holm=0.0296`).
+   - A 6-variant causal ablation across all 21 `Balanced-69` series in the 6 high-collapse domains (`ae_mechanism_ablation.json`) confirms removing `AutoEncoder`'s internal row-wise `MinMaxScaler` recovers **70.7%** of the drop (`0.3546 -> 0.5521, +0.1975, p_holm=0.00064, W/T/L=17/0/4`), whereas clipping (`0.3558`), `RobustScaler` (`0.2953`), and early stopping (`0.3623`) do not (`p_holm >= 0.995`).
    - `AnomalyTransformer` stays near floor (`0.1258 -> 0.1333`), pointing to an architectural/objective mismatch with surface metrics.
 
 2. **200-File Signal-Level Deduplication Audit**:
@@ -44,6 +46,7 @@ OST-Fuse/
 │   ├── wrapper_audit_and_dedup200.json  # TSB-AD v1.5 wrapper audit, SMD params, 200-file dedup
 │   ├── diagnostic_p20_full.json         # Blocks 1D/1C/1B (FP16/FP32, f32/f64, decoupling, 7-arch Z)
 │   ├── diagnostic_b69_full.json         # Blocks 2C/2B/2A (strict-FP32 re-timing, 3-seed, 5-arch Z)
+│   ├── ae_mechanism_ablation.json       # 21-series x 6-variant AutoEncoder causal ablation
 │   ├── diagnostic_summary.json          # Unified computed stats, Spearman rho & Holm tests
 │   └── ...                              # Original balanced-69, primary-20, ablation, & trace JSONs
 ├── requirements.txt

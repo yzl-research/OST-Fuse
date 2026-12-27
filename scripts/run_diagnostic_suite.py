@@ -82,39 +82,94 @@ def _make_flat_windows(arr: np.ndarray, window_size: int) -> np.ndarray:
     return view.reshape(n - window_size + 1, window_size * d).copy()
 
 
-def _run_ae_early_stopping(tr_z: np.ndarray, ev_z: np.ndarray, hp: dict, device: torch.device, seed: int = 42):
+def _row_minmax(x: np.ndarray) -> np.ndarray:
+    from sklearn.preprocessing import MinMaxScaler
+    return MinMaxScaler(feature_range=(0, 1)).fit_transform(np.asarray(x, dtype=np.float64).T).T
+
+
+def _score_pairwise(model: nn.Module, x_np: np.ndarray, batch_size: int, device: torch.device) -> np.ndarray:
+    from TSB_AD.utils.stat_models import pairwise_distances_no_broadcast
+    x32 = np.ascontiguousarray(x_np, dtype=np.float32)
+    dl = DataLoader(TensorDataset(torch.from_numpy(x32)), batch_size=max(256, batch_size), shuffle=False)
+    model.eval()
+    chunks = []
+    with torch.no_grad():
+        for (xb,) in dl:
+            out = model(xb.to(device)).cpu().numpy()
+            chunks.append(pairwise_distances_no_broadcast(xb.numpy(), out))
+    return np.concatenate(chunks, axis=0).astype(np.float64)
+
+
+def _run_ae_no_row_minmax(tr_z: np.ndarray, ev_z: np.ndarray, hp: dict, device: torch.device, seed: int = 42):
+    """Exact TSB_AD InnerAutoencoder trained on column Z-scores only (bypassing internal row-wise MinMax)."""
     from TSB_AD.models.AE import InnerAutoencoder
 
-    win_size = int(hp.get("window_size", 100))
     hidden = list(hp.get("hidden_neurons", [128, 64]))
     batch_size = int(hp.get("batch_size", 128))
     max_epochs = int(hp.get("epochs", 50))
     lr = float(hp.get("lr", 1e-3))
-
-    split_idx = int(0.8 * len(tr_z))
-    tr_part, va_part = tr_z[:split_idx], tr_z[split_idx:]
-    tr_win = _make_flat_windows(tr_part, win_size)
-    va_ctx = np.concatenate([tr_part[-(win_size - 1):], va_part], axis=0) if len(tr_part) >= win_size else va_part
-    va_win = _make_flat_windows(va_ctx, win_size)
+    d_ch = int(tr_z.shape[1])
 
     set_seed(seed)
-    sig = inspect.signature(InnerAutoencoder.__init__)
-    ikw = {}
-    if "n_features" in sig.parameters:
-        ikw["n_features"] = tr_win.shape[1]
-    if "hidden_neurons" in sig.parameters:
-        ikw["hidden_neurons"] = hidden
-    if "dropout_rate" in sig.parameters:
-        ikw["dropout_rate"] = 0.2
-    if "batch_norm" in sig.parameters:
-        ikw["batch_norm"] = True
-    if "hidden_activation_name" in sig.parameters:
-        ikw["hidden_activation_name"] = "relu"
-    model = InnerAutoencoder(**ikw).to(device)
-    opt = torch.optim.Adam(model.parameters(), lr=lr)
+    model = InnerAutoencoder(
+        n_features=d_ch, hidden_neurons=hidden, dropout_rate=0.2, batch_norm=True, hidden_activation="relu"
+    ).to(device)
+    opt = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=1e-5)
     crit = nn.MSELoss()
-    dl_tr = DataLoader(TensorDataset(torch.from_numpy(tr_win)), batch_size=batch_size, shuffle=True)
-    dl_va = DataLoader(TensorDataset(torch.from_numpy(va_win)), batch_size=max(256, batch_size), shuffle=False)
+    dl_tr = DataLoader(TensorDataset(torch.from_numpy(np.ascontiguousarray(tr_z, dtype=np.float32))), batch_size=batch_size, shuffle=True, drop_last=True)
+
+    best_loss, best_state = float("inf"), None
+    for _ in range(max_epochs):
+        model.train()
+        losses = []
+        for (xb,) in dl_tr:
+            xb = xb.to(device)
+            opt.zero_grad(set_to_none=True)
+            loss = crit(model(xb), xb)
+            loss.backward()
+            opt.step()
+            losses.append(float(loss.item()))
+        ep_loss = float(np.mean(losses)) if losses else float("inf")
+        if ep_loss <= best_loss:
+            best_loss, best_state = ep_loss, copy.deepcopy(model.state_dict())
+    if best_state is not None:
+        model.load_state_dict(best_state)
+    return _score_pairwise(model, ev_z, batch_size, device)
+
+
+def _run_ae_early_stopping(tr_z: np.ndarray, ev_z: np.ndarray, hp: dict, device: torch.device, seed: int = 42):
+    """Mirror TSB_AD.models.AE pipeline (row-MinMax + col-Z) with chronological 80/20 early stopping (patience=3)."""
+    from TSB_AD.models.AE import InnerAutoencoder
+
+    hidden = list(hp.get("hidden_neurons", [128, 64]))
+    batch_size = int(hp.get("batch_size", 128))
+    max_epochs = int(hp.get("epochs", 50))
+    lr = float(hp.get("lr", 1e-3))
+    d_ch = int(tr_z.shape[1])
+
+    tr_mm, ev_mm = _row_minmax(tr_z), _row_minmax(ev_z)
+    sp = int(0.8 * len(tr_mm))
+    tr_part, va_part = tr_mm[:sp], tr_mm[sp:]
+    mu = np.mean(tr_part, axis=0)
+    sd = np.where(np.std(tr_part, axis=0) == 0, 1e-8, np.std(tr_part, axis=0))
+
+    tr_norm = np.ascontiguousarray((tr_part - mu) / sd, dtype=np.float32)
+    va_norm = np.ascontiguousarray((va_part - mu) / sd, dtype=np.float32)
+    ev_norm = np.ascontiguousarray((ev_mm - mu) / sd, dtype=np.float32)
+
+    set_seed(seed)
+    model = InnerAutoencoder(
+        n_features=d_ch, hidden_neurons=hidden, dropout_rate=0.2, batch_norm=True, hidden_activation="relu"
+    ).to(device)
+    opt = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=1e-5)
+    crit = nn.MSELoss()
+    dl_tr = DataLoader(
+        TensorDataset(torch.from_numpy(tr_norm)),
+        batch_size=batch_size,
+        shuffle=True,
+        drop_last=(len(tr_norm) % batch_size == 1),
+    )
+    dl_va = DataLoader(TensorDataset(torch.from_numpy(va_norm)), batch_size=max(256, batch_size), shuffle=False)
 
     best_val, best_state, no_imp, patience = float("inf"), None, 0, 3
     for _ in range(max_epochs):
@@ -141,20 +196,11 @@ def _run_ae_early_stopping(tr_z: np.ndarray, ev_z: np.ndarray, hp: dict, device:
                 break
     if best_state is not None:
         model.load_state_dict(best_state)
-
-    pad_ev = np.concatenate([np.repeat(ev_z[:1], win_size - 1, axis=0), ev_z], axis=0)
-    dl_ev = DataLoader(TensorDataset(torch.from_numpy(_make_flat_windows(pad_ev, win_size))), batch_size=max(256, batch_size), shuffle=False)
-    chunks = []
-    model.eval()
-    with torch.no_grad():
-        for (xb,) in dl_ev:
-            xb = xb.to(device)
-            chunks.append(torch.mean((model(xb) - xb) ** 2, dim=1).cpu().numpy())
-    return np.concatenate(chunks, axis=0).astype(np.float64)
+    return _score_pairwise(model, ev_norm, batch_size, device)
 
 
 def run_ae_mechanism_ablation(records: list, device: torch.device, seed: int = 42) -> dict:
-    """Evaluate Raw, Z-score, clipped Z-score, RobustScaler, and Z-score + EarlyStopping for AutoEncoder."""
+    """Evaluate 6 AutoEncoder scaling/early-stopping variants across the 21 high-collapse series."""
     if run_Semisupervise_AD is None or tsbad_get_metrics is None:
         raise ImportError("TSB-AD is required to execute the AutoEncoder mechanism ablation.")
     hp = dict(Optimal_Multi_algo_HP_dict.get("AutoEncoder", {}))
@@ -179,6 +225,9 @@ def run_ae_mechanism_ablation(records: list, device: torch.device, seed: int = 4
             raw_out = run_Semisupervise_AD("AutoEncoder", tr_in, ev_in, **hp)
             sc = _align_score(raw_out, len(tr_in), len(ev_in))
             variants[vname] = evaluate_metrics(sc, ev_y, tsbad_fn=tsbad_get_metrics, sw=sw)
+
+        sc_norow = _run_ae_no_row_minmax(tr_z, ev_z, hp, device, seed=seed)
+        variants["AE_Z_NoRowMinMax"] = evaluate_metrics(sc_norow, ev_y, tsbad_fn=tsbad_get_metrics, sw=sw)
 
         sc_es = _run_ae_early_stopping(tr_z, ev_z, hp, device, seed=seed)
         variants["AE_Z_EarlyStop"] = evaluate_metrics(sc_es, ev_y, tsbad_fn=tsbad_get_metrics, sw=sw)

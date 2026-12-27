@@ -105,7 +105,53 @@
         "wrapper_uses_scaler": false,
         "wrapper_source": "def run_AutoEncoder(data_train, data_test, window_size=100, hidden_neurons=[64, 32], n_jobs=1):\n    from .models.AE import AutoEncoder\n    clf = AutoEncoder(slidingWindow=window_size, hidden_neurons=hidden_neurons, batch_size=128, epochs=50)\n    clf.fit(data_train)\n    score = clf.decision_function(data_test)\n    return score.ravel()\n",
         "model_module": {
-          "import_err": "ModuleNotFoundError: No module named 'TSB_AD.models.AutoEncoder'"
+          "file": "<site-packages>/TSB_AD/models/AE.py",
+          "mentions_StandardScaler": false,
+          "mentions_MinMaxScaler": true,
+          "mentions_RobustScaler": false,
+          "mentions_EarlyStopping": false,
+          "mentions_amp_autocast": false,
+          "mentions_train_val_split": true,
+          "mentions_patience": false,
+          "source_excerpt_len": 15232,
+          "scaling_lines": [
+            "from sklearn.preprocessing import MinMaxScaler",
+            "from ..utils.stat_models import pairwise_distances_no_broadcast",
+            "class InnerAutoencoder(nn.Module):",
+            "class AutoEncoder(BaseDetector):",
+            "batch_size : int, optional (default=32)",
+            "weight_decay : float, optional (default=1e-5)",
+            "preprocessing : bool, optional (default=True)",
+            "batch_size=32,",
+            "weight_decay=1e-5,",
+            "# validation_size=0.1,",
+            "preprocessing=True,",
+            "self.batch_size = batch_size",
+            "self.weight_decay = weight_decay",
+            "self.preprocessing = preprocessing",
+            "def fit(self, X, y=None):",
+            "X = MinMaxScaler(feature_range=(0,1)).fit_transform(X.T).T",
+            "if self.preprocessing:",
+            "self.mean, self.std = np.mean(X, axis=0), np.std(X, axis=0)",
+            "train_loader = torch.utils.data.DataLoader(train_set, batch_size=self.batch_size, shuffle=True, drop_last=True)",
+            "self.model.load_state_dict(self.best_model_dict)",
+            "weight_decay=self.weight_decay)",
+            "self.best_model_dict = None",
+            "epoch=epoch, train_loss=np.mean(overall_loss)))",
+            "if np.mean(overall_loss) <= self.best_loss:",
+            "# print(\"epoch {ep} is the current best; loss={loss}\".format(ep=epoch, loss=np.mean(overall_loss)))",
+            "self.best_loss = np.mean(overall_loss)",
+            "self.best_model_dict = self.model.state_dict()",
+            "def decision_function(self, X):",
+            "check_is_fitted(self, ['model', 'best_model_dict'])",
+            "X = MinMaxScaler(feature_range=(0,1)).fit_transform(X.T).T",
+            "if self.preprocessing:",
+            "batch_size=self.batch_size,",
+            "outlier_scores[data_idx] = pairwise_distances_no_broadcast("
+          ],
+          "default_preprocessing_flag": true,
+          "row_wise_minmax_active": true,
+          "early_stopping_commented_out": true
         }
       },
       "CNN": {
@@ -642,6 +688,16 @@
                 73680
               ]
             ]
+          },
+          "AnomalyTransformer": {
+            "class": "AnomalyTransformerModel",
+            "params": 4766752,
+            "all_captured": [
+              [
+                "AnomalyTransformerModel",
+                4766752
+              ]
+            ]
           }
         },
         "SMAP_D25": {
@@ -738,6 +794,16 @@
               [
                 "Model",
                 74241
+              ]
+            ]
+          },
+          "AnomalyTransformer": {
+            "class": "AnomalyTransformerModel",
+            "params": 4801585,
+            "all_captured": [
+              [
+                "AnomalyTransformerModel",
+                4801585
               ]
             ]
           }
@@ -838,6 +904,16 @@
                 74670
               ]
             ]
+          },
+          "AnomalyTransformer": {
+            "class": "AnomalyTransformerModel",
+            "params": 4828222,
+            "all_captured": [
+              [
+                "AnomalyTransformerModel",
+                4828222
+              ]
+            ]
           }
         },
         "MSL_D55": {
@@ -936,6 +1012,16 @@
                 75231
               ]
             ]
+          },
+          "AnomalyTransformer": {
+            "class": "AnomalyTransformerModel",
+            "params": 4863055,
+            "all_captured": [
+              [
+                "AnomalyTransformerModel",
+                4863055
+              ]
+            ]
           }
         },
         "SWaT_D66": {
@@ -1032,6 +1118,16 @@
               [
                 "Model",
                 75594
+              ]
+            ]
+          },
+          "AnomalyTransformer": {
+            "class": "AnomalyTransformerModel",
+            "params": 4885594,
+            "all_captured": [
+              [
+                "AnomalyTransformerModel",
+                4885594
               ]
             ]
           }

@@ -24,12 +24,14 @@ def check_wrapper_audit_and_dedup(wrap: dict, ds: dict) -> None:
           f"eff_dof={smd_ost['effective_dof']} | Primary-20 mean={mean_stored:.1f}")
     print("  SMD (D=38) baseline params:", {k: v.get("params") for k, v in smd_base.items()})
     ae_mod = b1a["wrappers"]["AutoEncoder"].get("model_module", {})
-    if "import_err" in ae_mod:
-        print(f"  WARN AutoEncoder module audit pending: {ae_mod['import_err']}")
-    else:
-        print(f"  AutoEncoder module audit OK: EarlyStopping={ae_mod.get('mentions_EarlyStopping')}, "
-              f"val_split={ae_mod.get('mentions_train_val_split')}, "
-              f"StandardScaler={ae_mod.get('mentions_StandardScaler')}")
+    assert "import_err" not in ae_mod, f"AutoEncoder audit still has import_err: {ae_mod.get('import_err')}"
+    assert ae_mod.get("mentions_MinMaxScaler") is True, "Expected AutoEncoder row-wise MinMaxScaler=True"
+    print(f"  AutoEncoder module audit OK: MinMaxScaler={ae_mod.get('mentions_MinMaxScaler')}, "
+          f"EarlyStopping={ae_mod.get('mentions_EarlyStopping')}, "
+          f"val_split={ae_mod.get('mentions_train_val_split')}, "
+          f"StandardScaler={ae_mod.get('mentions_StandardScaler')}")
+    at_p = smd_base.get("AnomalyTransformer", {}).get("params")
+    assert at_p == 4828222, f"Unexpected AnomalyTransformer SMD params: {at_p}"
     catch_ratio = 210880450 / smd_ost["stored_params"]
     print(f"  CATCH / OST-Fuse (SMD D=38) ratio = {catch_ratio:,.1f}x")
 
@@ -113,16 +115,18 @@ def check_precision_decoupling_ablations(ds: dict) -> None:
 
 def check_ae_mechanism(results_dir: Path) -> None:
     path = results_dir / "ae_mechanism_ablation.json"
-    if not path.exists():
-        print("\n[5. AutoEncoder Mechanism Ablation] (ae_mechanism_ablation.json not present yet)")
-        return
+    assert path.exists(), "ae_mechanism_ablation.json missing"
     data = load_json(results_dir, "ae_mechanism_ablation.json")
     blk = data["block_c_ae_mechanism"]
-    print(f"\n[5. AutoEncoder Mechanism Ablation (n={len(blk)} high-collapse series)]")
-    variants = ("AE_Raw", "AE_Z_Unbounded", "AE_Z_Clip5", "AE_RobustScaler", "AE_Z_EarlyStop")
+    assert len(blk) == 21, f"Expected 21 series, got {len(blk)}"
+    print(f"\n[5. AutoEncoder 6-Variant Causal Mechanism Ablation (n={len(blk)} high-collapse series)]")
+    variants = ("AE_Raw", "AE_Z_Unbounded", "AE_Z_NoRowMinMax", "AE_Z_Clip5", "AE_RobustScaler", "AE_Z_EarlyStop")
     for vn in variants:
         vals = [rec["variants"][vn]["vus_pr"] for rec in blk.values() if rec["variants"].get(vn, {}).get("status") == "ok"]
+        assert len(vals) == 21, f"{vn} incomplete: {len(vals)}/21"
         print(f"  {vn:18s}: n={len(vals):2d}, mean VUS-PR={sum(vals)/len(vals):.4f}")
+    par = data["parity_vs_gpu_balanced69"]
+    print(f"  Parity vs Kaggle GPU B69: Raw diff={par['AE_Raw_diff']:+.4f}, Z diff={par['AE_Z_Unbounded_diff']:+.4f}")
 
 
 def main() -> None:
