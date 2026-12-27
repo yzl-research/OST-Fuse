@@ -166,7 +166,7 @@ def run_decoupling_suite(
         )
         summary["naive_fusion"].append({"tag": tag, "pair": "PCA2D+AE", "metrics": m_naive_ae})
 
-        # Additional Table 8 decoupling baselines (standalone + naive PCA2D fusion)
+        # Additional decoupling baselines (standalone + naive PCA2D fusion)
         try:
             from TSB_AD.HP_list import Optimal_Multi_algo_HP_dict
             from TSB_AD.model_wrapper import run_Semisupervise_AD

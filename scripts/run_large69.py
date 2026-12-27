@@ -91,7 +91,7 @@ def main():
     parser.add_argument(
         "--run-ablations",
         action="store_true",
-        help="Run all Table 7 Balanced-69 ablation variants (UnprojTemporal, TemporalOnly, GaussianRMS, UnprojFusion, FrozenU0, NoStopGrad, ForcedRank1, SubspaceOnly).",
+        help="Run all Balanced-69 ablation variants (UnprojTemporal, TemporalOnly, GaussianRMS, UnprojFusion, FrozenU0, NoStopGrad, ForcedRank1, SubspaceOnly).",
     )
     parser.add_argument("--timeout-sec", type=int, default=180)
     parser.add_argument("--metric-workers", type=int, default=4)

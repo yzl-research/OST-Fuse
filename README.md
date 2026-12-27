@@ -6,7 +6,7 @@ Reference PyTorch implementation, TSB-AD-M wrapper audit, 200-file signal-level 
 
 ## Key Diagnostic Findings
 
-1. **Full-Spectrum Preprocessing Audit & Standardization Paradox**:
+1. **Preprocessing Audit & Divergent Z-Score Effects**:
    - Auditing 13 official TSB-AD v1.5 wrappers plus custom PyOD `PCA_Inductive` and external `CATCH` (15 baselines total) confirms 7 of 9 neural modules execute on raw unscaled inputs (`USAD`, `OmniAnomaly`, and `TranAD` contain unused `MinMaxScaler` imports).
    - Uniform train-only Z-score standardization lifts **4 of 7** complete deep baselines numerically above inductive PCA (`0.3201`) on `Balanced-69` (`CNN` `0.3597` significantly surpasses it: Holm `p=0.0348` single-seed, `0.0127` 3-seed).
    - Raw-to-Z positive shifts are Holm-significant only for `TranAD` on `Dedup-17` (`+0.2647, p_holm=0.0059`; `Balanced-69` positive shifts `p_holm >= 0.098`). After Holm adjustment across 7 `Balanced-69` Spearman tests against `log10(channel_scale_ratio)`, `TranAD` (`r_s=+0.426, p_holm=0.0019`) and `LSTMAD` (`r_s=+0.314, p_holm=0.0432`) correlate positively while **`AutoEncoder` collapses significantly** (`0.2865 -> 0.2027, p_holm=0.0373, r_s=-0.335, p_holm=0.0296`).
@@ -20,23 +20,25 @@ Reference PyTorch implementation, TSB-AD-M wrapper audit, 200-file signal-level 
 3. **Scoped Numerical Precision Audit & Fair Baselines**:
    - For explicit orthogonal-projection and quadratic-energy pipelines, CUDA FP16 AMP evaluation on `Balanced-69` collapses orthogonality to `max |cos| = 1.0000` (`166_SMAP_id_23`, `+0.0434` VUS-PR restored by FP32; `178_Exathlon_id_5`, `+0.1788` VUS-PR); on `Primary-20`, FP16 drops Gaussian-fused `MSL_3` by `-0.1715` and `MSL_2` by `-0.1002`, while `float32` rounding collapses `SMAP_5` (`0.9163 -> 0.0267`). Unprojected `CNN (Z-score)` shifts by only `0.0001` (`0.5508` vs `0.5509`).
    - Across 3 symmetric seeds on `Balanced-69`, `CNN (Z-score)` (`0.3578 ± 0.0019`) and `OST-Fuse` (`0.3542 ± 0.0015`) are statistically indistinguishable (`p=0.6603`, 95% CI `[-0.0355, +0.0401]`, W/T/L `36/0/33` `OST-Fuse`), with `CNN` running in `17.9–29.0%` less strict-FP32 time (`6.76 s` vs `8.23 s` on `Primary-20`; `10.51 s` vs `14.79 s` on `Balanced-69`).
-   - On matched `SMD` (`D=38`), `OST-Fuse` (`20,037` stored params) is **`10,525x` smaller** than `CATCH` (`210,880,450` params).
+   - On matched `SMD` (`D=38`), `OST-Fuse` (`20,253` stored params; `20,208` effective DOF) is **`10,412x` smaller** than `CATCH` (`210,880,450` params).
    - Fair 80/20 Z-score decoupling (`Primary-20` / `Dedup-17`, `seed=42`): `OST-Fuse` `0.6022` / `0.5574` vs `PCA(2D)+CNN(Z)` `0.5302` / `0.4857`, `PCA(2D)+LSTMAD(Z)` `0.5123` / `0.4647`, `PCA(2D)+AE(Z)` `0.4671` / `0.4279`.
 
 ## Repository Layout
 
 ```text
 OST-Fuse/
-├── ost_fuse/                # Compact orthogonal subspace-temporal reference probe
+├── ost_fuse/                          # Compact orthogonal subspace-temporal probe
 ├── scripts/
-│   ├── analyze_results.py   # Verifies all cross-table & diagnostic summary assertions
-│   ├── plot_figures.py      # Generates diagnostic Figs. 2-7 (600 dpi PNG + editable PDF)
-│   ├── run_benchmark.py     # OST-Fuse 3-seed benchmark & ablations
-│   ├── run_baselines.py     # Official TSB-AD wrappers & Z-score controls
-│   ├── run_large69.py       # Balanced-69 17-domain runner
-│   ├── run_decoupling.py    # Orthogonality, precision & fair decoupling runner
-│   ├── run_sensitivity.py   # 14-configuration hyperparameter sweep
-│   ├── build_balanced69_manifest.py
+│   ├── audit_wrappers_and_dedup.py    # TSB-AD wrapper audit, param counts, 200-file dedup
+│   ├── run_diagnostic_suite.py        # Z-score sweeps & AutoEncoder mechanism ablation
+│   ├── build_balanced69_manifest.py   # Manifest builder + --verify-signal-dedup
+│   ├── analyze_results.py             # Verifies all manuscript tables from JSON logs
+│   ├── plot_figures.py                # Generates Figs. 2-7 (600 dpi PNG + editable PDF)
+│   ├── run_benchmark.py               # OST-Fuse 3-seed benchmark & ablations
+│   ├── run_baselines.py               # Official TSB-AD wrappers & Z-score controls
+│   ├── run_large69.py                 # Balanced-69 17-domain runner
+│   ├── run_decoupling.py              # Orthogonality, precision & decoupling runner
+│   ├── run_sensitivity.py             # 14-configuration hyperparameter sweep
 │   └── aggregate_runs.py
 ├── results/
 │   ├── wrapper_audit_and_dedup200.json  # TSB-AD v1.5 wrapper audit, SMD params, 200-file dedup
