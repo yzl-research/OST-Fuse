@@ -93,6 +93,9 @@ def check_precision_decoupling_ablations(ds: dict) -> None:
     assert abs(pt["b69_chunk512"]["cos_max_fp16"] - 1.0) < 1e-3
     assert pt["b69_chunk512"]["cos_max_fp32"] < 0.005
     print(f"  B69 |cos| max: FP16={pt['b69_chunk512']['cos_max_fp16']:.4f} vs FP32={pt['b69_chunk512']['cos_max_fp32']:.4f}")
+    print(f"  B69 FP32 vs FP16: PR {pt['b69_chunk512']['fp16_pr']:.4f}->{pt['b69_chunk512']['fp32_pr']:.4f} | "
+          f"ROC {pt['b69_chunk512']['fp16_roc']:.4f}->{pt['b69_chunk512']['fp32_roc']:.4f} "
+          f"({pt['b69_chunk512']['fp32_roc']-pt['b69_chunk512']['fp16_roc']:+.4f})")
     print(f"  P20 strict-FP32 runtime: OST={pt['p20_chunk512']['total_sec_fp32_mean']:.2f}s vs CNN(Z)={rt['p20_cnn_z_s42_sec']:.2f}s "
           f"(OST +{rt['p20_ost_slower_pct']:.1f}% / CNN -{rt['p20_cnn_faster_pct']:.1f}%)")
     print(f"  B69 strict-FP32 runtime: OST={pt['b69_chunk512']['total_sec_fp32_mean']:.2f}s vs CNN(Z)={rt['b69_cnn_z_s42_sec']:.2f}s "
@@ -119,14 +122,21 @@ def check_ae_mechanism(results_dir: Path) -> None:
     data = load_json(results_dir, "ae_mechanism_ablation.json")
     blk = data["block_c_ae_mechanism"]
     assert len(blk) == 21, f"Expected 21 series, got {len(blk)}"
-    print(f"\n[5. AutoEncoder 6-Variant Causal Mechanism Ablation (n={len(blk)} high-collapse series)]")
-    variants = ("AE_Raw", "AE_Z_Unbounded", "AE_Z_NoRowMinMax", "AE_Z_Clip5", "AE_RobustScaler", "AE_Z_EarlyStop")
+    print(f"\n[5. AutoEncoder 7-Variant Single-Factor Ablation (n={len(blk)} high-collapse series)]")
+    variants = (
+        "AE_Raw", "AE_Z_Unbounded", "AE_Z_DeepCopyOnly", "AE_Z_NoRowMinMax",
+        "AE_Z_Clip5", "AE_RobustScaler", "AE_Z_EarlyStop",
+    )
     for vn in variants:
         vals = [rec["variants"][vn]["vus_pr"] for rec in blk.values() if rec["variants"].get(vn, {}).get("status") == "ok"]
         assert len(vals) == 21, f"{vn} incomplete: {len(vals)}/21"
         print(f"  {vn:18s}: n={len(vals):2d}, mean VUS-PR={sum(vals)/len(vals):.4f}")
     par = data["parity_vs_gpu_balanced69"]
     print(f"  Parity vs Kaggle GPU B69: Raw diff={par['AE_Raw_diff']:+.4f}, Z diff={par['AE_Z_Unbounded_diff']:+.4f}")
+    dc = data["paired_wilcoxon_vs_AE_Z_Unbounded"]["AE_Z_DeepCopyOnly"]
+    mm = data["paired_wilcoxon_vs_AE_Z_DeepCopyOnly"]["AE_Z_NoRowMinMax"]
+    print(f"  Single-factor isolation: deepcopy={dc['mean_diff']:+.4f} (pH={dc['p_holm']:.4f}), "
+          f"row-MinMax removal={mm['mean_diff']:+.4f} (pH={mm['p_holm']:.5f})")
 
 
 def main() -> None:

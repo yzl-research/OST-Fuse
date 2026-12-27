@@ -100,6 +100,48 @@ def _score_pairwise(model: nn.Module, x_np: np.ndarray, batch_size: int, device:
     return np.concatenate(chunks, axis=0).astype(np.float64)
 
 
+def _run_ae_deepcopy_only(tr_z: np.ndarray, ev_z: np.ndarray, hp: dict, device: torch.device, seed: int = 42):
+    """Official AutoEncoder pipeline (row-MinMax + col-Z, 50 ep) with deepcopy best-state fix isolated."""
+    from TSB_AD.models.AE import InnerAutoencoder
+
+    hidden = list(hp.get("hidden_neurons", [128, 64]))
+    batch_size = int(hp.get("batch_size", 128))
+    max_epochs = int(hp.get("epochs", 50))
+    lr = float(hp.get("lr", 1e-3))
+
+    tr_mm, ev_mm = _row_minmax(tr_z), _row_minmax(ev_z)
+    mu = np.mean(tr_mm, axis=0)
+    sd = np.where(np.std(tr_mm, axis=0) == 0, 1e-8, np.std(tr_mm, axis=0))
+    tr_norm = np.ascontiguousarray((tr_mm - mu) / sd, dtype=np.float32)
+    ev_norm = np.ascontiguousarray((ev_mm - mu) / sd, dtype=np.float32)
+
+    set_seed(seed)
+    model = InnerAutoencoder(
+        n_features=int(tr_norm.shape[1]), hidden_neurons=hidden, dropout_rate=0.2, batch_norm=True, hidden_activation="relu"
+    ).to(device)
+    opt = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=1e-5)
+    crit = nn.MSELoss()
+    dl_tr = DataLoader(TensorDataset(torch.from_numpy(tr_norm)), batch_size=batch_size, shuffle=True, drop_last=True)
+
+    best_loss, best_state = float("inf"), None
+    for _ in range(max_epochs):
+        model.train()
+        losses = []
+        for (xb,) in dl_tr:
+            xb = xb.to(device)
+            opt.zero_grad(set_to_none=True)
+            loss = crit(model(xb), xb)
+            loss.backward()
+            opt.step()
+            losses.append(float(loss.item()))
+        ep_loss = float(np.mean(losses)) if losses else float("inf")
+        if ep_loss <= best_loss:
+            best_loss, best_state = ep_loss, copy.deepcopy(model.state_dict())
+    if best_state is not None:
+        model.load_state_dict(best_state)
+    return _score_pairwise(model, ev_norm, batch_size, device)
+
+
 def _run_ae_no_row_minmax(tr_z: np.ndarray, ev_z: np.ndarray, hp: dict, device: torch.device, seed: int = 42):
     """Exact TSB_AD InnerAutoencoder trained on column Z-scores only (bypassing internal row-wise MinMax)."""
     from TSB_AD.models.AE import InnerAutoencoder
@@ -225,6 +267,9 @@ def run_ae_mechanism_ablation(records: list, device: torch.device, seed: int = 4
             raw_out = run_Semisupervise_AD("AutoEncoder", tr_in, ev_in, **hp)
             sc = _align_score(raw_out, len(tr_in), len(ev_in))
             variants[vname] = evaluate_metrics(sc, ev_y, tsbad_fn=tsbad_get_metrics, sw=sw)
+
+        sc_dc = _run_ae_deepcopy_only(tr_z, ev_z, hp, device, seed=seed)
+        variants["AE_Z_DeepCopyOnly"] = evaluate_metrics(sc_dc, ev_y, tsbad_fn=tsbad_get_metrics, sw=sw)
 
         sc_norow = _run_ae_no_row_minmax(tr_z, ev_z, hp, device, seed=seed)
         variants["AE_Z_NoRowMinMax"] = evaluate_metrics(sc_norow, ev_y, tsbad_fn=tsbad_get_metrics, sw=sw)

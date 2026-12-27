@@ -95,50 +95,50 @@ def _draw_cd_panel(ax, avg_ranks: dict, cd: float, title: str, left_elbow: float
     ax.set_ylim(-0.02, 1.09)
     ax.axis("off")
 
-    ax.plot([1, k], [y_axis, y_axis], color="#222222", linewidth=1.35, zorder=3)
+    ax.plot([1, k], [y_axis, y_axis], color="#222222", linewidth=1.8, zorder=3)
     for tick in range(1, k + 1):
-        ax.plot([tick, tick], [y_axis, y_axis + 0.022], color="#222222", linewidth=1.0)
-        ax.text(tick, y_axis + 0.033, str(tick), ha="center", va="bottom", fontsize=8.0, color="#222222")
-    ax.text((1 + k) / 2.0, y_axis + 0.095, "Average Rank (1 = Best)", ha="center", va="bottom", fontsize=8.8, fontweight="bold")
+        ax.plot([tick, tick], [y_axis, y_axis + 0.025], color="#222222", linewidth=1.35)
+        ax.text(tick, y_axis + 0.036, str(tick), ha="center", va="bottom", fontsize=9.2, fontweight="bold", color="#222222")
+    ax.text((1 + k) / 2.0, y_axis + 0.105, "Average Rank (1 = Best)", ha="center", va="bottom", fontsize=9.6, fontweight="bold")
 
-    cd_x0, cd_y = 1.0, 0.995
-    ax.plot([cd_x0, cd_x0 + cd], [cd_y, cd_y], color=OI["vermillion"], linewidth=2.2)
-    ax.plot([cd_x0, cd_x0], [cd_y - 0.018, cd_y + 0.018], color=OI["vermillion"], linewidth=1.8)
-    ax.plot([cd_x0 + cd, cd_x0 + cd], [cd_y - 0.018, cd_y + 0.018], color=OI["vermillion"], linewidth=1.8)
-    ax.text(cd_x0 + cd / 2.0 + 0.35, cd_y + 0.022, f"CD = {cd:.3f} (Nemenyi, $\\alpha=0.05$)", ha="center", va="bottom", fontsize=8.1, fontweight="bold", color=OI["vermillion"])
+    cd_x0, cd_y = 1.0, 1.005
+    ax.plot([cd_x0, cd_x0 + cd], [cd_y, cd_y], color=OI["vermillion"], linewidth=2.8)
+    ax.plot([cd_x0, cd_x0], [cd_y - 0.020, cd_y + 0.020], color=OI["vermillion"], linewidth=2.2)
+    ax.plot([cd_x0 + cd, cd_x0 + cd], [cd_y - 0.020, cd_y + 0.020], color=OI["vermillion"], linewidth=2.2)
+    ax.text(cd_x0 + cd / 2.0 + 0.45, cd_y + 0.025, f"CD = {cd:.3f} (Nemenyi, $\\alpha=0.05$)", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color=OI["vermillion"])
 
     cliques = find_maximal_cliques(s_ranks, cd)
     if cliques:
-        bar_ys = np.linspace(0.72, 0.56, len(cliques))
+        bar_ys = np.linspace(0.71, 0.55, len(cliques))
         for c_y, (ci, cj) in zip(bar_ys, cliques):
-            ax.plot([s_ranks[ci] - 0.08, s_ranks[cj] + 0.08], [c_y, c_y], color=OI["vermillion"] if ci == 0 else "#333333", linewidth=2.6, solid_capstyle="round", zorder=5, alpha=0.88 if ci == 0 else 0.72)
+            ax.plot([s_ranks[ci] - 0.08, s_ranks[cj] + 0.08], [c_y, c_y], color=OI["vermillion"] if ci == 0 else "#333333", linewidth=3.1, solid_capstyle="round", zorder=5, alpha=0.90 if ci == 0 else 0.78)
 
     n_left = (k + 1) // 2
     n_right = k - n_left
-    left_ys = np.linspace(0.48, 0.05, n_left)
-    right_ys = np.linspace(0.48, 0.05, n_right)
+    left_ys = np.linspace(0.47, 0.05, n_left)
+    right_ys = np.linspace(0.47, 0.05, n_right)
 
     for idx in range(n_left):
         r_val, m_key = s_ranks[idx], s_names[idx]
-        col = OI["vermillion"] if m_key == "OST_Fuse" else (OI["blue"] if m_key == "CNN" else "#333333")
+        col = OI["vermillion"] if m_key == "OST_Fuse" else (OI["blue"] if m_key == "CNN" else "#222222")
         y_l = float(left_ys[idx])
-        ax.plot([r_val, r_val, left_elbow], [y_axis, y_l, y_l], color=col, linewidth=1.5 if m_key in ("OST_Fuse", "CNN") else 0.85, alpha=0.95, zorder=2)
-        ax.scatter([r_val], [y_axis], color=col, s=24 if m_key in ("OST_Fuse", "CNN") else 14, zorder=4)
-        ax.text(left_elbow - 0.12, y_l, f"{DISPLAY_NAMES.get(m_key, m_key)} ({r_val:.2f})", ha="right", va="center", fontsize=8.0, fontweight="bold" if m_key in ("OST_Fuse", "CNN") else "normal", color=col)
+        ax.plot([r_val, r_val, left_elbow], [y_axis, y_l, y_l], color=col, linewidth=1.9 if m_key in ("OST_Fuse", "CNN") else 1.25, alpha=0.95, zorder=2)
+        ax.scatter([r_val], [y_axis], color=col, s=36 if m_key in ("OST_Fuse", "CNN") else 22, zorder=4)
+        ax.text(left_elbow - 0.14, y_l, f"{DISPLAY_NAMES.get(m_key, m_key)} ({r_val:.2f})", ha="right", va="center", fontsize=9.2, fontweight="bold" if m_key in ("OST_Fuse", "CNN") else "normal", color=col)
 
     for j_idx, idx in enumerate(range(k - 1, n_left - 1, -1)):
         r_val, m_key = s_ranks[idx], s_names[idx]
         y_r = float(right_ys[n_right - 1 - j_idx])
-        ax.plot([r_val, r_val, right_elbow], [y_axis, y_r, y_r], color="#333333", linewidth=0.85, alpha=0.75, zorder=2)
-        ax.scatter([r_val], [y_axis], color="#333333", s=14, zorder=4)
-        ax.text(right_elbow + 0.12, y_r, f"({r_val:.2f}) {DISPLAY_NAMES.get(m_key, m_key)}", ha="left", va="center", fontsize=8.0, color="#333333")
-    ax.set_title(title, loc="left", pad=8)
+        ax.plot([r_val, r_val, right_elbow], [y_axis, y_r, y_r], color="#222222", linewidth=1.25, alpha=0.82, zorder=2)
+        ax.scatter([r_val], [y_axis], color="#222222", s=22, zorder=4)
+        ax.text(right_elbow + 0.14, y_r, f"({r_val:.2f}) {DISPLAY_NAMES.get(m_key, m_key)}", ha="left", va="center", fontsize=9.2, color="#222222")
+    ax.set_title(title, loc="left", pad=10, fontsize=10.2)
 
 
 def plot_fig2_zscore_paradox(ds: dict, wd: dict, out_dir: Path) -> None:
     apply_style()
-    fig = plt.figure(figsize=(13.0, 5.1))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.12, 1.0, 1.08], wspace=0.33)
+    fig = plt.figure(figsize=(13.8, 5.2))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.10, 1.0, 1.08], wspace=0.45)
 
     # Panel (a): Dedup-17 9-architecture Before vs After Z-score (dumbbell)
     ax_a = fig.add_subplot(gs[0, 0])
@@ -233,7 +233,7 @@ def plot_fig2_zscore_paradox(ds: dict, wd: dict, out_dir: Path) -> None:
     ax_c.plot(bx, bt_med, color=OI["blue"], linewidth=1.8, marker="o", markersize=4.8, markeredgecolor="white", markeredgewidth=0.6, zorder=4)
     ax_c.plot(bx, ba_med, color=OI["vermillion"], linewidth=1.8, linestyle="-.", marker="s", markersize=4.6, markeredgecolor="white", markeredgewidth=0.6, zorder=4)
     ax_c.set_xlabel("$\\log_{10}$(Channel Scale Ratio)")
-    ax_c.set_ylabel("$\\Delta$ VUS-PR (Z-score $-$ Raw)")
+    ax_c.set_ylabel("$\\Delta$ VUS-PR (Z-score $-$ Raw)", labelpad=6)
     ax_c.set_ylim(-1.05, 1.28)
     ax_c.set_title("(c) Scale-Ratio Trend (5-Bin Median, $n$=69)", loc="left", pad=8)
     ax_c.grid(linestyle=":", alpha=0.35)
@@ -246,8 +246,8 @@ def plot_fig3_balanced69_generalization(ds: dict, out_dir: Path) -> None:
     apply_style()
     models = ds["b69_all9_after_z"]["models"]
     order = sorted(models.keys(), key=lambda m: models[m]["vus_pr"], reverse=True)
-    fig = plt.figure(figsize=(11.8, 7.6))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.05, 1.15], hspace=0.40)
+    fig = plt.figure(figsize=(12.2, 8.2))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.0, 1.25], hspace=0.38)
 
     ax_a = fig.add_subplot(gs[0, 0])
     x = np.arange(len(order))
@@ -287,26 +287,32 @@ def plot_fig3_balanced69_generalization(ds: dict, out_dir: Path) -> None:
 
 def plot_fig4_precision_and_decoupling(ds: dict, db: dict, out_dir: Path) -> None:
     apply_style()
-    fig = plt.figure(figsize=(13.2, 4.9))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.0, 1.12, 1.05], wspace=0.33)
+    fig = plt.figure(figsize=(13.6, 5.0))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 1.12, 1.05], wspace=0.37)
 
     # Panel (a): FP16 vs FP32 max |cos| sorted across Balanced-69
     ax_a = fig.add_subplot(gs[0, 0])
     c2 = db["block_2c_ost_b69"]
+    worst_fn = max(c2.keys(), key=lambda k: c2[k]["fp16_amp_eval"]["max_abs_cos"])
+    worst_cos = float(c2[worst_fn]["fp16_amp_eval"]["max_abs_cos"])
+    worst_dpr = float(c2[worst_fn]["fp32_eval"]["vus_pr"] - c2[worst_fn]["fp16_amp_eval"]["vus_pr"])
+    parts = worst_fn.split("_")
+    worst_lbl = f"{parts[1]}_{parts[3]}" if len(parts) >= 4 else worst_fn[:12]
+
     c16 = np.array([max(v["fp16_amp_eval"]["max_abs_cos"], 1e-8) for v in c2.values()])
     c32 = np.array([max(v["fp32_eval"]["max_abs_cos"], 1e-8) for v in c2.values()])
     idx_s = np.argsort(c16)[::-1]
     c16_s, c32_s = c16[idx_s], c32[idx_s]
     xs = np.arange(len(c16_s))
-    ax_a.semilogy(xs, c16_s, color=OI["vermillion"], linewidth=1.8, label="FP16 AMP eval (max 1.00)")
-    ax_a.semilogy(xs, c32_s, color=OI["blue"], linewidth=1.5, linestyle="--", label="Strict FP32 eval (max 0.0027)")
+    ax_a.semilogy(xs, c16_s, color=OI["vermillion"], linewidth=1.8, label=f"FP16 AMP eval (max {float(c16.max()):.2f})")
+    ax_a.semilogy(xs, c32_s, color=OI["blue"], linewidth=1.5, linestyle="--", label=f"Strict FP32 eval (max {float(c32.max()):.4f})")
     ax_a.fill_between(xs, c32_s, c16_s, where=(c16_s > c32_s), color=OI["vermillion"], alpha=0.10)
-    ax_a.annotate("SMAP_23: cos=1.00\n($\\Delta$PR +0.043)", xy=(0, 1.0), xytext=(12, 0.32),
+    ax_a.annotate(f"{worst_lbl}: cos={worst_cos:.2f}\n($\\Delta$PR {worst_dpr:+.3f})", xy=(0, worst_cos), xytext=(12, 0.30),
                   fontsize=6.9, color=OI["vermillion"], fontweight="bold",
                   arrowprops=dict(arrowstyle="->", color=OI["vermillion"], lw=0.9))
     ax_a.set_ylim(5e-9, 2.5)
     ax_a.set_xlabel("Balanced-69 Series Rank (sorted by FP16)")
-    ax_a.set_ylabel("Max $|\\cos(e_\\perp, e_\\parallel)|$ (log scale)")
+    ax_a.set_ylabel("Max $|\\cos(e_\\perp, e_\\parallel)|$ (log)", labelpad=6)
     ax_a.set_title("(a) Orthogonality Leakage (n=69)", loc="left", pad=8)
     ax_a.grid(axis="y", linestyle=":", alpha=0.4)
     ax_a.legend(fontsize=6.9, frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="lower left")
@@ -314,7 +320,7 @@ def plot_fig4_precision_and_decoupling(ds: dict, db: dict, out_dir: Path) -> Non
     # Panel (b): Precision x Damping Interaction on Primary-20
     ax_b = fig.add_subplot(gs[0, 1])
     pt = ds["precision_and_timing"]["p20_chunk512"]
-    cats = ["Cauchy\n(float64)", "Cauchy\n(float32)", "Gaussian\n(float64)", "Gaussian\n(float32)"]
+    cats = ["Cauchy\n(float64)", "Cauchy\n(float32)", "Gauss. Quad.\n(float64)", "Gauss. Quad.\n(float32)"]
     v32 = [pt["fp32_cauchy_f64"], pt["fp32_cauchy_f64"], pt["fp32_grms_f64"], pt["fp32_grms_f32"]]
     v16 = [pt["fp16_cauchy_f64"], pt["fp16_cauchy_f64"], pt["fp16_grms_f64"], pt["fp16_grms_f32"]]
     x = np.arange(len(cats))
@@ -367,27 +373,35 @@ def plot_fig5_ablation_and_sensitivity(ds: dict, sens: dict, out_dir: Path) -> N
     fig = plt.figure(figsize=(13.0, 4.8))
     gs = fig.add_gridspec(1, 3, width_ratios=[1.25, 0.95, 0.95], wspace=0.33)
 
-    # Panel (a): Holm-corrected 3-seed Ablations (Dedup-17 vs Balanced-69)
+    # Panel (a): Holm-corrected 3-seed Ablations (Dedup-17 vs Balanced-69) with paired SEM bars
     ax_a = fig.add_subplot(gs[0, 0])
     keys = ["UnprojTemporal_Retrained_f64", "GaussianRMS_f64", "UnprojFusion_Retrained_f64"]
-    lbls = ["Unproj. Temporal\n(retrained)", "Gaussian RMS\n($\\nu\\to\\infty$, f64)", "Unproj. Dual\nFusion (retrained)"]
+    lbls = ["Unproj. Temporal\n(retrained)", "Gaussian Quad.\n($\\nu\\to\\infty$, f64)", "Unproj. Dual\nFusion (retrained)"]
     d17 = [ds["ablations_dedup17_holm"][k]["delta_vs_ost"] for k in keys]
     p17 = [ds["ablations_dedup17_holm"][k]["p_holm"] for k in keys]
+    e17 = [ds["ablations_dedup17_holm"][k].get("paired_sem", 0.0) for k in keys]
     b69 = [ds["ablations_b69_holm"][k]["delta_vs_ost"] for k in keys]
     p69 = [ds["ablations_b69_holm"][k]["p_holm"] for k in keys]
+    e69 = [ds["ablations_b69_holm"][k].get("paired_sem", 0.0) for k in keys]
     y = np.arange(len(keys))[::-1]
     h = 0.34
-    for yi, dv17, pv17, dv69, pv69 in zip(y, d17, p17, b69, p69):
-        ax_a.barh(yi + h / 2, dv17, height=h, color=OI["blue"], hatch="" if pv17 < 0.05 else "//", edgecolor="#222222", linewidth=0.5)
-        ax_a.barh(yi - h / 2, dv69, height=h, color=OI["orange"], hatch="" if pv69 < 0.05 else "//", edgecolor="#222222", linewidth=0.5)
-        ax_a.text(dv17 - 0.003, yi + h / 2, f"{dv17:+.3f} (p={pv17:.3f}{'*' if pv17<0.05 else ''})", ha="right", va="center", fontsize=6.7, fontweight="bold" if pv17 < 0.05 else "normal")
-        ax_a.text(dv69 - 0.003, yi - h / 2, f"{dv69:+.3f} (p={pv69:.3f})", ha="right", va="center", fontsize=6.7)
+    for yi, dv17, pv17, ev17, dv69, pv69, ev69 in zip(y, d17, p17, e17, b69, p69, e69):
+        ax_a.barh(yi + h / 2, dv17, xerr=ev17, height=h, color=OI["blue"], hatch="" if pv17 < 0.05 else "//",
+                  edgecolor="#222222", linewidth=0.5, error_kw=dict(ecolor="#222222", lw=1.0, capsize=2.6))
+        ax_a.barh(yi - h / 2, dv69, xerr=ev69, height=h, color=OI["orange"], hatch="" if pv69 < 0.05 else "//",
+                  edgecolor="#222222", linewidth=0.5, error_kw=dict(ecolor="#222222", lw=1.0, capsize=2.6))
+        tx17 = min(dv17 - ev17 - 0.005, -0.006)
+        tx69 = min(dv69 - ev69 - 0.005, -0.006)
+        ax_a.text(tx17, yi + h / 2, f"{dv17:+.3f} (p={pv17:.3f}{'*' if pv17<0.05 else ''})", ha="right", va="center", fontsize=6.9, fontweight="bold" if pv17 < 0.05 else "normal",
+                  bbox=dict(facecolor="white", edgecolor="none", pad=0.4, alpha=0.82))
+        ax_a.text(tx69, yi - h / 2, f"{dv69:+.3f} (p={pv69:.3f})", ha="right", va="center", fontsize=6.9,
+                  bbox=dict(facecolor="white", edgecolor="none", pad=0.4, alpha=0.82))
     ax_a.axvline(0.0, color="#222222", linewidth=1.0)
     ax_a.set_yticks(y)
     ax_a.set_yticklabels(lbls, fontsize=7.9)
-    ax_a.set_xlim(-0.20, 0.015)
-    ax_a.set_xticks([-0.18, -0.12, -0.06, 0.00])
-    ax_a.set_xlabel("$\\Delta$ VUS-PR vs. Full Probe (3-seed)")
+    ax_a.set_xlim(-0.295, 0.025)
+    ax_a.set_xticks([-0.24, -0.18, -0.12, -0.06, 0.00])
+    ax_a.set_xlabel("$\\Delta$ VUS-PR vs. Full Probe (3-seed, $\\pm$SEM)")
     ax_a.set_title("(a) Holm-Corrected Ablations", loc="left", pad=8)
     ax_a.grid(axis="x", linestyle=":", alpha=0.4)
     ax_a.legend(
@@ -397,7 +411,7 @@ def plot_fig5_ablation_and_sensitivity(ds: dict, sens: dict, out_dir: Path) -> N
             Patch(facecolor="white", edgecolor="#222222", label="Solid: $p_{\\mathrm{holm}} < 0.05$"),
             Patch(facecolor="white", edgecolor="#222222", hatch="//", label="Hatched: n.s."),
         ],
-        fontsize=7.3, frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="lower left",
+        fontsize=7.4, frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="lower left",
     )
 
     # Panel (b) & (c): Sensitivity nu and rho from sensitivity_280.json
@@ -451,21 +465,20 @@ def plot_fig6_efficiency_pareto(ds: dict, summary_tables: dict, out_dir: Path) -
     pt = ds["precision_and_timing"]
     points = [
         ("OST-Fuse (chunk=512)", pt["p20_chunk512"]["total_sec_fp32_mean"], pt["p20_chunk512"]["fp32_cauchy_f64"], pt["p20_chunk512"]["vram_max_mb"], OI["vermillion"], "o"),
-        ("OST-Fuse (unchunked)", pt["p20_chunk0_total_sec_fp32"], pt["p20_chunk512"]["fp32_cauchy_f64"], pt["p20_chunk0_vram_max_mb"], OI["orange"], "o"),
+        ("OST-Fuse (unchunked)", pt["p20_chunk0_total_sec_fp32"], pt["p20_chunk512"]["fp32_cauchy_f64"], pt["p20_chunk0_vram_max_mb"], OI["orange"], "s"),
     ]
-    z_map = ds["p20_all16_before_after_z"]["all20"]["models"]
     for m_key, disp, is_cpu, col in [
         ("PCA_Inductive", "PCA (Ind.)", True, OI["gray"]),
         ("CNN_ZScore", "CNN (+Z)", False, OI["blue"]),
         ("LSTMAD_ZScore", "LSTMAD (+Z)", False, OI["sky"]),
-        ("USAD", "USAD", False, "#7A8B99"),
-        ("AutoEncoder", "AE", False, "#7A8B99"),
-        ("OmniAnomaly", "Omni", False, "#7A8B99"),
-        ("TranAD", "TranAD", False, "#7A8B99"),
+        ("USAD", "USAD", False, "#6D7C8C"),
+        ("AutoEncoder", "AE", False, "#6D7C8C"),
+        ("OmniAnomaly", "Omni", False, "#6D7C8C"),
+        ("TranAD", "TranAD", False, "#6D7C8C"),
         ("PCA", "PCA (trans.)", True, OI["green"]),
-        ("FITS", "FITS", False, "#7A8B99"),
-        ("TimesNet", "TimesNet", False, "#7A8B99"),
-        ("AnomalyTransformer", "AT", False, "#999999"),
+        ("FITS", "FITS", False, "#6D7C8C"),
+        ("TimesNet", "TimesNet", False, "#6D7C8C"),
+        ("AnomalyTransformer", "AT", False, "#888888"),
         ("CATCH", "CATCH", False, OI["purple"]),
     ]:
         if m_key not in eff_old:
@@ -474,14 +487,17 @@ def plot_fig6_efficiency_pareto(ds: dict, summary_tables: dict, out_dir: Path) -
         pr_val = float(summary_tables["primary20_s42_table"][m_key]["vus_pr"])
         points.append((disp, float(e["sec_mean"]), pr_val, 0.0 if is_cpu else float(e["vram_max_mb"]), col, "D" if is_cpu else "o"))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.9), gridspec_kw={"width_ratios": [1.08, 1.0], "wspace": 0.25})
+    def _vram_size(vr: float, mk: str) -> float:
+        return 62.0 if mk == "D" else float(max(42.0, min(420.0, 32.0 + 0.052 * vr)))
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.2), gridspec_kw={"width_ratios": [1.14, 1.0], "wspace": 0.25})
     for ax, xlim, ylim, title in [
-        (ax1, (0.006, 950), (0.08, 0.67), "(a) Full Log-Scale Overview (Primary-20, s=42)"),
-        (ax2, (2.4, 24.0), (0.44, 0.65), "(b) Zoom: High-Accuracy Cluster (2.4-24 s)"),
+        (ax1, (0.0055, 1100), (0.07, 0.68), "(a) Full Log-Scale Overview (Primary-20, s=42)"),
+        (ax2, (2.2, 24.5), (0.42, 0.655), "(b) Zoom: High-Accuracy Cluster (2.2-24.5 s)"),
     ]:
         for name, t, pr, vr, col, mk in points:
-            sz = 55 if mk == "D" else max(42, min(420, 32 + 0.12 * vr))
-            ax.scatter([t], [pr], s=sz, c=col, marker=mk, edgecolor="#222222", linewidth=0.7, alpha=0.88, zorder=4)
+            sz = _vram_size(vr, mk)
+            ax.scatter([t], [pr], s=sz, c=col, marker=mk, edgecolor="#222222", linewidth=0.75, alpha=0.88, zorder=4 if "chunk=512" not in name else 5)
         ax.set_xscale("log")
         ax.set_xlim(*xlim)
         ax.set_ylim(*ylim)
@@ -490,34 +506,53 @@ def plot_fig6_efficiency_pareto(ds: dict, summary_tables: dict, out_dir: Path) -
         ax.set_title(title, loc="left", pad=8)
         ax.grid(True, which="major", linestyle=":", alpha=0.45)
 
-    # Non-overlapping annotations on (a)
+    # Label ALL plotted points cleanly on (a)
     offs_a = {
-        "OST-Fuse (chunk=512)": (12, 16), "OST-Fuse (unchunked)": (-88, 12),
-        "PCA (Ind.)": (6, 8), "PCA (trans.)": (9, -15), "CATCH": (-44, 12),
-        "CNN (+Z)": (-64, -22), "LSTMAD (+Z)": (10, -14), "AT": (-14, 12),
-        "TimesNet": (7, -11), "FITS": (-12, -20),
+        "OST-Fuse (chunk=512)": (10, 14), "OST-Fuse (unchunked)": (-92, 16),
+        "PCA (Ind.)": (7, 8), "PCA (trans.)": (10, -4), "CATCH": (-44, 14),
+        "CNN (+Z)": (-58, 12), "LSTMAD (+Z)": (10, -14), "AT": (8, 8),
+        "TimesNet": (9, -8), "FITS": (8, -14),
+        "USAD": (-34, -14), "AE": (8, -10), "Omni": (-32, 10), "TranAD": (-36, -10),
     }
     for name, t, pr, vr, col, mk in points:
         if name in offs_a:
             ax1.annotate(
-                name, (t, pr), xytext=offs_a[name], textcoords="offset points", fontsize=6.9,
+                name, (t, pr), xytext=offs_a[name], textcoords="offset points", fontsize=6.6,
                 color=OI["vermillion"] if "OST-Fuse" in name else "#222222",
-                fontweight="bold" if "OST-Fuse" in name or name == "CNN (+Z)" else "normal",
+                fontweight="bold" if ("OST-Fuse" in name or name == "CNN (+Z)") else "normal",
                 arrowprops=dict(arrowstyle="-", color="#777777", lw=0.6, alpha=0.7),
             )
-    # Zoom labels on (b)
+    # Bubble-area VRAM legend on (a)
+    vram_handles = [
+        Line2D([0], [0], marker="D", color="w", markerfacecolor=OI["gray"], markeredgecolor="#222222", markersize=6.5, label="CPU (0 MB)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor="#CCCCCC", markeredgecolor="#222222", markersize=np.sqrt(_vram_size(50, "o")), label="50 MB VRAM"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor="#CCCCCC", markeredgecolor="#222222", markersize=np.sqrt(_vram_size(500, "o")), label="500 MB VRAM"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor="#CCCCCC", markeredgecolor="#222222", markersize=np.sqrt(_vram_size(2000, "o")), label="2,000 MB VRAM"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor="#CCCCCC", markeredgecolor="#222222", markersize=np.sqrt(_vram_size(7600, "o")), label="7,600 MB VRAM"),
+    ]
+    ax1.legend(handles=vram_handles, title="Peak VRAM (area)", title_fontsize=6.6, fontsize=6.4,
+               loc="lower left", frameon=True, facecolor="white", edgecolor="#DDDDDD", labelspacing=0.65, borderpad=0.55)
+
+    # Clear zoom labels on (b) with separated OST-Fuse markers
     offs_b = {
-        "OST-Fuse (chunk=512)": (10, 10), "OST-Fuse (unchunked)": (-105, -6),
-        "CNN (+Z)": (-8, -20), "LSTMAD (+Z)": (9, -11), "PCA (trans.)": (-48, -16), "AE": (7, -5),
+        "OST-Fuse (chunk=512)": (12, 12), "OST-Fuse (unchunked)": (-110, -4),
+        "CNN (+Z)": (-10, -22), "LSTMAD (+Z)": (10, -14), "PCA (trans.)": (-46, -16), "AE": (8, -6),
     }
     for name, t, pr, vr, col, mk in points:
-        if 2.4 <= t <= 24.0 and 0.44 <= pr <= 0.65 and name in offs_b:
+        if 2.2 <= t <= 24.5 and 0.42 <= pr <= 0.655 and name in offs_b:
             ax2.annotate(
-                name, (t, pr), xytext=offs_b[name], textcoords="offset points", fontsize=7.6,
+                name, (t, pr), xytext=offs_b[name], textcoords="offset points", fontsize=7.5,
                 color=OI["vermillion"] if "OST-Fuse" in name else "#222222",
-                fontweight="bold" if "OST-Fuse" in name or name == "CNN (+Z)" else "normal",
-                arrowprops=dict(arrowstyle="-", color="#777777", lw=0.6, alpha=0.7),
+                fontweight="bold" if ("OST-Fuse" in name or name == "CNN (+Z)") else "normal",
+                arrowprops=dict(arrowstyle="-", color="#777777", lw=0.65, alpha=0.75),
             )
+    ax2.legend(
+        handles=[
+            Line2D([0], [0], marker="o", color="w", markerfacecolor=OI["vermillion"], markeredgecolor="#222222", markersize=7.2, label="OST-Fuse (chunk=512, 145 MB)"),
+            Line2D([0], [0], marker="s", color="w", markerfacecolor=OI["orange"], markeredgecolor="#222222", markersize=7.8, label="OST-Fuse (unchunked, 1,059 MB)"),
+        ],
+        fontsize=6.8, loc="lower left", frameon=True, facecolor="white", edgecolor="#DDDDDD",
+    )
 
     save_both(fig, out_dir, "fig6_efficiency_pareto")
 
